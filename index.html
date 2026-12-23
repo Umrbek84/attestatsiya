@@ -27,6 +27,7 @@
         <button type="button" class="nav-pill active" data-nav="home">Diagnostika</button>
         <button type="button" class="nav-pill" data-nav="monitoring">Monitoring</button>
         <button type="button" class="nav-pill" data-nav="topics">Mavzular tahlili</button>
+        <button type="button" class="nav-pill" data-nav="davomat">Davomat</button>
       </nav>
 
       <div class="top-actions">
@@ -325,6 +326,66 @@
 
       <div class="panel-card">
         <div id="topicsMatrixContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: DAVOMAT VA TAHLIL (MAKTABLAR & MTT ALOHIDA) ==================== -->
+    <section id="view-davomat" class="container view" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Davomat va muassasalar kesimida tahlil</h2>
+          <p>171 nafar pedagog (Maktablar va Boğçalar alohida) — neçtasi topşirdi, neçtasi topşirmadi. Muassasa nomiga bossangiz röyxati çiqadi.</p>
+        </div>
+        <div class="davomat-tabs">
+          <button type="button" class="nav-pill active" data-dav-tab="schools">🏫 Maktablar</button>
+          <button type="button" class="nav-pill" data-dav-tab="mtt">🧸 Boğçalar (MTT)</button>
+        </div>
+      </div>
+
+      <div class="kpi-row" style="margin-bottom:16px;">
+        <div class="kpi-card">
+          <span class="kpi-value" id="davPlan">0</span>
+          <span class="kpi-label">Jami reja</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="davDone" style="color:var(--ok);">0</span>
+          <span class="kpi-label">Topşirdi</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="davDebt" style="color:var(--bad);">0</span>
+          <span class="kpi-label">Topşirmadi (Qarz)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="davPct">0%</span>
+          <span class="kpi-label">Umumiy davomat</span>
+        </div>
+      </div>
+
+      <div class="filter-bar" style="margin-bottom:16px;">
+        <input type="search" id="davSearch" class="search-box" placeholder="Maktab yoki MTT nomini qidiriş..." style="min-width:0;" />
+        <select id="davSort" class="search-box" style="min-width:0;">
+          <option value="name">Raqam / nom böyiça</option>
+          <option value="pct_desc">Davomat % (eng yuqoridan)</option>
+          <option value="pct_asc">Davomat % (eng pastdan)</option>
+          <option value="debt_desc">Topşirmaganlar soni böyiça</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:48px;">№</th>
+              <th>Taʼlim muassasasi</th>
+              <th style="text-align:center;">Reja</th>
+              <th style="text-align:center;">Topşirdi</th>
+              <th style="text-align:center;">Topşirmadi</th>
+              <th style="min-width:200px;">Davomat körsatkiçi</th>
+              <th style="text-align:center;">Holati</th>
+            </tr>
+          </thead>
+          <tbody id="davomatBody"></tbody>
+        </table>
       </div>
     </section>
 

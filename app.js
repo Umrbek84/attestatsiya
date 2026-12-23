@@ -249,6 +249,17 @@
     });
     $('topicSubjectFilter').addEventListener('change', renderTopicsMatrix);
 
+    document.querySelectorAll('[data-dav-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-dav-tab]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.davomatTab = btn.dataset.davTab;
+        renderDavomat();
+      });
+    });
+    $('davSearch')?.addEventListener('input', renderDavomat);
+    $('davSort')?.addEventListener('change', renderDavomat);
+
     // Keyboard shortcuts during exam
     document.addEventListener('keydown', (e) => {
       if (!state.exam.active) return;
@@ -450,7 +461,7 @@
       confirmQuitExam(() => switchView(name));
       return;
     }
-    ['home', 'exam', 'result', 'monitoring', 'topics', 'blocked'].forEach((v) => {
+    ['home', 'exam', 'result', 'monitoring', 'topics', 'davomat', 'blocked'].forEach((v) => {
       const el = $('view-' + v);
       if (el) el.hidden = v !== name;
     });
@@ -461,6 +472,7 @@
     });
     if (name === 'monitoring') renderMonitoring();
     if (name === 'topics') renderTopicsMatrix();
+    if (name === 'davomat') renderDavomat();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1178,6 +1190,152 @@
     };
 
     renderBody(target);
+    $('teacherDetailModal').classList.add('open');
+  }
+
+  // ---------- DAVOMAT VA MUASSASALAR TAHLILI ----------
+  function isMttName(school) {
+    return /mtt/i.test(String(school || ''));
+  }
+
+  function renderDavomat() {
+    const tab = state.davomatTab || 'schools';
+    const q = ($('davSearch')?.value || '').toLowerCase().trim();
+    const sortMode = $('davSort')?.value || 'name';
+
+    // Map submitted results by school|name
+    const submittedMap = new Map();
+    state.results.forEach((r) => {
+      const key = `${(r.school || '').trim()}|${(r.name || '').trim().toLowerCase()}`;
+      if (!submittedMap.has(key)) submittedMap.set(key, r);
+    });
+
+    const filteredTeachers = state.teachers.filter((t) =>
+      tab === 'mtt' ? isMttName(t.school) : !isMttName(t.school)
+    );
+
+    const bySchool = new Map();
+    filteredTeachers.forEach((t) => {
+      if (!bySchool.has(t.school)) bySchool.set(t.school, []);
+      bySchool.get(t.school).push(t);
+    });
+
+    let rows = Array.from(bySchool.entries()).map(([school, list]) => {
+      let done = 0;
+      const details = list.map((t) => {
+        const key = `${(t.school || '').trim()}|${(t.name || '').trim().toLowerCase()}`;
+        const sub = submittedMap.get(key) || null;
+        if (sub) done++;
+        return { ...t, submission: sub };
+      });
+      const plan = list.length;
+      const debt = plan - done;
+      const pct = plan ? Math.round((done / plan) * 1000) / 10 : 0;
+      return { school, plan, done, debt, pct, details };
+    });
+
+    if (q) rows = rows.filter((r) => r.school.toLowerCase().includes(q));
+
+    if (sortMode === 'pct_desc') rows.sort((a, b) => b.pct - a.pct || b.done - a.done);
+    else if (sortMode === 'pct_asc') rows.sort((a, b) => a.pct - b.pct || b.debt - a.debt);
+    else if (sortMode === 'debt_desc') rows.sort((a, b) => b.debt - a.debt || a.pct - b.pct);
+    else rows.sort((a, b) => a.school.localeCompare(b.school, undefined, { numeric: true }));
+
+    const totPlan = rows.reduce((s, r) => s + r.plan, 0);
+    const totDone = rows.reduce((s, r) => s + r.done, 0);
+    const totDebt = totPlan - totDone;
+    const totPct = totPlan ? Math.round((totDone / totPlan) * 1000) / 10 : 0;
+
+    if ($('davPlan')) $('davPlan').textContent = String(totPlan);
+    if ($('davDone')) $('davDone').textContent = String(totDone);
+    if ($('davDebt')) $('davDebt').textContent = String(totDebt);
+    if ($('davPct')) $('davPct').textContent = `${String(totPct).replace('.', ',')}%`;
+
+    if (!rows.length) {
+      $('davomatBody').innerHTML = '<tr><td colspan="7" class="empty-state">Muassasa topilmadi.</td></tr>';
+      return;
+    }
+
+    const htmlRows = rows.map((r, i) => {
+      const barCls = r.pct === 100 ? 'full' : r.pct >= 50 ? 'mid' : r.pct > 0 ? 'low' : 'zero';
+      const badgeCls = r.pct === 100 ? 'good' : r.pct >= 50 ? 'mid' : 'weak';
+      const badgeTxt = r.pct === 100 ? 'Bajarildi' : r.pct >= 50 ? 'Jarayonda' : r.pct > 0 ? 'Sust' : 'Boşlanmagan';
+      return `
+        <tr>
+          <td>${i + 1}</td>
+          <td><button type="button" class="teacher-link" data-dav-school="${esc(r.school)}">${esc(r.school)}</button></td>
+          <td style="text-align:center;"><b>${r.plan}</b></td>
+          <td style="text-align:center;color:var(--ok);"><b>${r.done}</b></td>
+          <td style="text-align:center;color:${r.debt > 0 ? 'var(--bad)' : 'var(--muted)'};"><b>${r.debt}</b></td>
+          <td>
+            <div class="dav-bar-wrap">
+              <div class="dav-bar-track"><div class="dav-bar-fill ${barCls}" style="width:${r.pct}%"></div></div>
+              <b style="font-size:0.8rem;min-width:44px;text-align:right;">${String(r.pct).replace('.', ',')}%</b>
+            </div>
+          </td>
+          <td style="text-align:center;"><span class="status-tag ${badgeCls}">${badgeTxt}</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    const totalRow = `
+      <tr class="dav-total-row">
+        <td></td>
+        <td>JAMI (${rows.length} ta muassasa)</td>
+        <td style="text-align:center;">${totPlan}</td>
+        <td style="text-align:center;color:var(--ok);">${totDone}</td>
+        <td style="text-align:center;color:var(--bad);">${totDebt}</td>
+        <td>
+          <div class="dav-bar-wrap">
+            <div class="dav-bar-track"><div class="dav-bar-fill ${totPct === 100 ? 'full' : totPct >= 50 ? 'mid' : 'low'}" style="width:${totPct}%"></div></div>
+            <b style="font-size:0.8rem;min-width:44px;text-align:right;">${String(totPct).replace('.', ',')}%</b>
+          </div>
+        </td>
+        <td style="text-align:center;">${String(totPct).replace('.', ',')}%</td>
+      </tr>
+    `;
+
+    $('davomatBody').innerHTML = htmlRows + totalRow;
+    $('davomatBody').querySelectorAll('[data-dav-school]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const found = rows.find((x) => x.school === btn.dataset.davSchool);
+        if (found) openSchoolDavomatModal(found);
+      });
+    });
+  }
+
+  function openSchoolDavomatModal(schoolObj) {
+    $('tdName').textContent = schoolObj.school;
+    $('tdMeta').textContent = `Reja: ${schoolObj.plan} nafar · Topşirdi: ${schoolObj.done} · Topşirmadi: ${schoolObj.debt} (${String(schoolObj.pct).replace('.', ',')}%)`;
+    const bodyRows = schoolObj.details.map((t, i) => {
+      const sub = t.submission;
+      return `
+        <tr>
+          <td>${i + 1}</td>
+          <td><b>${esc(t.name)}</b></td>
+          <td>${esc(t.role || t.subject)}</td>
+          <td style="text-align:center;">${sub ? `<b>${sub.correct}/${sub.total}</b>` : '—'}</td>
+          <td style="text-align:center;">${sub ? `<span class="status-tag good">✅ Topşirdi (${String(sub.percent).replace('.', ',')}%)</span>` : '<span class="status-tag weak">⏳ Topşirmadi</span>'}</td>
+        </tr>
+      `;
+    }).join('');
+
+    $('tdBody').innerHTML = `
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>F.I.Sh.</th>
+              <th>Fan / Lavozim</th>
+              <th style="text-align:center;">Ball</th>
+              <th style="text-align:center;">Holati</th>
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      </div>
+    `;
     $('teacherDetailModal').classList.add('open');
   }
 
