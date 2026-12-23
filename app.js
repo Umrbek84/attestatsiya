@@ -252,7 +252,7 @@
       $(id).addEventListener('input', renderMonitoring);
       $(id).addEventListener('change', renderMonitoring);
     });
-    $('topicSubjectFilter').addEventListener('change', renderTopicsMatrix);
+    $('topicSubjectFilter')?.addEventListener('change', renderTopicsMatrix);
 
     document.querySelectorAll('[data-dav-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -466,7 +466,7 @@
       confirmQuitExam(() => switchView(name));
       return;
     }
-    ['home', 'exam', 'result', 'monitoring', 'topics', 'davomat', 'blocked'].forEach((v) => {
+    ['home', 'exam', 'result', 'monitoring', 'davomat', 'blocked'].forEach((v) => {
       const el = $('view-' + v);
       if (el) el.hidden = v !== name;
     });
@@ -476,7 +476,6 @@
       b.classList.toggle('active', b.dataset.nav === name);
     });
     if (name === 'monitoring') renderMonitoring();
-    if (name === 'topics') renderTopicsMatrix();
     if (name === 'davomat') renderDavomat();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -600,8 +599,10 @@
       schools.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
     $('monSubject').innerHTML = '<option value="">Barça fanlar</option>' +
       subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-    $('topicSubjectFilter').innerHTML = '<option value="">Barça fanlar</option>' +
-      subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if ($('topicSubjectFilter')) {
+      $('topicSubjectFilter').innerHTML = '<option value="">Barça fanlar</option>' +
+        subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    }
   }
 
   // ---------- ENTRY & EXAM START ----------
