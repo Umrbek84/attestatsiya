@@ -228,6 +228,7 @@
 
     $('btnRetryWrong').addEventListener('click', retryWrongQuestions);
     $('btnExportMyResult').addEventListener('click', exportCurrentResultCsv);
+    $('btnExportMyJson')?.addEventListener('click', exportCurrentResultJson);
     $('btnGoMonitoring').addEventListener('click', () => switchView('monitoring'));
     $('btnBackHome').addEventListener('click', () => switchView('home'));
 
@@ -245,6 +246,7 @@
       $(id).addEventListener('change', renderMonitoring);
     });
     $('btnExportMonitoring').addEventListener('click', exportMonitoringCsv);
+    $('btnExportMonitoringJson')?.addEventListener('click', exportMonitoringJson);
     $('topicSubjectFilter').addEventListener('change', renderTopicsMatrix);
 
     // Keyboard shortcuts during exam
@@ -855,7 +857,15 @@
           percent: record.percent,
           timeText: record.timeText,
           switches: record.switches,
-          weakTopics: record.weakTopics.join('; ')
+          weakTopics: record.weakTopics.join('; '),
+          topics: record.topics,
+          answers: (record.details || []).map((d) => ({
+            id: d.id,
+            topic: d.topic,
+            userAns: d.userAns ?? null,
+            correct: d.correct,
+            isCorrect: d.isCorrect
+          }))
         })
       });
     } catch (e) { console.warn('Sheet submit error', e); }
@@ -1084,6 +1094,45 @@
     const rows = [['Mavzu', 'Töğri', 'Jami', 'Foiz (%)']];
     r.topics.forEach((t) => rows.push([t.topic, t.correct, t.total, t.percent]));
     downloadCsv(`diagnostika_${r.subject}_${r.name}.csv`, rows);
+  }
+
+  function downloadJson(filename, data) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function exportCurrentResultJson() {
+    const r = state.lastResult;
+    if (!r) return;
+    downloadJson(`natija_${r.subject}_${r.name}.json`, {
+      id: r.id,
+      date: r.date,
+      school: r.school,
+      subject: r.subject,
+      name: r.name,
+      correct: r.correct,
+      total: r.total,
+      percent: r.percent,
+      timeText: r.timeText,
+      switches: r.switches,
+      weakTopics: r.weakTopics,
+      topics: r.topics,
+      answers: (r.details || []).map((d) => ({
+        id: d.id,
+        topic: d.topic,
+        userAns: d.userAns ?? null,
+        correct: d.correct,
+        isCorrect: d.isCorrect
+      }))
+    });
+  }
+
+  function exportMonitoringJson() {
+    downloadJson('natijalar.json', state.results);
   }
 
   function exportMonitoringCsv() {
