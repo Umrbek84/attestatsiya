@@ -699,7 +699,7 @@
     if (state.teachers.length) {
       const rec = state.teachers.find((t) => t.school === school && t.subject === subject && t.name === teacher);
       if (!rec && !isMaster) return showGateAlert('Siz uşbu diagnostika röyxatida topilmadingiz.');
-      const validPin = rec && rec.pin ? String(rec.pin) : String(state.remote.pin);
+      const validPin = String(state.remote.pin || CFG.defaultPin);
       if (pin !== validPin && !isMaster) return showGateAlert('PIN-kod notöğri. Qayta tekşiring.');
     } else if (CFG.allowDemoMode) {
       if (pin !== String(state.remote.pin) && !isMaster) {
