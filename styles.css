@@ -759,6 +759,25 @@ main.site-main {
   white-space: pre-wrap;
 }
 
+.q-images {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.q-image {
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  padding: 6px;
+  object-fit: contain;
+  display: block;
+}
+
 .options-list {
   display: flex;
   flex-direction: column;

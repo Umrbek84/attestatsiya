@@ -758,6 +758,19 @@
     });
 
     renderMath($('qText'));
+    if (Array.isArray(q.images) && q.images.length) {
+      const imgsWrap = document.createElement('div');
+      imgsWrap.className = 'q-images';
+      q.images.forEach((src) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'Savol rasmi';
+        img.className = 'q-image';
+        img.loading = 'lazy';
+        imgsWrap.appendChild(img);
+      });
+      $('qText').appendChild(imgsWrap);
+    }
     renderMath($('optionsList'));
 
     $('qExplanation').hidden = true;
@@ -1025,12 +1038,16 @@
         : d.isCorrect
           ? '<span style="color:var(--ok);font-weight:700;">✅ Töğri</span>'
           : '<span style="color:var(--bad);font-weight:700;">❌ Xato</span>';
+      const imgsHtml = Array.isArray(d.images) && d.images.length
+        ? `<div class="q-images">${d.images.map((src) => `<img src="${esc(src)}" alt="Savol rasmi" class="q-image" loading="lazy">`).join('')}</div>`
+        : '';
       return `
       <div class="review-item ${d.isCorrect ? 'is-correct' : 'is-wrong'}">
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <strong style="font-size:0.86rem;">${i + 1}. ${esc(d.question)}</strong>
           <span class="q-topic-pill">${esc(d.topic)}</span>
         </div>
+        ${imgsHtml}
         <div style="font-size:0.82rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <span>Sizning javobingiz: <b>${d.isSkipped ? 'Javob berilmagan' : letters[d.userAns] + ') ' + esc(d.options[d.userAns])}</b></span>
           <span>${statusHtml}</span>
