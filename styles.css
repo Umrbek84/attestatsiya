@@ -778,6 +778,39 @@ main.site-main {
   display: block;
 }
 
+.finish-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.finish-stat-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.finish-stat-box strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.finish-stat-box span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+
+.finish-stat-box.is-ok strong { color: var(--ok); }
+.finish-stat-box.is-warn strong { color: var(--warn); }
+.finish-stat-box.is-time strong { color: var(--primary); }
+
 .options-list {
   display: flex;
   flex-direction: column;

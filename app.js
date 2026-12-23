@@ -826,11 +826,43 @@
   }
 
   function confirmFinishExam() {
-    const unanswered = state.exam.list.length - Object.keys(state.exam.answers).length;
-    const msg = unanswered > 0
-      ? `Hali ${unanswered} ta savolga javob berilmagan. Şunda ham testni yakunlaysizmi?`
-      : 'Barça savollarga javob berdingiz. Natijani hisoblaymizmi?';
-    showModal('📋', 'Testni yakunlaş', msg, finishExam, true);
+    const ex = state.exam;
+    const total = ex.list.length;
+    const unansweredNums = [];
+    for (let i = 0; i < total; i++) {
+      if (ex.answers[i] === undefined) unansweredNums.push(i + 1);
+    }
+    const answered = total - unansweredNums.length;
+    const s = Math.max(0, ex.secondsLeft);
+    const timeLeft = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+    const previewNums = unansweredNums.slice(0, 10).join(', ') + (unansweredNums.length > 10 ? ` va yana ${unansweredNums.length - 10} ta` : '');
+    const subLine = unansweredNums.length > 0
+      ? `${total} ta savoldan ${answered} tasiga javob berdingiz.<br><b>Javobsiz:</b> ${previewNums}`
+      : `Barça ${total} ta savolga javob berdingiz!`;
+
+    const bodyHtml = `
+      <p style="margin:0 0 10px;">${subLine}</p>
+      <p style="margin:0 0 14px;font-size:0.82rem;color:var(--ink-3);">Yakunlagandan keyin javoblarni özgartirib bölmaydi.</p>
+      <div class="finish-stats-grid">
+        <div class="finish-stat-box is-ok">
+          <strong>${answered}</strong>
+          <span>Javob berildi</span>
+        </div>
+        <div class="finish-stat-box is-warn">
+          <strong>${unansweredNums.length}</strong>
+          <span>Javobsiz</span>
+        </div>
+        <div class="finish-stat-box is-time">
+          <strong>${timeLeft}</strong>
+          <span>Qoldi</span>
+        </div>
+      </div>
+    `;
+    showModal('🏴', 'Testni yakunlaysizmi?', bodyHtml, finishExam, true, {
+      okText: 'Yakunlaş',
+      cancelText: 'Testga qaytiş'
+    });
   }
 
   function confirmQuitExam(afterFn) {
@@ -1514,11 +1546,13 @@
   }
 
   // ---------- MODAL ----------
-  function showModal(icon, title, body, onOk, showCancel = false) {
+  function showModal(icon, title, body, onOk, showCancel = false, labels = {}) {
     $('modalIcon').textContent = icon;
     $('modalTitle').textContent = title;
     $('modalBody').innerHTML = body;
     $('modalCancelBtn').hidden = !showCancel;
+    $('modalCancelBtn').textContent = labels.cancelText || 'Bekor qiliş';
+    $('modalOkBtn').textContent = labels.okText || (showCancel ? 'Tasdiqlaş' : 'Tüşunarli');
     const ov = $('appModal');
     ov.classList.add('open');
 
