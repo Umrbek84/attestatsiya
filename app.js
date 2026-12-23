@@ -265,6 +265,10 @@
 
     $('btnBlockedHome')?.addEventListener('click', () => switchView('home'));
     $('btnUnlockTeacher')?.addEventListener('click', unlockBlockedTeacher);
+    $('btnCloseTeacherModal')?.addEventListener('click', () => $('teacherDetailModal')?.classList.remove('open'));
+    $('teacherDetailModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'teacherDetailModal') e.currentTarget.classList.remove('open');
+    });
   }
 
   function getBlockedMap() {
@@ -1054,7 +1058,7 @@
       return `
         <tr>
           <td>${idx + 1}</td>
-          <td><strong>${esc(r.name)}</strong></td>
+          <td><button type="button" class="teacher-link" data-res-id="${esc(r.id)}">${esc(r.name)}</button></td>
           <td>${esc(r.school)}</td>
           <td>${esc(r.subject)}</td>
           <td>${r.correct}/${r.total}</td>
@@ -1065,6 +1069,116 @@
         </tr>
       `;
     }).join('');
+
+    $('monitoringBody').querySelectorAll('.teacher-link').forEach((btn) => {
+      btn.addEventListener('click', () => openTeacherDetailModal(btn.dataset.resId));
+    });
+  }
+
+  function openTeacherDetailModal(resId) {
+    const target = state.results.find((r) => r.id === resId);
+    if (!target) return;
+
+    const allAttempts = state.results.filter(
+      (r) => r.name === target.name && r.school === target.school
+    );
+
+    $('tdName').textContent = target.name;
+    $('tdMeta').textContent = `${target.school} · ${target.subject}`;
+
+    const renderBody = (selected) => {
+      const wrong = selected.wrong ?? Math.max(0, (selected.total || 40) - (selected.correct || 0) - (selected.skipped || 0));
+      const skipped = selected.skipped ?? 0;
+      const topics = (selected.topics && selected.topics.length)
+        ? [...selected.topics].sort((a, b) => a.percent - b.percent || b.total - a.total)
+        : [];
+
+      const attemptsRows = allAttempts.map((a, i) => `
+        <tr>
+          <td>${i + 1}-urinış</td>
+          <td>${esc(a.date || '—')}</td>
+          <td><b>${a.correct} / ${a.total}</b></td>
+          <td><b>${String(a.percent).replace('.', ',')}%</b></td>
+          <td>${esc(a.timeText || '—')}</td>
+          <td>${a.switches ?? 0}</td>
+          <td>
+            <button type="button" class="btn ${a.id === selected.id ? 'btn-primary' : 'btn-outline'} btn-sm" data-pick-attempt="${esc(a.id)}">
+              ${a.id === selected.id ? '✓ Körsatilmoqda' : 'Körsatiş'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      const topicRows = topics.length
+        ? topics.map((t) => {
+            const cls = t.percent < 60 ? 'weak' : t.percent < 80 ? 'mid' : 'good';
+            return `
+              <tr>
+                <td>${esc(t.topic)}</td>
+                <td style="text-align:center;">${t.correct}</td>
+                <td style="text-align:center;">${t.total}</td>
+                <td style="text-align:center;"><span class="status-tag ${cls}">${t.percent}%</span></td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="4" class="empty-state">Mavzular kesimidagi tafsilotlar bu urinış uçun yozilmagan.</td></tr>';
+
+      $('tdBody').innerHTML = `
+        <h4 style="margin:0 0 8px;font-size:0.9rem;">📋 Urinişlar böyiça natijalar</h4>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Uriniş</th>
+                <th>Sana</th>
+                <th>Ball</th>
+                <th>Foiz</th>
+                <th>Vaqt</th>
+                <th>Çiqişlar</th>
+                <th>Tahlil</th>
+              </tr>
+            </thead>
+            <tbody>${attemptsRows}</tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:0 0 8px;font-size:0.9rem;">📊 Savollar böyiça svod-tahlil</h4>
+        <div class="td-kpi-grid">
+          <div class="td-kpi ok"><b>${selected.correct}</b><span>Töğri</span></div>
+          <div class="td-kpi bad"><b>${wrong}</b><span>Notöğri</span></div>
+          <div class="td-kpi"><b>${skipped}</b><span>Javobsiz</span></div>
+          <div class="td-kpi info"><b>${selected.total}</b><span>Jami savol</span></div>
+        </div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;">
+          ⏱ Savollarga sarflangan vaqt: <b>${esc(selected.timeText || '—')}</b>
+        </div>
+
+        <h4 style="margin:0 0 8px;font-size:0.9rem;">📌 Mavzular kesimida (Özlaştiriş):</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mavzu</th>
+                <th style="text-align:center;">Töğri</th>
+                <th style="text-align:center;">Jami</th>
+                <th style="text-align:center;">Özlaştiriş</th>
+              </tr>
+            </thead>
+            <tbody>${topicRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      $('tdBody').querySelectorAll('[data-pick-attempt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = allAttempts.find((x) => x.id === btn.dataset.pickAttempt);
+          if (next) renderBody(next);
+        });
+      });
+    };
+
+    renderBody(target);
+    $('teacherDetailModal').classList.add('open');
   }
 
   // ---------- TOPICS MATRIX ----------
