@@ -247,8 +247,6 @@
       $(id).addEventListener('input', renderMonitoring);
       $(id).addEventListener('change', renderMonitoring);
     });
-    $('btnExportMonitoring').addEventListener('click', exportMonitoringCsv);
-    $('btnExportMonitoringJson')?.addEventListener('click', exportMonitoringJson);
     $('topicSubjectFilter').addEventListener('change', renderTopicsMatrix);
 
     // Keyboard shortcuts during exam
