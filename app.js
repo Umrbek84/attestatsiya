@@ -261,7 +261,7 @@
     $('gateSchool').addEventListener('change', onGateSchoolChange);
     $('gateSubject').addEventListener('change', onGateSubjectChange);
     $('entryForm').addEventListener('submit', onEntrySubmit);
-    $('subjectSearch').addEventListener('input', renderSubjectsGrid);
+    $('subjectSearch')?.addEventListener('input', renderSubjectsGrid);
 
     $('btnPrevQ').addEventListener('click', () => goQuestion(state.exam.index - 1));
     $('btnNextQ').addEventListener('click', () => goQuestion(state.exam.index + 1));
@@ -587,7 +587,8 @@
   }
 
   function renderSubjectsGrid() {
-    const q = ($('subjectSearch').value || '').toLowerCase().trim();
+    if (!$('subjectsGrid')) return;
+    const q = ($('subjectSearch')?.value || '').toLowerCase().trim();
     const subjects = getSubjects().filter((s) => !q || s.toLowerCase().includes(q));
     if (!subjects.length) {
       $('subjectsGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Fan topilmadi.</div>';
