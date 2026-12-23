@@ -1071,20 +1071,6 @@
 
     $('btnRetryWrong').hidden = r.wrong + r.skipped === 0;
 
-    // Topic bars
-    $('resTopicList').innerHTML = r.topics.map((t) => {
-      const cls = t.percent < 60 ? 'weak' : t.percent < 80 ? 'mid' : 'good';
-      const label = t.percent < 60 ? 'Sust' : t.percent < 80 ? 'Örta' : 'Yaxşi';
-      return `
-        <div class="topic-row">
-          <div class="topic-name">${esc(t.topic)}</div>
-          <div class="topic-bar-track"><div class="topic-bar-fill ${cls}" style="width:${t.percent}%"></div></div>
-          <div class="topic-score">${t.correct}/${t.total} (${t.percent}%)</div>
-          <span class="status-tag ${cls}">${label}</span>
-        </div>
-      `;
-    }).join('');
-
     state.reviewFilter = 'all';
     document.querySelectorAll('[data-review-filter]').forEach((b) => b.classList.toggle('active', b.dataset.reviewFilter === 'all'));
     renderReviewList();
