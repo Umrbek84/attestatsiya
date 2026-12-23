@@ -648,6 +648,19 @@
     }
     if (isMaster) setTeacherBlocked(school, subject, teacher, false);
 
+    // Haftasiga 1 martalik himoya (Master PIN bundan mustasno)
+    if (!isMaster) {
+      const curWeek = getWeekKey(new Date());
+      const prevThisWeek = state.results.find(
+        (r) => r.school === school && r.subject === subject && r.name === teacher && getWeekKey(r) === curWeek
+      );
+      if (prevThisWeek) {
+        return showGateAlert(
+          `Siz joriy haftada diagnostikani allaqachon topşirgansiz (${prevThisWeek.correct}/${prevThisWeek.total} · ${String(prevThisWeek.percent).replace('.', ',')}%). Keyingi hafta qayta topşirişingiz mumkin.`
+        );
+      }
+    }
+
     if (state.teachers.length) {
       const rec = state.teachers.find((t) => t.school === school && t.subject === subject && t.name === teacher);
       if (!rec && !isMaster) return showGateAlert('Siz uşbu diagnostika röyxatida topilmadingiz.');
@@ -1139,8 +1152,26 @@
       return;
     }
 
+    // Öqituvçilar kesimida ösiş dinamikasi (xronologik tartibda)
+    const historyMap = new Map();
+    state.results.forEach((r) => {
+      const k = `${r.school}|${r.subject}|${r.name}`;
+      if (!historyMap.has(k)) historyMap.set(k, []);
+      historyMap.get(k).push(r);
+    });
+    historyMap.forEach((arr) => arr.sort((a, b) => getResultTime(a) - getResultTime(b)));
+
     $('monitoringBody').innerHTML = filtered.map((r, idx) => {
       const cls = r.percent < 60 ? 'weak' : r.percent < 80 ? 'mid' : 'good';
+      const hist = historyMap.get(`${r.school}|${r.subject}|${r.name}`) || [];
+      let dynHtml = '';
+      if (hist.length >= 2) {
+        const chain = hist.map((h) => `${String(h.percent).replace('.', ',')}%`).join(' → ');
+        const diff = Math.round((hist[hist.length - 1].percent - hist[0].percent) * 10) / 10;
+        const diffStr = diff > 0 ? `+${String(diff).replace('.', ',')}%` : `${String(diff).replace('.', ',')}%`;
+        const diffColor = diff >= 0 ? 'var(--ok)' : 'var(--bad)';
+        dynHtml = `<div style="font-size:0.71rem;color:var(--ink-2);margin-top:3px;white-space:nowrap;">${chain} <b style="color:${diffColor}">(${diffStr})</b></div>`;
+      }
       return `
         <tr>
           <td>${idx + 1}</td>
@@ -1148,7 +1179,7 @@
           <td>${esc(r.school)}</td>
           <td>${esc(r.subject)}</td>
           <td>${r.correct}/${r.total}</td>
-          <td><span class="status-tag ${cls}">${String(r.percent).replace('.', ',')}%</span></td>
+          <td><span class="status-tag ${cls}">${String(r.percent).replace('.', ',')}%</span>${dynHtml}</td>
           <td style="font-size:0.77rem;color:var(--muted);">${r.weakTopics?.length ? esc(r.weakTopics.join(', ')) : '—'}</td>
           <td>${esc(r.timeText || '—')}</td>
           <td style="font-size:0.76rem;color:var(--muted);white-space:nowrap;">${esc(r.date || '—')}</td>
@@ -1165,9 +1196,23 @@
     const target = state.results.find((r) => r.id === resId);
     if (!target) return;
 
-    const allAttempts = state.results.filter(
-      (r) => r.name === target.name && r.school === target.school
-    );
+    const allAttempts = state.results
+      .filter((r) => r.name === target.name && r.school === target.school && r.subject === target.subject)
+      .sort((a, b) => getResultTime(a) - getResultTime(b));
+
+    let dynamicsBanner = '';
+    if (allAttempts.length >= 2) {
+      const chain = allAttempts.map((a, i) => `${i + 1}-hafta: <b>${String(a.percent).replace('.', ',')}%</b>`).join(' → ');
+      const diff = Math.round((allAttempts[allAttempts.length - 1].percent - allAttempts[0].percent) * 10) / 10;
+      const diffStr = diff > 0 ? `+${String(diff).replace('.', ',')}%` : `${String(diff).replace('.', ',')}%`;
+      const diffCol = diff >= 0 ? 'var(--ok)' : 'var(--bad)';
+      dynamicsBanner = `
+        <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.84rem;">
+          📈 <b>Ösiş dinamikasi:</b> ${chain}
+          <span style="margin-left:8px;font-weight:800;color:${diffCol};">(${diffStr})</span>
+        </div>
+      `;
+    }
 
     $('tdName').textContent = target.name;
     $('tdMeta').textContent = `${target.school} · ${target.subject}`;
@@ -1210,6 +1255,7 @@
         : '<tr><td colspan="4" class="empty-state">Mavzular kesimidagi tafsilotlar bu urinış uçun yozilmagan.</td></tr>';
 
       $('tdBody').innerHTML = `
+        ${dynamicsBanner}
         <h4 style="margin:0 0 8px;font-size:0.9rem;">📋 Urinişlar böyiça natijalar</h4>
         <div class="table-wrap" style="margin-bottom:14px;">
           <table class="data-table">
@@ -1538,6 +1584,30 @@
   }
 
   // ---------- HELPERS ----------
+  function getResultTime(r) {
+    if (!r) return 0;
+    if (typeof r.ts === 'number' && r.ts > 0) return r.ts;
+    const idMatch = String(r.id || '').match(/att_(\d+)/);
+    if (idMatch) return Number(idMatch[1]);
+    const parsed = Date.parse(String(r.date || '').replace(' ', 'T'));
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
+  function getWeekKey(input) {
+    let d;
+    if (input instanceof Date) {
+      d = new Date(input.getTime());
+    } else if (input && typeof input === 'object') {
+      const ms = getResultTime(input);
+      d = ms ? new Date(ms) : null;
+    }
+    if (!d || isNaN(d.getTime())) return '';
+    const day = (d.getDay() + 6) % 7;
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() - day);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
   function renderMath(el) {
     if (!el || typeof window.renderMathInElement !== 'function') return;
     try {
