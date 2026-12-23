@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attestatsiya — O'qituvchilar uchun bepul tayyorgarlik platformasi</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #14213d;
+      --muted: #52607a;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --border: #e2e8f0;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --border: #334155;
+        --badge-bg: #1e3a8a;
+        --badge-text: #bfdbfe;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .domain-pill {
+      font-size: 0.8rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 56px 0;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      width: 100%;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--bg);
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #059669;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Attestatsiya Platformasi</div>
+        <span class="domain-pill">attestatsiya.umamatov.uz</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div class="status" style="margin-bottom: 12px;">
+          <span class="dot"></span> Platforma ishga tushirishga tayyor
+        </div>
+        <h1>O'qituvchilar uchun bepul attestatsiya tayyorgarlik markazi</h1>
+        <p class="lead">
+          <code>attestatsiya.umamatov.uz</code> subdomeni GitHub Pages'ga muvaffaqiyatli ulandi.
+          Tez orada bu yerda fanlar bo'yicha bepul sinov testlari, tahlillar va tayyorgarlik materiallari joylashtiriladi.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Fanlar bo'yicha testlar</h3>
+            <p>Malaka toifasini oshirish va tasdiqlash uchun tizimlashtirilgan mashq testlari.</p>
+          </div>
+          <div class="card">
+            <h3>Tezkor natija</h3>
+            <p>Har bir test yakunida to'g'ri va noto'g'ri javoblar bo'yicha aniq tahlil.</p>
+          </div>
+          <div class="card">
+            <h3>Bepul foydalanish</h3>
+            <p>Barcha ustozlar uchun ochiq va qulay tayyorgarlik muhiti.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 attestatsiya.umamatov.uz &middot; GitHub Pages orqali joylashtirilgan
+    </div>
+  </footer>
+</body>
+</html>
