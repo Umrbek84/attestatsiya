@@ -376,6 +376,7 @@
     localStorage.removeItem(KEYS.session);
     applyExamBlurMask(false);
     setTeacherBlocked(ex.school, ex.subject, ex.teacher, true);
+    sendBlockToSheet(ex);
 
     if ($('blockedReasonText')) {
       $('blockedReasonText').textContent = `${ex.teacher} (${ex.school}) — test maydonidan 4 marta çiqilgani sababli urinış 0 ball bilan bloklandi.`;
@@ -612,7 +613,7 @@
     el.hidden = !msg;
   }
 
-  function onEntrySubmit(e) {
+  async function onEntrySubmit(e) {
     e.preventDefault();
     showGateAlert('');
 
@@ -631,6 +632,13 @@
 
     if (!isOpen && !isMaster) {
       return showGateAlert('Test tizimi hozirda yopiq. Maʼlumot uçun boş mutaxassis bilan boğlaning.');
+    }
+
+    if (!isMaster) {
+      // Blok holati jadvalda ham saqlanadi: admin ruxsat bersa blok yechiladi, boşqa qurilmada ham blok qoladi
+      const holat = await fetchBlockState(school, subject, teacher);
+      if (holat === 'Ochiq') setTeacherBlocked(school, subject, teacher, false);
+      else if (holat === 'Yopiq') setTeacherBlocked(school, subject, teacher, true);
     }
 
     if (isTeacherBlocked(school, subject, teacher) && !isMaster) {
@@ -900,6 +908,35 @@
     renderAll();
     renderResultView(record);
     switchView('result');
+  }
+
+  // Bloklangan öqituvçini jadvalga (BLOKLANGANLAR) yozish — admin botda ruxsat beradi
+  async function sendBlockToSheet(ex) {
+    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
+    if (!url) return;
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tur: 'blok', school: ex.school, subject: ex.subject, name: ex.teacher, switches: ex.switches || 4 })
+      });
+    } catch (_) {}
+  }
+
+  // Jadvaldagi oxirgi blok holati: 'Yopiq' | 'Ochiq' | '' (yözuv yöq yoki aloqa yöq)
+  async function fetchBlockState(school, subject, name) {
+    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
+    if (!url) return '';
+    try {
+      const q = '?tur=blokHolat&school=' + encodeURIComponent(school) + '&subject=' + encodeURIComponent(subject) + '&name=' + encodeURIComponent(name);
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 4000);
+      const r = await fetch(url + q, { signal: ctl.signal });
+      clearTimeout(t);
+      const j = await r.json();
+      return j && j.ok ? String(j.ruxsat || '') : '';
+    } catch (_) { return ''; }
   }
 
   async function sendResultToSheet(record) {
