@@ -231,8 +231,6 @@
     $('btnQuitExam').addEventListener('click', confirmQuitExam);
 
     $('btnRetryWrong').addEventListener('click', retryWrongQuestions);
-    $('btnExportMyResult').addEventListener('click', exportCurrentResultCsv);
-    $('btnExportMyJson')?.addEventListener('click', exportCurrentResultJson);
     $('btnGoMonitoring').addEventListener('click', () => switchView('monitoring'));
     $('btnBackHome').addEventListener('click', () => switchView('home'));
 
