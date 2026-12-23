@@ -119,18 +119,22 @@
     // 1. Control sheet
     if (s.controlCsvUrl) {
       try {
-        const res = await fetch(s.controlCsvUrl, { cache: 'no-store' });
+        const sep = s.controlCsvUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${s.controlCsvUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
-          const rows = parseCsv(await res.text());
-          rows.forEach((r) => {
-            const k = (r[0] || '').toLowerCase();
-            const v = (r[1] || '').trim();
-            if (!v) return;
-            if (k.includes('status') || k.includes('holat')) state.remote.status = v;
-            else if (k === 'pin' || k.includes('kunlik')) state.remote.pin = v;
-            else if (k.includes('master')) state.remote.masterPin = v;
-            else if (k.includes('notice') || k.includes('elon')) state.remote.notice = v;
-          });
+          const text = await res.text();
+          if (!text.trim().startsWith('<!')) {
+            const rows = parseCsv(text);
+            rows.forEach((r) => {
+              const k = (r[0] || '').toLowerCase();
+              const v = (r[1] || '').trim();
+              if (!v) return;
+              if (k.includes('status') || k.includes('holat')) state.remote.status = v;
+              else if (k === 'pin' || k.includes('kunlik')) state.remote.pin = v;
+              else if (k.includes('master')) state.remote.masterPin = v;
+              else if (k.includes('notice') || k.includes('elon')) state.remote.notice = v;
+            });
+          }
         }
       } catch (e) { console.warn('Control sync error', e); }
     }
@@ -482,6 +486,11 @@
     const isOpen = String(state.remote.status).toLowerCase() !== 'yopiq';
     $('statusPill').classList.toggle('closed', !isOpen);
     $('statusText').textContent = isOpen ? 'OCHIQ' : 'YOPIQ';
+    if (!isOpen) {
+      showGateAlert('Test tizimi hozirda yopiq. Faqat boş mutaxassis (Master PIN) orqali kiriş mumkin.');
+    } else {
+      showGateAlert('');
+    }
     if (state.remote.notice) $('systemNoticeText').textContent = state.remote.notice;
 
     $('kpiSubjects').textContent = String(subjects.length);
