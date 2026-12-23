@@ -74,14 +74,27 @@
 
   async function loadLocalData() {
     try {
-      const [qRes, mRes, tRes] = await Promise.all([
-        fetch('data/questions.json'),
+      const bust = `?t=${Date.now()}`;
+      const [qRes, mRes, tRes, qmRes] = await Promise.all([
+        fetch('data/questions.json' + bust),
         fetch('data/subjects_meta.json').catch(() => null),
-        fetch('data/teachers.json').catch(() => null)
+        fetch('data/teachers.json' + bust).catch(() => null),
+        fetch('data/questions_meta.json' + bust).catch(() => null)
       ]);
       if (qRes.ok) state.questions = await qRes.json();
       if (mRes && mRes.ok) state.subjectsMeta = await mRes.json();
       if (tRes && tRes.ok) state.teachers = await tRes.json();
+      if (qmRes && qmRes.ok) {
+        const qm = await qmRes.json();
+        const box = $('questionsUpdateBox');
+        const txt = $('questionsUpdateText');
+        if (box && txt && qm && qm.updatedAt) {
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const when = qm.dateLabel === todayStr ? `Bugun (${qm.updatedAt})` : qm.updatedAt;
+          txt.textContent = `${when} yangi savollar çiqarildi: ${qm.week}-bosqiç · ${formatNum(qm.totalQuestions)} ta savol (har bir fandan ${qm.perSubject} tadan).`;
+          box.style.display = 'flex';
+        }
+      }
     } catch (e) {
       console.error('Maʼlumotlarni yuklaşda xatolik:', e);
     }
