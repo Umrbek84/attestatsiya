@@ -897,10 +897,29 @@ main.site-main {
   margin-top: 12px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   font-size: 0.75rem;
   color: var(--muted);
 }
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lg-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.lg-dot.lg-ans { background: var(--primary-soft); border-color: var(--primary-border); }
+.lg-dot.lg-flag { background: #fef3c7; border-color: #d97706; }
+.lg-dot.lg-empty { background: var(--surface-alt); border-color: var(--border); }
 
 /* ---------- RESULT & TOPIC DIAGNOSIS ---------- */
 .result-banner {
