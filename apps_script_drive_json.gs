@@ -38,6 +38,25 @@ function doGet(e) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+function doGet(e) {
+  try {
+    const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+    const files = folder.getFilesByName(JSON_FILENAME);
+    let jsonText = "[]";
+    if (files.hasNext()) {
+      const content = files.next().getBlob().getDataAsString("UTF-8");
+      if (content && content.trim().startsWith("[")) {
+        jsonText = content;
+      }
+    }
+    return ContentService.createTextOutput(jsonText)
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
 function doPost(e) {
   try {
     const payload = JSON.parse(e.postData.contents || "{}");

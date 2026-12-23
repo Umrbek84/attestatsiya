@@ -172,8 +172,26 @@
       } catch (e) { console.warn('Teachers sync error', e); }
     }
 
-    // 3. Results sheet (optional merge)
-    if (s.resultsCsvUrl) {
+    // 3. Results: avval Drive'dagi natijalar.json (Apps Script doGet) dan o'qiymiz, bo'lmasa Sheet CSV dan
+    let loadedFromJson = false;
+    if (s.submitScriptUrl) {
+      try {
+        const jRes = await fetch(`${s.submitScriptUrl}?action=results&t=${Date.now()}`, { cache: 'no-store' });
+        if (jRes.ok) {
+          const ct = jRes.headers.get('content-type') || '';
+          if (ct.includes('application/json') || ct.includes('text/plain')) {
+            const arr = await jRes.json();
+            if (Array.isArray(arr)) {
+              state.results = arr.filter((x) => x && x.name && x.subject);
+              saveResults();
+              loadedFromJson = true;
+            }
+          }
+        }
+      } catch (e) { console.warn('Drive JSON sync fallback to CSV:', e); }
+    }
+
+    if (!loadedFromJson && s.resultsCsvUrl) {
       try {
         const res = await fetch(s.resultsCsvUrl, { cache: 'no-store' });
         if (res.ok) {
