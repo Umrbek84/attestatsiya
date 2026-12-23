@@ -1419,7 +1419,7 @@
           <td>${i + 1}</td>
           <td><button type="button" class="teacher-link" data-dav-school="${esc(r.school)}">${esc(r.school)}</button></td>
           <td style="text-align:center;"><b>${r.plan}</b></td>
-          <td style="text-align:center;color:var(--ok);"><b>${r.done}</b></td>
+          <td style="text-align:center;color:${r.done > 0 ? 'var(--ok)' : 'var(--muted)'};"><b>${r.done > 0 ? r.done : '-'}</b></td>
           <td style="text-align:center;color:${r.debt > 0 ? 'var(--bad)' : 'var(--muted)'};"><b>${r.debt}</b></td>
           <td>
             <div class="dav-bar-wrap">
@@ -1437,7 +1437,7 @@
         <td></td>
         <td>JAMI (${rows.length} ta muassasa)</td>
         <td style="text-align:center;">${totPlan}</td>
-        <td style="text-align:center;color:var(--ok);">${totDone}</td>
+        <td style="text-align:center;color:${totDone > 0 ? 'var(--ok)' : 'var(--muted)'};">${totDone > 0 ? totDone : '-'}</td>
         <td style="text-align:center;color:var(--bad);">${totDebt}</td>
         <td>
           <div class="dav-bar-wrap">
