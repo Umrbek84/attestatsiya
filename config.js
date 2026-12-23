@@ -26,9 +26,9 @@ window.ATTEST_CONFIG = {
   // Google Sheets / Apps Script manzillari (ПЕД АТТЕСТАЦИЯ → attestatsiya.umamatov.uz)
   spreadsheetId: "19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo",
   sheets: {
-    controlCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/gviz/tq?tqx=out:csv&sheet=BOSHQARUV",
-    teachersCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/gviz/tq?tqx=out:csv&sheet=OQITUVCHILAR",
-    resultsCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/gviz/tq?tqx=out:csv&sheet=NATIJALAR",
+    controlCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/export?format=csv&gid=0",
+    teachersCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/export?format=csv&gid=1231021007",
+    resultsCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/export?format=csv&gid=1694162368",
     submitScriptUrl: "https://script.google.com/macros/s/AKfycbzm6QQHpGQKHQ1ztZM1zR_GkOXZaZu5nR99U_7HtDrPh0HkDkirVLFvJ5tHg9MdNaUP/exec"  // Google Apps Script Web App URL (POST natija yuboriş uçun)
   },
 

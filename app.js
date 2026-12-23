@@ -49,10 +49,11 @@
     initVisitorCounter();
     bindUI();
     await loadLocalData();
-    await syncRemoteSheets();
     loadResults();
     renderAll();
     checkSavedSession();
+    await syncRemoteSheets();
+    renderAll();
   });
 
   function initTheme() {
