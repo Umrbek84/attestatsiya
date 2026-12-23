@@ -1083,6 +1083,9 @@ main.site-main {
   padding: 14px 16px;
   background: var(--surface-alt);
   margin-bottom: 10px;
+}
+
+.review-item strong {
   white-space: pre-wrap;
 }
 
