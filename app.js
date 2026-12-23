@@ -235,7 +235,6 @@
     $('btnFinishExam').addEventListener('click', confirmFinishExam);
     $('btnQuitExam').addEventListener('click', confirmQuitExam);
 
-    $('btnRetryWrong').addEventListener('click', retryWrongQuestions);
     $('btnGoMonitoring').addEventListener('click', () => switchView('monitoring'));
     $('btnBackHome').addEventListener('click', () => switchView('home'));
 
@@ -1069,8 +1068,6 @@
     else verdict = 'Diqqat talab etiladi. Quyidagi qizil belgilangan mavzular böyiça maqsadli darslar zarur.';
     $('resVerdict').textContent = verdict;
 
-    $('btnRetryWrong').hidden = r.wrong + r.skipped === 0;
-
     state.reviewFilter = 'all';
     document.querySelectorAll('[data-review-filter]').forEach((b) => b.classList.toggle('active', b.dataset.reviewFilter === 'all'));
     renderReviewList();
@@ -1113,18 +1110,6 @@
     `;
     }).join('');
     renderMath($('reviewList'));
-  }
-
-  function retryWrongQuestions() {
-    const r = state.lastResult;
-    if (!r) return;
-    const wrongList = shuffleArray(
-      r.details
-        .filter((d) => !d.isCorrect)
-        .map(({ userAns, isSkipped, isCorrect, isFlagged, ...q }) => shuffleQuestionOptions(q))
-    );
-    if (!wrongList.length) return;
-    startExam({ teacher: r.name, school: r.school, subject: r.subject, list: wrongList, isRetryWrong: true });
   }
 
   // ---------- MONITORING ----------
