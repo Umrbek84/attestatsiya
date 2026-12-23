@@ -6,6 +6,7 @@
     theme: 'attest_theme_v1',
     session: 'attest_active_session_v1',
     results: 'attest_results_v1',
+    blocked: 'attest_blocked_v1',
     visits: 'attest_visits_v1'
   };
 
@@ -257,25 +258,183 @@
       }
     });
 
-    // Anti-cheat tab switch detection (7s immunity for mobile calls)
-    document.addEventListener('visibilitychange', () => {
+    // Full Anti-Cheat & AI Copy Protection (cloned from pedagog.umamatov.uz)
+    setupAntiCheatListeners();
+
+    $('btnBlockedHome')?.addEventListener('click', () => switchView('home'));
+    $('btnUnlockTeacher')?.addEventListener('click', unlockBlockedTeacher);
+  }
+
+  function getBlockedMap() {
+    try { return JSON.parse(localStorage.getItem(KEYS.blocked) || '{}'); } catch (_) { return {}; }
+  }
+
+  function isTeacherBlocked(school, subject, name) {
+    const map = getBlockedMap();
+    return Boolean(map[`${school}|${subject}|${name}`]);
+  }
+
+  function setTeacherBlocked(school, subject, name, blocked) {
+    const map = getBlockedMap();
+    const key = `${school}|${subject}|${name}`;
+    if (blocked) map[key] = { school, subject, name, at: new Date().toISOString() };
+    else delete map[key];
+    try { localStorage.setItem(KEYS.blocked, JSON.stringify(map)); } catch (_) {}
+  }
+
+  function unlockBlockedTeacher() {
+    const pin = ($('unlockMasterPin')?.value || '').trim();
+    if (pin !== String(state.remote.masterPin)) {
+      return showToast('Master PIN notöğri!', '🚫');
+    }
+    const ex = state.exam;
+    setTeacherBlocked(ex.school, ex.subject, ex.teacher, false);
+    if ($('unlockMasterPin')) $('unlockMasterPin').value = '';
+    showToast('Blokdan muvaffaqiyatli çiqarildi!', '🔓');
+    switchView('home');
+  }
+
+  function showToast(msg, icon = '⚠️') {
+    const box = $('toastContainer');
+    if (!box) return;
+    const item = document.createElement('div');
+    item.className = 'toast-item';
+    item.textContent = `${icon} ${msg}`;
+    box.appendChild(item);
+    setTimeout(() => item.remove(), 3500);
+  }
+
+  function applyExamBlurMask(isBlur) {
+    const layout = document.querySelector('#view-exam .exam-layout');
+    let overlay = $('examSecurityOverlay');
+
+    if (isBlur && state.exam.active) {
+      // DOM matnini tozalash (Gemini/ChatGPT kengaytmalari va yon panel öqiy olmasligi uçun!)
+      if ($('qText')) $('qText').textContent = '🔒 Xavfsizlik tizimi: Test maydoni nofaol bölgani uçun savol matni yaşirildi.';
+      if ($('optionsList')) $('optionsList').innerHTML = '';
+      if ($('qTopic')) $('qTopic').textContent = '🔒 Yaşirildi';
+      if (layout) layout.classList.add('exam-blurred');
+
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'examSecurityOverlay';
+        overlay.className = 'exam-security-overlay';
+        overlay.innerHTML = `
+          <div class="exam-security-card">
+            <div style="font-size:2.8rem;margin-bottom:8px;">🚨</div>
+            <h3 style="color:var(--bad);margin:0 0 8px;font-weight:800;">DIQQAT: TEST MAYDONI NOFAOL!</h3>
+            <p style="color:var(--ink-2);font-size:0.9rem;line-height:1.5;margin-bottom:14px;">
+              Kursoringiz test maydonidan taşqariga (sunʼiy intellekt, boşqa oyna yoki yon panelga) ötdi!<br>
+              <b>Xavfsizlik maqsadida savollar xotiradan yaşirildi va vaqt hisoblanmoqda.</b>
+            </p>
+            <div style="background:var(--bad-soft);color:var(--bad);padding:10px;border-radius:10px;font-weight:700;font-size:0.84rem;margin-bottom:14px;">
+              ⚠️ 4 marta takrorlansa, test avtomatik 0 ball bilan BLOKLANADI!
+            </div>
+            <button type="button" class="btn btn-primary" id="btnResumeFocus">TESTGA QAYTİŞ →</button>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+        $('btnResumeFocus').addEventListener('click', () => {
+          window.focus();
+          applyExamBlurMask(false);
+        });
+      }
+      overlay.style.display = 'flex';
+    } else {
+      if (layout) layout.classList.remove('exam-blurred');
+      if (overlay) overlay.style.display = 'none';
+      if (state.exam.active) renderQuestion();
+    }
+  }
+
+  function blockExamDueToCheating() {
+    clearInterval(state.exam.timerId);
+    const ex = state.exam;
+    ex.active = false;
+    localStorage.removeItem(KEYS.session);
+    applyExamBlurMask(false);
+    setTeacherBlocked(ex.school, ex.subject, ex.teacher, true);
+
+    if ($('blockedReasonText')) {
+      $('blockedReasonText').textContent = `${ex.teacher} (${ex.school}) — test maydonidan 4 marta çiqilgani sababli urinış 0 ball bilan bloklandi.`;
+    }
+    switchView('blocked');
+  }
+
+  function setupAntiCheatListeners() {
+    const triggerViolation = (awayMs) => {
       if (!state.exam.active) return;
-      if (document.hidden) {
-        state.exam.awayStart = Date.now();
-      } else if (state.exam.awayStart) {
+      if ($('appModal')?.classList.contains('open')) return;
+
+      state.exam.switches++;
+      if ($('switchCount')) $('switchCount').textContent = String(state.exam.switches);
+      saveSession();
+
+      const awaySec = Math.max(1, Math.round(awayMs / 1000));
+      const c = state.exam.switches;
+      if (c === 1) {
+        showModal('⚠️', 'OGOHLANTİRİŞ (1/3)!', `Test maydonidan çiqib, boşqa ilova, oyna yoki yon panelga (AI va h.k.) ötdingiz (<b>${awaySec} soniya</b>).<br><b style="color:var(--bad);">4-marta takrorlansa, testingiz avtomatik BLOKLANADI!</b>`);
+      } else if (c === 2) {
+        showModal('⚠️', 'OGOHLANTİRİŞ (2/3)!', `Siz yana test maydonidan çiqdingiz (${awaySec} soniya).<br>Diqqatingizni testda saqlang! Yana 2 ta çiqiş qoldi.`);
+      } else if (c === 3) {
+        showModal('🚨', 'OXIRGI OGOHLANTİRİŞ (3/3)!', `<b style="color:var(--bad);">OGOH BÖLING! Yana 1 marta çiqsangiz (4-marta), test şu zahotiyoq BLOKLANADI va 0 BALL bilan bekor qilinadi!</b>`);
+      } else if (c >= 4) {
+        blockExamDueToCheating();
+      }
+    };
+
+    const handleLeave = () => {
+      if (!state.exam.active) return;
+      applyExamBlurMask(true);
+      if ($('appModal')?.classList.contains('open')) return;
+      if (!state.exam.awayStart) state.exam.awayStart = Date.now();
+    };
+
+    const handleReturn = () => {
+      if (!state.exam.active) return;
+      applyExamBlurMask(false);
+      if (state.exam.awayStart > 0) {
         const awayMs = Date.now() - state.exam.awayStart;
         state.exam.awayStart = 0;
-        const limit = CFG.phoneCallImmunityMs || 7000;
-        if (awayMs > limit) {
-          state.exam.switches++;
-          $('switchCount').textContent = String(state.exam.switches);
-          saveSession();
-          if (state.exam.switches >= (CFG.maxTabSwitches || 3)) {
-            showModal('🚫', 'Test yakunlandi', 'Test oynasidan belgilangan miqdordan köp çiqilgani sababli natijangiz saqlandi va jarayon yakunlandi.', () => finishExam());
-          } else {
-            showModal('⚠️', 'Ogohlantiriş', `Test maydonidan çiqiş qayd etildi (${state.exam.switches}/${CFG.maxTabSwitches || 3}). Iltimos, test davomida boşqa oynaga ötmang.`);
-          }
+        if (awayMs >= 3000) {
+          triggerViolation(awayMs);
+        } else if (awayMs >= 800) {
+          showToast(`Qisqa çalğiş (${Math.max(1, Math.round(awayMs / 1000))} s). Test maydonidan çiqmang!`, '⚠️');
         }
+      }
+    };
+
+    document.addEventListener('visibilitychange', () => (document.hidden ? handleLeave() : handleReturn()));
+    window.addEventListener('blur', handleLeave);
+    window.addEventListener('focus', handleReturn);
+
+    document.addEventListener('contextmenu', (e) => {
+      if (state.exam.active) {
+        e.preventDefault();
+        showToast('Test paytida öng tugmani oçiş taqiqlangan!', '🚫');
+      }
+    });
+    document.addEventListener('copy', (e) => {
+      if (state.exam.active) {
+        e.preventDefault();
+        showToast('Savollarni sunʼiy intellektga köçiriş qatʼiyan taqiqlangan!', '🚫');
+      }
+    });
+    document.addEventListener('cut', (e) => {
+      if (state.exam.active) e.preventDefault();
+    });
+    document.addEventListener('selectstart', (e) => {
+      if (state.exam.active && !e.target.closest('input, textarea')) e.preventDefault();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!state.exam.active) return;
+      if ((e.ctrlKey || e.metaKey) && ['c', 'a', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        showToast('Klaviatura orqali köçiriş cheklangan!', '🚫');
+      }
+      if (e.key === 'F12' || e.key === 'PrintScreen' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
+        e.preventDefault();
+        showToast('Taqiqlangan tugma!', '🚫');
       }
     });
   }
@@ -285,10 +444,12 @@
       confirmQuitExam(() => switchView(name));
       return;
     }
-    ['home', 'exam', 'result', 'monitoring', 'topics'].forEach((v) => {
+    ['home', 'exam', 'result', 'monitoring', 'topics', 'blocked'].forEach((v) => {
       const el = $('view-' + v);
       if (el) el.hidden = v !== name;
     });
+    const examSection = $('view-exam');
+    if (examSection) examSection.classList.toggle('exam-protected', name === 'exam');
     document.querySelectorAll('[data-nav]').forEach((b) => {
       b.classList.toggle('active', b.dataset.nav === name);
     });
@@ -442,6 +603,14 @@
     if (!isOpen && !isMaster) {
       return showGateAlert('Test tizimi hozirda yopiq. Maʼlumot uçun boş mutaxassis bilan boğlaning.');
     }
+
+    if (isTeacherBlocked(school, subject, teacher) && !isMaster) {
+      state.exam.school = school;
+      state.exam.subject = subject;
+      state.exam.teacher = teacher;
+      return switchView('blocked');
+    }
+    if (isMaster) setTeacherBlocked(school, subject, teacher, false);
 
     if (state.teachers.length) {
       const rec = state.teachers.find((t) => t.school === school && t.subject === subject && t.name === teacher);
@@ -927,7 +1096,7 @@
   function showModal(icon, title, body, onOk, showCancel = false) {
     $('modalIcon').textContent = icon;
     $('modalTitle').textContent = title;
-    $('modalBody').textContent = body;
+    $('modalBody').innerHTML = body;
     $('modalCancelBtn').hidden = !showCancel;
     const ov = $('appModal');
     ov.classList.add('open');
