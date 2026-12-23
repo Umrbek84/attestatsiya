@@ -191,9 +191,12 @@
             weakTopics: (r[9] || '').split(';').map((x) => x.trim()).filter(Boolean),
             topics: []
           })).filter((x) => x.name && x.subject);
-          if (remoteRes.length) {
-            state.results = mergeResults(state.results, remoteRes);
-          }
+          const localById = new Map(state.results.map((x) => [x.id, x]));
+          state.results = remoteRes.map((r) => {
+            const loc = localById.get(r.id);
+            return loc ? { ...r, topics: loc.topics || [], details: loc.details || [] } : r;
+          });
+          saveResults();
         }
       } catch (e) { console.warn('Results sync error', e); }
     }
