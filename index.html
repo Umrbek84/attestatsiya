@@ -3,321 +3,417 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Attestatsiya — O'qituvchilar uchun bepul tayyorgarlik platformasi</title>
-  <meta
-    name="description"
-    content="attestatsiya.umamatov.uz — o'qituvchilar uchun fanlar bo'yicha bepul attestatsiya testlari, imtihon rejimi, tezkor izohlar va natijalar tahlili."
-  />
+  <title>attestatsiya.umamatov.uz — Dastlabki diagnostika va mavzular tahlili</title>
+  <meta name="description" content="Qöşköpir tumani taʼlim bölimi — attestatsiyada 40 balldan past natija olgan pedagoglar uçun dastlabki diagnostika, PIN-kodli kiriş, monitoring va mavzular kesimida tahlil platformasi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" id="brand-home-link" aria-label="Bosh sahifaga qaytish">
+  <!-- STICKY TOPBAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Boş sahifaga qaytiş">
         <span class="brand-mark" aria-hidden="true">A</span>
-        <span class="brand-text">
+        <span class="brand-title">
           <strong>Attestatsiya</strong>
-          <span>umamatov.uz</span>
+          <span>attestatsiya.umamatov.uz</span>
         </span>
-      </a>
+      </div>
 
-      <nav class="header-actions" aria-label="Asosiy boshqaruv">
-        <button type="button" class="btn btn-ghost" id="btn-open-history">
-          Natijalar <span class="count-badge" id="history-count">0</span>
-        </button>
-        <button type="button" class="btn btn-ghost" id="btn-open-import">
-          Baza yuklash
-        </button>
-        <button
-          type="button"
-          class="btn btn-icon"
-          id="btn-toggle-theme"
-          aria-label="Mavzuni almashtirish"
-          title="Yorug' / qorong'u rejim"
-        >
-          <span id="theme-icon" aria-hidden="true">◐</span>
-        </button>
+      <nav class="top-nav" aria-label="Asosiy bölimlar">
+        <button type="button" class="nav-pill active" data-nav="home">Diagnostika</button>
+        <button type="button" class="nav-pill" data-nav="monitoring">Monitoring</button>
+        <button type="button" class="nav-pill" data-nav="topics">Mavzular tahlili</button>
       </nav>
+
+      <div class="top-actions">
+        <div class="status-pill" id="statusPill" title="Tizim holati">
+          <span class="status-dot"></span>
+          <span id="statusText">OCHIQ</span>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Mavzuni almaştiriş" title="Yoruğ / qoronğu rejim">
+          ◐
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="top" class="site-main">
-    <!-- HOME VIEW -->
-    <section id="view-home" class="container view active" aria-labelledby="home-title">
-      <div class="hero">
-        <h1 id="home-title">O'qituvchilar uchun bepul attestatsiya tayyorgarlik platformasi</h1>
-        <p class="hero-lead">
-          O'zingizga kerakli fanni tanlang, mashq yoki imtihon rejimida test ishlang va
-          har bir javob bo'yicha aniq tahlil oling.
-        </p>
+  <main class="site-main">
+    <!-- ==================== VIEW 1: HOME / ENTRY GATE ==================== -->
+    <section id="view-home" class="container view">
+      <div class="hero-split">
+        <div class="hero-left">
+          <div class="eyebrow">Qöşköpir tumani taʼlim bölimi</div>
+          <h1>Dastlabki <span>diagnostika</span> va mavzular tahlili</h1>
+          <p class="hero-desc">
+            Attestatsiyada 40 balldan past natija qayd etgan öqituvçilar uçun şaxsiy PIN-kodli sinov platformasi. Har bir fan böyiça <strong>40 ta savol</strong> — yakunida natija va qaysi mavzulardan oqsaganlik böyiça aniq xulosa beriladi.
+          </p>
 
-        <div class="controls-bar" role="region" aria-label="Test sozlamalari">
-          <div class="control-group">
-            <label for="select-mode">Rejim</label>
-            <select id="select-mode">
-              <option value="practice">Mashq rejimi (darhol izoh bilan)</option>
-              <option value="exam">Imtihon rejimi (taymer bilan)</option>
-            </select>
+          <div class="notice-strip" id="systemNoticeBox">
+            <span>ℹ️</span>
+            <span id="systemNoticeText">Hozirda namuna bazasi (20 ta fan, har birida 40 ta savol) yuklangan. 2026-yilgi rasmiy spetsifikatsiya va öqituvçilar röyxati ulanganda tizim töliq işga tuşadi.</span>
           </div>
-          <div class="control-group">
-            <label for="select-limit">Savollar soni</label>
-            <select id="select-limit">
-              <option value="all">Barchasi</option>
-              <option value="5">5 ta</option>
-              <option value="10">10 ta</option>
-              <option value="20">20 ta</option>
-              <option value="30">30 ta</option>
-            </select>
+
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <span class="kpi-value" id="kpiSubjects">0</span>
+              <span class="kpi-label">Fanlar soni</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-value" id="kpiQuestions">0</span>
+              <span class="kpi-label">Jami savollar</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-value" id="kpiTeachers">0</span>
+              <span class="kpi-label">Röyxatdagi pedagog</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-value" id="kpiSubmitted">0</span>
+              <span class="kpi-label">Topşirganlar</span>
+            </div>
           </div>
-          <div class="control-group control-check">
-            <label class="checkbox-label">
-              <input type="checkbox" id="check-shuffle" checked />
-              <span>Savollarni aralashtirish</span>
-            </label>
-          </div>
-          <button type="button" class="btn btn-primary" id="btn-start-mixed">
-            Aralash testni boshlash
-          </button>
         </div>
 
-        <div class="stats-strip" aria-label="Platforma statistikasi">
-          <div class="stat-item">
-            <span class="stat-value" id="stat-subjects">0</span>
-            <span class="stat-label">Fanlar</span>
+        <!-- 4-STEP ENTRY GATE -->
+        <aside class="gate-card" aria-label="Diagnostikaga kiriş">
+          <div class="gate-head">
+            <h2>Diagnostikaga kiriş</h2>
+            <p>Maktab, fan va F.I.Sh. ni tanlab, berilgan PIN-kod bilan testni boşlang.</p>
           </div>
-          <div class="stat-item">
-            <span class="stat-value" id="stat-questions">0</span>
-            <span class="stat-label">Jami savollar</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value" id="stat-attempts">0</span>
-            <span class="stat-label">Yechilgan testlar</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value" id="stat-best">—</span>
-            <span class="stat-label">Eng yaxshi natija</span>
-          </div>
-        </div>
+
+          <div class="gate-alert" id="gateAlert" hidden></div>
+
+          <form id="entryForm" autocomplete="off">
+            <div class="field">
+              <label for="gateSchool"><span>1. Maktab</span></label>
+              <select id="gateSchool">
+                <option value="">Maktabni tanlang...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gateSubject"><span>2. Fan</span></label>
+              <select id="gateSubject">
+                <option value="">Fanni tanlang...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gateTeacher"><span>3. F.I.Sh.</span></label>
+              <select id="gateTeacher" style="display:none;">
+                <option value="">Öqituvçini tanlang...</option>
+              </select>
+              <input type="text" id="gateTeacherInput" placeholder="Familiya Ism Şarif (namuna rejim)" />
+            </div>
+
+            <div class="field">
+              <label for="gatePin">
+                <span>4. PIN-kod</span>
+                <span style="font-weight:500;color:var(--muted);">4 raqamli</span>
+              </label>
+              <div class="pin-row">
+                <input type="password" id="gatePin" maxlength="8" inputmode="numeric" placeholder="••••" />
+                <button type="button" class="btn btn-outline btn-sm" id="togglePinBtn" title="Körsatiş / Yaşiriş">👁</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="btnStartDiagnostic">
+              Testni boşlaş (40 savol)
+            </button>
+          </form>
+
+          <p class="gate-meta-note" id="gateHintNote">
+            Namuna rejimi faol: öqituvçilar röyxati Google Sheetʼga yuklangunça istalgan fan böyiça sinov ötkaziş mumkin.
+          </p>
+        </aside>
       </div>
 
-      <section class="subjects-section" aria-labelledby="subjects-heading">
-        <div class="section-head">
-          <h2 id="subjects-heading">Fanlar bo'yicha testlar</h2>
-          <input
-            type="search"
-            id="subject-search"
-            class="search-input"
-            placeholder="Fan nomini qidiring..."
-            aria-label="Fan nomini qidiring"
-          />
+      <!-- SUBJECTS CATALOG -->
+      <div class="section-header">
+        <div>
+          <h2>Fanlar böyiça namuna bazalar</h2>
+          <p>Har bir fan <code>pedagog.umamatov.uz</code> 6- va 5-maşğulotlaridan olingan 40 ta mavzulaştirilgan savoldan iborat.</p>
         </div>
-        <div class="subjects-grid" id="subjects-grid"></div>
-      </section>
+        <input type="search" id="subjectSearch" class="search-box" placeholder="Fan nomini qidiring..." />
+      </div>
+
+      <div class="subjects-grid" id="subjectsGrid"></div>
     </section>
 
-    <!-- QUIZ VIEW -->
-    <section id="view-quiz" class="container view" aria-label="Test jarayoni" hidden>
-      <div class="quiz-topbar">
-        <div class="quiz-meta">
-          <button type="button" class="btn btn-ghost btn-sm" id="btn-quit-quiz">
-            ← Orqaga
-          </button>
-          <div>
-            <h2 class="quiz-subject" id="quiz-subject-title">Fan nomi</h2>
-            <span class="quiz-mode-label" id="quiz-mode-label">Mashq rejimi</span>
+    <!-- ==================== VIEW 2: EXAM RUNNER ==================== -->
+    <section id="view-exam" class="container view" hidden>
+      <div class="exam-topbar">
+        <div class="exam-info">
+          <h2 id="examSubjectTitle">Fan nomi</h2>
+          <span id="examTeacherMeta">Öqituvçi · Maktab</span>
+        </div>
+        <div class="exam-telemetry">
+          <span class="chip" id="switchChip" title="Oyna/vkladkadan çiqişlar soni">Çiqiş: <b id="switchCount">0</b>/3</span>
+          <span class="chip timer" id="examTimer">60:00</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnQuitExam">Çiqiş</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnFinishExam">Yakunlaş</button>
+        </div>
+      </div>
+
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="exam-layout">
+        <article class="question-card">
+          <div class="question-head">
+            <div class="q-badges">
+              <span class="q-num-pill" id="qCounter">1 / 40</span>
+              <span class="q-topic-pill" id="qTopic">Mavzu</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnFlagQ" aria-pressed="false">
+              Belgilab qöyiş
+            </button>
           </div>
-        </div>
 
-        <div class="quiz-status">
-          <div class="timer" id="quiz-timer" aria-live="off">00:00</div>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-finish-quiz">
-            Yakunlash
-          </button>
-        </div>
-      </div>
+          <p class="question-text" id="qText"></p>
 
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" id="quiz-progress-fill"></div>
-      </div>
+          <div class="options-list" id="optionsList" role="radiogroup"></div>
 
-      <div class="quiz-card" id="quiz-card">
-        <div class="quiz-card-head">
-          <span class="question-counter" id="question-counter">1 / 10</span>
-          <button
-            type="button"
-            class="btn btn-ghost btn-sm flag-btn"
-            id="btn-flag-question"
-            aria-pressed="false"
-          >
-            Belgilab qo'yish
-          </button>
-        </div>
+          <div class="explanation-box" id="qExplanation" hidden>
+            <strong>Izoh:</strong> <span id="qExplanationText"></span>
+          </div>
 
-        <p class="question-text" id="question-text"></p>
+          <div class="question-footer">
+            <button type="button" class="btn btn-outline" id="btnPrevQ">← Oldingi</button>
+            <span style="font-size:0.78rem;color:var(--muted);">Klaviatura: 1–4 variant · ← / → savol</span>
+            <button type="button" class="btn btn-primary" id="btnNextQ">Keyingi →</button>
+          </div>
+        </article>
 
-        <div class="options-list" id="options-list" role="radiogroup" aria-label="Javob variantlari"></div>
-
-        <div class="explanation-box" id="explanation-box" hidden>
-          <strong id="explanation-title">Izoh</strong>
-          <p id="explanation-text"></p>
-        </div>
-
-        <div class="quiz-nav">
-          <button type="button" class="btn btn-outline" id="btn-prev-question">
-            ← Oldingi
-          </button>
-          <span class="kbd-hint">Klaviatura: 1–4 variant, ← / → savol</span>
-          <button type="button" class="btn btn-primary" id="btn-next-question">
-            Keyingi →
-          </button>
-        </div>
-      </div>
-
-      <div class="navigator-panel" aria-label="Savollar ro'yxati">
-        <div class="navigator-head">
-          <span>Savollar xaritasi</span>
-          <span class="navigator-legend">
-            <span><i class="dot dot-answered"></i> Javob berilgan</span>
-            <span><i class="dot dot-flagged"></i> Belgilangan</span>
-          </span>
-        </div>
-        <div class="navigator-grid" id="navigator-grid"></div>
+        <aside class="map-panel" aria-label="Savollar xaritasi">
+          <h3>Savollar xaritasi (<span id="answeredCount">0</span>/<span id="totalCount">40</span>)</h3>
+          <div class="map-grid" id="mapGrid"></div>
+          <div class="map-legend">
+            <span>• Yaşıl-moviy: javob berilgan</span>
+            <span>• Sariq: belgilab qöyilgan</span>
+            <span>• Oq: javob berilmagan</span>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- RESULT VIEW -->
-    <section id="view-result" class="container view" aria-labelledby="result-heading" hidden>
-      <div class="result-summary-card">
-        <div class="result-score-block">
-          <div class="score-ring" id="result-score-ring">
-            <span id="result-percent">0%</span>
-          </div>
-          <div>
-            <p class="result-eyebrow" id="result-subject-label">Natija</p>
-            <h2 id="result-heading">Test yakunlandi</h2>
-            <p class="result-tier" id="result-tier"></p>
-          </div>
+    <!-- ==================== VIEW 3: RESULT & TOPIC DIAGNOSIS ==================== -->
+    <section id="view-result" class="container view" hidden>
+      <div class="result-banner">
+        <div class="score-badge">
+          <strong id="resScore">0/40</strong>
+          <span id="resPercent">0%</span>
         </div>
+        <div>
+          <div class="eyebrow" id="resSubjectBadge">Natija</div>
+          <h2 id="resTeacherTitle" style="margin:0 0 6px;">Öqituvçi F.I.Sh.</h2>
+          <p id="resVerdict" style="margin:0;color:var(--ink-2);font-size:0.92rem;"></p>
 
-        <div class="result-metrics">
-          <div class="metric metric-correct">
-            <span class="metric-value" id="res-correct">0</span>
-            <span class="metric-label">To'g'ri</span>
+          <div class="result-metrics">
+            <div class="metric-box"><b id="resCorrect" style="color:var(--ok);">0</b><span>Töğri</span></div>
+            <div class="metric-box"><b id="resWrong" style="color:var(--bad);">0</b><span>Xato</span></div>
+            <div class="metric-box"><b id="resSkipped">0</b><span>Javobsiz</span></div>
+            <div class="metric-box"><b id="resTime">00:00</b><span>Sarflangan vaqt</span></div>
           </div>
-          <div class="metric metric-wrong">
-            <span class="metric-value" id="res-wrong">0</span>
-            <span class="metric-label">Xato</span>
-          </div>
-          <div class="metric metric-skipped">
-            <span class="metric-value" id="res-skipped">0</span>
-            <span class="metric-label">Javobsiz</span>
-          </div>
-          <div class="metric">
-            <span class="metric-value" id="res-time">00:00</span>
-            <span class="metric-label">Sarflangan vaqt</span>
-          </div>
-        </div>
 
-        <div class="result-actions">
-          <button type="button" class="btn btn-primary" id="btn-retry-wrong" hidden>
-            Xatolar ustida ishlash
-          </button>
-          <button type="button" class="btn btn-outline" id="btn-retry-all">
-            Qayta topshirish
-          </button>
-          <button type="button" class="btn btn-ghost" id="btn-back-home">
-            Bosh sahifaga
-          </button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnRetryWrong" hidden>Xatolar ustida işlaş</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportMyResult">CSV yuklab oliş</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnGoMonitoring">Monitoringga ötiş</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnBackHome">Boş sahifaga</button>
+          </div>
         </div>
       </div>
 
-      <section class="review-section" aria-label="Javoblar tahlili">
-        <div class="section-head">
-          <h3>Savollar tahlili</h3>
-          <div class="filter-tabs" role="tablist" aria-label="Natijani filtrlash">
-            <button type="button" class="tab active" data-filter="all" id="tab-filter-all">Barchasi</button>
-            <button type="button" class="tab" data-filter="wrong" id="tab-filter-wrong">Xatolar</button>
-            <button type="button" class="tab" data-filter="flagged" id="tab-filter-flagged">Belgilanganlar</button>
+      <div class="panel-card">
+        <h3>Mavzular kesimida diagnostika (Qaysi mavzulardan oqsayapti?)</h3>
+        <p class="panel-sub">Eng past natija qayd etilgan mavzular yuqorida körsatilgan. 60% dan past mavzular — asosiy eʼtibor qaratilişi lozim bölgan yönalişlar.</p>
+        <div class="topic-list" id="resTopicList"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div>
+            <h3>Savollar tahlili</h3>
+            <p class="panel-sub" style="margin:0;">Har bir savol böyiça töğri javob va izoh</p>
+          </div>
+          <div class="filter-tabs">
+            <button type="button" class="nav-pill active" data-review-filter="all">Barçasi</button>
+            <button type="button" class="nav-pill" data-review-filter="wrong">Xatolar</button>
+            <button type="button" class="nav-pill" data-review-filter="flagged">Belgilanganlar</button>
           </div>
         </div>
-        <div class="review-list" id="review-list"></div>
-      </section>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MONITORING ==================== -->
+    <section id="view-monitoring" class="container view" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Monitoring va natijalar jadvali</h2>
+          <p>Barça topşirilgan diagnostika natijalari — maktab, fan va oqsayotgan mavzular kesimida.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnExportMonitoring">CSV eksport</button>
+      </div>
+
+      <div class="kpi-row" style="margin-bottom:16px;">
+        <div class="kpi-card">
+          <span class="kpi-value" id="monTotal">0</span>
+          <span class="kpi-label">Jami topşirganlar</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="monAvg">0%</span>
+          <span class="kpi-label">Örtaça natija</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="monHigh">0</span>
+          <span class="kpi-label">60% va yuqori</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="monLow">0</span>
+          <span class="kpi-label">60% dan past</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="monSearch" class="search-box" placeholder="F.I.Sh. böyiça qidiriş..." style="min-width:0;" />
+        <select id="monSchool" class="search-box" style="min-width:0;"><option value="">Barça maktablar</option></select>
+        <select id="monSubject" class="search-box" style="min-width:0;"><option value="">Barça fanlar</option></select>
+        <select id="monStatus" class="search-box" style="min-width:0;">
+          <option value="">Barça natijalar</option>
+          <option value="low">60% dan past (diqqat talab)</option>
+          <option value="good">60% va yuqori</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>F.I.Sh.</th>
+              <th>Maktab</th>
+              <th>Fan</th>
+              <th>Ball</th>
+              <th>Foiz</th>
+              <th>Eng sust mavzular</th>
+              <th>Vaqt</th>
+              <th>Sana</th>
+            </tr>
+          </thead>
+          <tbody id="monitoringBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: TOPIC WEAKNESS MATRIX ==================== -->
+    <section id="view-topics" class="container view" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Mavzular kesimida tahlil</h2>
+          <p>Topşirilgan natijalar asosida qaysi fanlarda va qaysi mavzularda öqituvçilar eng köp qiynalayotganini aniqlaydi.</p>
+        </div>
+        <select id="topicSubjectFilter" class="search-box">
+          <option value="">Barça fanlar</option>
+        </select>
+      </div>
+
+      <div class="panel-card">
+        <div id="topicsMatrixContainer"></div>
+      </div>
     </section>
   </main>
 
+  <!-- WARNING / RESUME MODAL -->
+  <div class="modal-overlay" id="appModal">
+    <div class="modal-box">
+      <div id="modalIcon" style="font-size:2.4rem;">⚠️</div>
+      <h3 id="modalTitle">Diqqat</h3>
+      <p id="modalBody" style="font-size:0.9rem;color:var(--ink-2);line-height:1.55;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;">
+        <button type="button" class="btn btn-outline btn-sm" id="modalCancelBtn" hidden>Bekor qiliş</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modalOkBtn">Tuşundim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL FOOTER (UMRBEK MAMATOV) -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 <strong>attestatsiya.umamatov.uz</strong> — O'qituvchilar uchun bepul tayyorgarlik</span>
-      <span class="footer-note">Savollar va natijalar brauzeringizda xavfsiz saqlanadi.</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="f-top">
+            <img class="f-logo" alt="Umrbek Mamatov" src="assets/umrbek-mamatov.jpg" />
+            <div>
+              <div class="f-name">Umrbek Mamatov</div>
+              <div class="f-role">BOŞ MUTAXASSIS</div>
+              <div class="f-slogan">Taʼlim sifati — kelajak kafolati</div>
+            </div>
+          </div>
+          <div class="f-desc">
+            Qöşköpir tumani taʼlim bölimi — attestatsiya dastlabki diagnostikasi, mavzular kesimida monitoring va axborot portali.
+          </div>
+          <div class="f-links">
+            <a href="https://instagram.com/umrbek_mamatov" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              Instagram (@umrbek_mamatov)
+            </a>
+            <a href="https://t.me/umrbek_mamatov" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.44-.751-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.155.232.171.326.016.094.036.308.02.475z"/></svg>
+              Telegram (@umrbek_mamatov)
+            </a>
+            <a href="https://facebook.com/Umrbek Mamatov" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+            <a href="tel:+998996601415">
+              <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+              +998 99 660 14 15
+            </a>
+            <a href="mailto:umrbek84@gmail.com">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              umrbek84@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <div class="visitor-box">
+          <h5>Sayt kiriş-çiqiş hisoblagiči</h5>
+          <div class="visitor-stats">
+            <div class="v-item">
+              <strong id="visitLocalCount">1</strong>
+              <span>Uşbu brauzerda taşrif</span>
+            </div>
+            <div class="v-item">
+              <strong id="visitSessionTests">0</strong>
+              <span>Topşirilgan diagnostika</span>
+            </div>
+          </div>
+          <p style="margin:10px 0 0;font-size:0.72rem;color:#9ebcb6;">
+            Umumiy jonli statistika GoatCounter orqali yuritiladi.
+          </p>
+        </div>
+      </div>
+
+      <div class="f-copy">
+        <span>© 2026 Umrbek Mamatov. Barça huquqlar himoyalangan.</span>
+        <span>attestatsiya.umamatov.uz · Qöşköpir tumani taʼlim bölimi</span>
+      </div>
     </div>
   </footer>
 
-  <!-- HISTORY MODAL -->
-  <dialog id="modal-history" class="modal" aria-labelledby="history-modal-title">
-    <div class="modal-inner">
-      <div class="modal-head">
-        <h2 id="history-modal-title">Oxirgi natijalar</h2>
-        <button type="button" class="btn btn-icon" data-close="modal-history" aria-label="Yopish">✕</button>
-      </div>
-      <div class="modal-body" id="history-list"></div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" id="btn-clear-history">Tarixni tozalash</button>
-        <button type="button" class="btn btn-primary" data-close="modal-history">Yopish</button>
-      </div>
-    </div>
-  </dialog>
+  <!-- Floating portal back button -->
+  <a id="um-portal-back" href="https://umamatov.uz/" title="Asosiy portalga qaytiş">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    <span>Asosiy portal</span>
+  </a>
 
-  <!-- IMPORT MODAL -->
-  <dialog id="modal-import" class="modal" aria-labelledby="import-modal-title">
-    <div class="modal-inner">
-      <div class="modal-head">
-        <h2 id="import-modal-title">O'z savollar bazangizni yuklash</h2>
-        <button type="button" class="btn btn-icon" data-close="modal-import" aria-label="Yopish">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-intro">
-          O'zingiz tayyorlagan <code>.json</code> yoki <code>.csv</code> faylni yuklab, test bazasini
-          darhol kengaytirishingiz mumkin. Fayl faqat brauzeringizda (<code>localStorage</code>) saqlanadi.
-        </p>
-
-        <div class="import-box">
-          <label for="input-import-file" class="file-label">
-            <strong>Fayl tanlang (.json yoki .csv)</strong>
-            <span>UTF-8 formatida</span>
-          </label>
-          <input type="file" id="input-import-file" accept=".json,.csv,application/json,text/csv" />
-        </div>
-
-        <p class="import-feedback" id="import-feedback" hidden></p>
-
-        <div class="template-links">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-download-json-tpl">
-            JSON shablon yuklab olish
-          </button>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-download-csv-tpl">
-            CSV shablon yuklab olish
-          </button>
-        </div>
-
-        <details class="format-help">
-          <summary>CSV ustunlari formati</summary>
-          <pre>subject,question,optionA,optionB,optionC,optionD,correct,explanation
-Fizika,"Tezlik birligi nima?","m/s","kg","N","J","A","SI tizimida tezlik birligi m/s."</pre>
-        </details>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" id="btn-reset-bank">Boshlang'ich bazani tiklash</button>
-        <button type="button" class="btn btn-primary" data-close="modal-import">Tayyor</button>
-      </div>
-    </div>
-  </dialog>
-
+  <script src="config.js"></script>
   <script src="app.js" defer></script>
+  <script data-goatcounter="https://umamatov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

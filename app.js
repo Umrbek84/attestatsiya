@@ -1,823 +1,950 @@
 (() => {
-  "use strict";
+  'use strict';
 
-  const STORAGE_KEYS = {
-    theme: "att_theme_v1",
-    history: "att_history_v1",
-    customBank: "att_custom_bank_v1",
+  const CFG = window.ATTEST_CONFIG || {};
+  const KEYS = {
+    theme: 'attest_theme_v1',
+    session: 'attest_active_session_v1',
+    results: 'attest_results_v1',
+    visits: 'attest_visits_v1'
   };
 
-  const LETTERS = ["A", "B", "C", "D", "E", "F"];
-  const EXAM_SECONDS_PER_QUESTION = 90;
-
   const state = {
-    baseSubjects: [],
-    subjects: [],
-    session: null,
-    timerId: null,
-    reviewFilter: "all",
+    questions: [],
+    subjectsMeta: [],
+    teachers: [], // [{school, subject, name, pin, prevScore}]
+    results: [],
+    remote: {
+      status: CFG.defaultStatus || 'Ochiq',
+      pin: CFG.defaultPin || '',
+      masterPin: CFG.masterPin || '',
+      notice: ''
+    },
+    exam: {
+      active: false,
+      teacher: '',
+      school: '',
+      subject: '',
+      isRetryWrong: false,
+      list: [],
+      answers: {},
+      flagged: new Set(),
+      index: 0,
+      secondsLeft: (CFG.defaultMinutes || 60) * 60,
+      startTime: 0,
+      switches: 0,
+      awayStart: 0,
+      timerId: null
+    },
+    lastResult: null,
+    reviewFilter: 'all'
   };
 
   const $ = (id) => document.getElementById(id);
 
-  function escapeHtml(value) {
-    return String(value ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
+  // ---------- INIT ----------
+  document.addEventListener('DOMContentLoaded', async () => {
+    initTheme();
+    initVisitorCounter();
+    bindUI();
+    await loadLocalData();
+    await syncRemoteSheets();
+    loadResults();
+    renderAll();
+    checkSavedSession();
+  });
 
-  function shuffle(array) {
-    const arr = array.slice();
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
-
-  function formatTime(totalSeconds) {
-    const s = Math.max(0, Math.floor(totalSeconds));
-    const mins = Math.floor(s / 60);
-    const secs = s % 60;
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-  }
-
-  function slugify(text) {
-    return String(text || "fan")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "fan";
-  }
-
-  function readJsonStorage(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch {
-      return fallback;
-    }
-  }
-
-  function writeJsonStorage(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      // Ignore quota errors gracefully.
-    }
-  }
-
-  // Theme
   function initTheme() {
-    const saved = localStorage.getItem(STORAGE_KEYS.theme);
-    const theme = saved === "dark" || saved === "light"
-      ? saved
-      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    applyTheme(theme);
+    const saved = localStorage.getItem(KEYS.theme) || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+    $('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(KEYS.theme, next);
+    });
   }
 
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(STORAGE_KEYS.theme, theme);
-    const icon = $("theme-icon");
-    if (icon) icon.textContent = theme === "dark" ? "☀" : "◐";
+  function initVisitorCounter() {
+    const n = (parseInt(localStorage.getItem(KEYS.visits) || '0', 10) || 0) + 1;
+    localStorage.setItem(KEYS.visits, String(n));
+    if ($('visitLocalCount')) $('visitLocalCount').textContent = String(n);
   }
 
-  // Data loading & merging
-  function mergeBanks(baseSubjects, customSubjects) {
-    const map = new Map();
-    for (const subj of baseSubjects) {
-      map.set(subj.id, {
-        ...subj,
-        questions: (subj.questions || []).slice(),
-      });
+  async function loadLocalData() {
+    try {
+      const [qRes, mRes, tRes] = await Promise.all([
+        fetch('data/questions.json'),
+        fetch('data/subjects_meta.json').catch(() => null),
+        fetch('data/teachers.json').catch(() => null)
+      ]);
+      if (qRes.ok) state.questions = await qRes.json();
+      if (mRes && mRes.ok) state.subjectsMeta = await mRes.json();
+      if (tRes && tRes.ok) state.teachers = await tRes.json();
+    } catch (e) {
+      console.error('Maʼlumotlarni yuklaşda xatolik:', e);
     }
-    for (const custom of customSubjects || []) {
-      const id = custom.id || slugify(custom.name);
-      if (map.has(id)) {
-        const existing = map.get(id);
-        const seen = new Set(existing.questions.map((q) => q.question.trim().toLowerCase()));
-        for (const q of custom.questions || []) {
-          const key = (q.question || "").trim().toLowerCase();
-          if (key && !seen.has(key)) {
-            existing.questions.push(q);
-            seen.add(key);
-          }
-        }
+  }
+
+  // ---------- CSV PARSER ----------
+  function parseCsv(text) {
+    const rows = [];
+    let row = [], cell = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], next = text[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') inQuotes = false;
+        else cell += ch;
       } else {
-        map.set(id, {
-          id,
-          name: custom.name || "Yangi fan",
-          description: custom.description || "Foydalanuvchi yuklagan savollar",
-          questions: (custom.questions || []).slice(),
-        });
+        if (ch === '"') inQuotes = true;
+        else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+        else if (ch === '\n' || ch === '\r') {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some((v) => v !== '')) rows.push(row);
+          row = []; cell = '';
+        } else cell += ch;
       }
     }
-    return Array.from(map.values());
+    if (cell.length || row.length) {
+      row.push(cell.trim());
+      if (row.some((v) => v !== '')) rows.push(row);
+    }
+    return rows;
   }
 
-  async function loadBank() {
+  async function syncRemoteSheets() {
+    const s = CFG.sheets || {};
+    // 1. Control sheet
+    if (s.controlCsvUrl) {
+      try {
+        const res = await fetch(s.controlCsvUrl, { cache: 'no-store' });
+        if (res.ok) {
+          const rows = parseCsv(await res.text());
+          rows.forEach((r) => {
+            const k = (r[0] || '').toLowerCase();
+            const v = (r[1] || '').trim();
+            if (!v) return;
+            if (k.includes('status') || k.includes('holat')) state.remote.status = v;
+            else if (k === 'pin' || k.includes('kunlik')) state.remote.pin = v;
+            else if (k.includes('master')) state.remote.masterPin = v;
+            else if (k.includes('notice') || k.includes('elon')) state.remote.notice = v;
+          });
+        }
+      } catch (e) { console.warn('Control sync error', e); }
+    }
+
+    // 2. Teachers list sheet
+    if (s.teachersCsvUrl) {
+      try {
+        const res = await fetch(s.teachersCsvUrl, { cache: 'no-store' });
+        if (res.ok) {
+          const rows = parseCsv(await res.text());
+          const body = rows.slice(1);
+          const parsed = body.map((r) => ({
+            school: r[0] || '',
+            subject: r[1] || '',
+            name: r[2] || '',
+            pin: r[3] || '',
+            prevScore: r[4] || ''
+          })).filter((t) => t.name && t.subject);
+          if (parsed.length) state.teachers = parsed;
+        }
+      } catch (e) { console.warn('Teachers sync error', e); }
+    }
+
+    // 3. Results sheet (optional merge)
+    if (s.resultsCsvUrl) {
+      try {
+        const res = await fetch(s.resultsCsvUrl, { cache: 'no-store' });
+        if (res.ok) {
+          const rows = parseCsv(await res.text()).slice(1);
+          const remoteRes = rows.map((r) => ({
+            id: r[0] || ('r_' + Math.random().toString(36).slice(2, 8)),
+            date: r[1] || '',
+            school: r[2] || '',
+            subject: r[3] || '',
+            name: r[4] || '',
+            correct: Number(r[5]) || 0,
+            total: Number(r[6]) || 40,
+            percent: Number(r[7]) || 0,
+            timeText: r[8] || '',
+            weakTopics: (r[9] || '').split(';').map((x) => x.trim()).filter(Boolean),
+            topics: []
+          })).filter((x) => x.name && x.subject);
+          if (remoteRes.length) {
+            state.results = mergeResults(state.results, remoteRes);
+          }
+        }
+      } catch (e) { console.warn('Results sync error', e); }
+    }
+  }
+
+  function mergeResults(localArr, remoteArr) {
+    const map = new Map();
+    [...remoteArr, ...localArr].forEach((item) => {
+      const key = item.id || `${item.name}|${item.subject}|${item.date}`;
+      map.set(key, item);
+    });
+    return Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  }
+
+  function loadResults() {
     try {
-      const res = await fetch("data/questions.json", { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      state.baseSubjects = Array.isArray(data.subjects) ? data.subjects : [];
-    } catch {
-      state.baseSubjects = [];
-    }
-    const custom = readJsonStorage(STORAGE_KEYS.customBank, []);
-    state.subjects = mergeBanks(state.baseSubjects, custom);
-    renderHome();
+      const raw = JSON.parse(localStorage.getItem(KEYS.results) || '[]');
+      if (Array.isArray(raw)) state.results = mergeResults(raw, state.results);
+    } catch (_) {}
   }
 
-  // Views
-  function showView(name) {
-    $("view-home").hidden = name !== "home";
-    $("view-quiz").hidden = name !== "quiz";
-    $("view-result").hidden = name !== "result";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function saveResults() {
+    try {
+      localStorage.setItem(KEYS.results, JSON.stringify(state.results.slice(0, 500)));
+    } catch (_) {}
   }
 
-  // Home rendering
-  function renderHome() {
-    const totalQuestions = state.subjects.reduce((acc, s) => acc + s.questions.length, 0);
-    const history = readJsonStorage(STORAGE_KEYS.history, []);
-    const best = history.length ? Math.max(...history.map((h) => h.percent)) : null;
-
-    $("stat-subjects").textContent = String(state.subjects.length);
-    $("stat-questions").textContent = String(totalQuestions);
-    $("stat-attempts").textContent = String(history.length);
-    $("stat-best").textContent = best !== null ? `${best}%` : "—";
-    $("history-count").textContent = String(history.length);
-
-    renderSubjectCards($("subject-search").value.trim().toLowerCase());
-  }
-
-  function renderSubjectCards(query) {
-    const grid = $("subjects-grid");
-    const list = state.subjects.filter((s) => {
-      if (!query) return true;
-      return s.name.toLowerCase().includes(query) || (s.description || "").toLowerCase().includes(query);
+  // ---------- UI BINDINGS ----------
+  function bindUI() {
+    $('brandHome').addEventListener('click', () => switchView('home'));
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.nav));
     });
 
-    if (!list.length) {
-      grid.innerHTML = `<p class="empty-state">Mos keladigan fan topilmadi.</p>`;
+    $('togglePinBtn').addEventListener('click', () => {
+      const inp = $('gatePin');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    $('gateSchool').addEventListener('change', onGateSchoolChange);
+    $('gateSubject').addEventListener('change', onGateSubjectChange);
+    $('entryForm').addEventListener('submit', onEntrySubmit);
+    $('subjectSearch').addEventListener('input', renderSubjectsGrid);
+
+    $('btnPrevQ').addEventListener('click', () => goQuestion(state.exam.index - 1));
+    $('btnNextQ').addEventListener('click', () => goQuestion(state.exam.index + 1));
+    $('btnFlagQ').addEventListener('click', toggleFlag);
+    $('btnFinishExam').addEventListener('click', confirmFinishExam);
+    $('btnQuitExam').addEventListener('click', confirmQuitExam);
+
+    $('btnRetryWrong').addEventListener('click', retryWrongQuestions);
+    $('btnExportMyResult').addEventListener('click', exportCurrentResultCsv);
+    $('btnGoMonitoring').addEventListener('click', () => switchView('monitoring'));
+    $('btnBackHome').addEventListener('click', () => switchView('home'));
+
+    document.querySelectorAll('[data-review-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-review-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.reviewFilter = btn.dataset.reviewFilter;
+        renderReviewList();
+      });
+    });
+
+    ['monSearch', 'monSchool', 'monSubject', 'monStatus'].forEach((id) => {
+      $(id).addEventListener('input', renderMonitoring);
+      $(id).addEventListener('change', renderMonitoring);
+    });
+    $('btnExportMonitoring').addEventListener('click', exportMonitoringCsv);
+    $('topicSubjectFilter').addEventListener('change', renderTopicsMatrix);
+
+    // Keyboard shortcuts during exam
+    document.addEventListener('keydown', (e) => {
+      if (!state.exam.active) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowRight') goQuestion(state.exam.index + 1);
+      else if (e.key === 'ArrowLeft') goQuestion(state.exam.index - 1);
+      else if (['1', '2', '3', '4'].includes(e.key)) {
+        selectOption(parseInt(e.key, 10) - 1);
+      }
+    });
+
+    // Anti-cheat tab switch detection (7s immunity for mobile calls)
+    document.addEventListener('visibilitychange', () => {
+      if (!state.exam.active) return;
+      if (document.hidden) {
+        state.exam.awayStart = Date.now();
+      } else if (state.exam.awayStart) {
+        const awayMs = Date.now() - state.exam.awayStart;
+        state.exam.awayStart = 0;
+        const limit = CFG.phoneCallImmunityMs || 7000;
+        if (awayMs > limit) {
+          state.exam.switches++;
+          $('switchCount').textContent = String(state.exam.switches);
+          saveSession();
+          if (state.exam.switches >= (CFG.maxTabSwitches || 3)) {
+            showModal('🚫', 'Test yakunlandi', 'Test oynasidan belgilangan miqdordan köp çiqilgani sababli natijangiz saqlandi va jarayon yakunlandi.', () => finishExam());
+          } else {
+            showModal('⚠️', 'Ogohlantiriş', `Test maydonidan çiqiş qayd etildi (${state.exam.switches}/${CFG.maxTabSwitches || 3}). Iltimos, test davomida boşqa oynaga ötmang.`);
+          }
+        }
+      }
+    });
+  }
+
+  function switchView(name) {
+    if (state.exam.active && name !== 'exam') {
+      confirmQuitExam(() => switchView(name));
+      return;
+    }
+    ['home', 'exam', 'result', 'monitoring', 'topics'].forEach((v) => {
+      const el = $('view-' + v);
+      if (el) el.hidden = v !== name;
+    });
+    document.querySelectorAll('[data-nav]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.nav === name);
+    });
+    if (name === 'monitoring') renderMonitoring();
+    if (name === 'topics') renderTopicsMatrix();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- RENDER HOME ----------
+  function renderAll() {
+    const subjects = getSubjects();
+    const isOpen = String(state.remote.status).toLowerCase() !== 'yopiq';
+    $('statusPill').classList.toggle('closed', !isOpen);
+    $('statusText').textContent = isOpen ? 'OCHIQ' : 'YOPIQ';
+    if (state.remote.notice) $('systemNoticeText').textContent = state.remote.notice;
+
+    $('kpiSubjects').textContent = String(subjects.length);
+    $('kpiQuestions').textContent = formatNum(state.questions.length);
+    $('kpiTeachers').textContent = formatNum(state.teachers.length);
+    $('kpiSubmitted').textContent = formatNum(state.results.length);
+    if ($('visitSessionTests')) $('visitSessionTests').textContent = formatNum(state.results.length);
+
+    populateGateDropdowns(subjects);
+    renderSubjectsGrid();
+    populateFilterDropdowns(subjects);
+  }
+
+  function getSubjects() {
+    return Array.from(new Set(state.questions.map((q) => q.subject))).sort((a, b) => a.localeCompare(b));
+  }
+
+  function getDefaultSchools() {
+    const fromTeachers = Array.from(new Set(state.teachers.map((t) => t.school).filter(Boolean)));
+    if (fromTeachers.length) return fromTeachers.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const list = [];
+    for (let i = 1; i <= 55; i++) list.push(`${i}-maktab`);
+    return list;
+  }
+
+  function populateGateDropdowns(subjects) {
+    const schools = getDefaultSchools();
+    $('gateSchool').innerHTML = '<option value="">Maktabni tanlang...</option>' +
+      schools.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+    $('gateSubject').innerHTML = '<option value="">Fanni tanlang...</option>' +
+      subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+    const hasTeachers = state.teachers.length > 0;
+    $('gateTeacher').style.display = hasTeachers ? 'block' : 'none';
+    $('gateTeacherInput').style.display = hasTeachers ? 'none' : 'block';
+    $('gateHintNote').textContent = hasTeachers
+      ? `${state.teachers.length} nafar pedagog röyxati ulangan. PIN-kod bilan kiring.`
+      : `Namuna rejimi faol (PIN: ${state.remote.pin}). Öqituvçilar röyxati ulanganda faqat röyxatdagilar kira oladi.`;
+  }
+
+  function onGateSchoolChange() {
+    if (!state.teachers.length) return;
+    const school = $('gateSchool').value;
+    const subs = Array.from(new Set(
+      state.teachers.filter((t) => !school || t.school === school).map((t) => t.subject)
+    )).sort();
+    $('gateSubject').innerHTML = '<option value="">Fanni tanlang...</option>' +
+      subs.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    onGateSubjectChange();
+  }
+
+  function onGateSubjectChange() {
+    if (!state.teachers.length) return;
+    const school = $('gateSchool').value;
+    const subject = $('gateSubject').value;
+    const list = state.teachers.filter((t) => (!school || t.school === school) && (!subject || t.subject === subject));
+    $('gateTeacher').innerHTML = '<option value="">Öqituvçini tanlang...</option>' +
+      list.map((t) => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('');
+  }
+
+  function renderSubjectsGrid() {
+    const q = ($('subjectSearch').value || '').toLowerCase().trim();
+    const subjects = getSubjects().filter((s) => !q || s.toLowerCase().includes(q));
+    if (!subjects.length) {
+      $('subjectsGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Fan topilmadi.</div>';
       return;
     }
 
-    grid.innerHTML = list
-      .map(
-        (subj) => `
-      <article class="subject-card">
-        <div>
-          <h3>${escapeHtml(subj.name)}</h3>
-          <p>${escapeHtml(subj.description || "Attestatsiya uchun mashq testlari")}</p>
+    $('subjectsGrid').innerHTML = subjects.map((sub) => {
+      const qs = state.questions.filter((x) => x.subject === sub);
+      const topicsCount = new Set(qs.map((x) => x.topic)).size;
+      return `
+        <div class="subject-card">
+          <div class="subject-top">
+            <h3 class="subject-name">${esc(sub)}</h3>
+            <span class="subject-badge">${qs.length} savol</span>
+          </div>
+          <div class="subject-meta">
+            <span>📌 ${topicsCount} ta mavzu</span>
+            <span>⏱ 60 daqiqa</span>
+          </div>
+          <div class="subject-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-block" data-quick-sub="${esc(sub)}">
+              Tanlaş va boşlaş
+            </button>
+          </div>
         </div>
-        <div class="subject-foot">
-          <span class="subject-count">${subj.questions.length} ta savol</span>
-          <button type="button" class="btn btn-primary btn-sm" data-start-subject="${escapeHtml(subj.id)}">
-            Boshlash
-          </button>
-        </div>
-      </article>`
-      )
-      .join("");
+      `;
+    }).join('');
+
+    $('subjectsGrid').querySelectorAll('[data-quick-sub]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('gateSubject').value = btn.dataset.quickSub;
+        onGateSubjectChange();
+        $('gateSchool').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('gatePin').focus();
+      });
+    });
   }
 
-  // Quiz session
-  function getSelectedSettings() {
-    const mode = $("select-mode").value;
-    const limitRaw = $("select-limit").value;
-    const shouldShuffle = $("check-shuffle").checked;
-    return {
-      mode,
-      limit: limitRaw === "all" ? Infinity : Number(limitRaw),
-      shouldShuffle,
-    };
+  function populateFilterDropdowns(subjects) {
+    const schools = Array.from(new Set([...getDefaultSchools(), ...state.results.map((r) => r.school).filter(Boolean)]))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    $('monSchool').innerHTML = '<option value="">Barça maktablar</option>' +
+      schools.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    $('monSubject').innerHTML = '<option value="">Barça fanlar</option>' +
+      subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    $('topicSubjectFilter').innerHTML = '<option value="">Barça fanlar</option>' +
+      subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   }
 
-  function startQuiz({ title, questions, subjectId, modeOverride }) {
-    if (!questions.length) {
-      alert("Ushbu bo'limda hozircha savollar yo'q.");
-      return;
+  // ---------- ENTRY & EXAM START ----------
+  function showGateAlert(msg) {
+    const el = $('gateAlert');
+    el.textContent = msg;
+    el.hidden = !msg;
+  }
+
+  function onEntrySubmit(e) {
+    e.preventDefault();
+    showGateAlert('');
+
+    const school = $('gateSchool').value.trim();
+    const subject = $('gateSubject').value.trim();
+    const teacher = (state.teachers.length ? $('gateTeacher').value : $('gateTeacherInput').value).trim();
+    const pin = $('gatePin').value.trim();
+
+    if (!school) return showGateAlert('Iltimos, maktabni tanlang.');
+    if (!subject) return showGateAlert('Iltimos, fanni tanlang.');
+    if (!teacher) return showGateAlert('Iltimos, F.I.Sh. ni kiriting yoki tanlang.');
+    if (!pin) return showGateAlert('Iltimos, PIN-kodni kiriting.');
+
+    const isOpen = String(state.remote.status).toLowerCase() !== 'yopiq';
+    const isMaster = pin === String(state.remote.masterPin);
+
+    if (!isOpen && !isMaster) {
+      return showGateAlert('Test tizimi hozirda yopiq. Maʼlumot uçun boş mutaxassis bilan boğlaning.');
     }
 
-    const settings = getSelectedSettings();
-    const mode = modeOverride || settings.mode;
-    let prepared = settings.shouldShuffle ? shuffle(questions) : questions.slice();
-    if (Number.isFinite(settings.limit) && !modeOverride) {
-      prepared = prepared.slice(0, settings.limit);
+    if (state.teachers.length) {
+      const rec = state.teachers.find((t) => t.school === school && t.subject === subject && t.name === teacher);
+      if (!rec && !isMaster) return showGateAlert('Siz uşbu diagnostika röyxatida topilmadingiz.');
+      const validPin = rec && rec.pin ? String(rec.pin) : String(state.remote.pin);
+      if (pin !== validPin && !isMaster) return showGateAlert('PIN-kod notöğri. Qayta tekşiring.');
+    } else if (CFG.allowDemoMode) {
+      if (pin !== String(state.remote.pin) && !isMaster) {
+        return showGateAlert(`PIN-kod notöğri (namuna rejimi PIN-kodi: ${state.remote.pin}).`);
+      }
     }
 
-    stopTimer();
-    state.session = {
-      title,
-      subjectId: subjectId || "mixed",
-      mode,
-      questions: prepared,
-      answers: new Array(prepared.length).fill(null),
+    const pool = state.questions.filter((q) => q.subject === subject);
+    if (!pool.length) return showGateAlert('Uşbu fan böyiça savollar topilmadi.');
+
+    const selected = pool.slice(0, CFG.questionsPerTest || 40);
+    startExam({ teacher, school, subject, list: selected, isRetryWrong: false });
+  }
+
+  function startExam({ teacher, school, subject, list, isRetryWrong }) {
+    clearInterval(state.exam.timerId);
+    state.exam = {
+      active: true,
+      teacher,
+      school,
+      subject,
+      isRetryWrong,
+      list,
+      answers: {},
       flagged: new Set(),
-      currentIndex: 0,
-      startedAt: Date.now(),
-      elapsedSeconds: 0,
-      examLimitSeconds: mode === "exam" ? prepared.length * EXAM_SECONDS_PER_QUESTION : 0,
+      index: 0,
+      secondsLeft: Math.max(10, list.length * 90), // 40 savol = 60 daqiqa
+      startTime: Date.now(),
+      switches: 0,
+      awayStart: 0,
+      timerId: null
     };
 
-    $("quiz-subject-title").textContent = title;
-    $("quiz-mode-label").textContent = mode === "exam"
-      ? "Imtihon rejimi (yakunda tekshiriladi)"
-      : "Mashq rejimi (darhol izoh bilan)";
+    $('examSubjectTitle').textContent = isRetryWrong ? `${subject} — Xatolar ustida işlaş` : subject;
+    $('examTeacherMeta').textContent = `${teacher} · ${school}`;
+    $('switchCount').textContent = '0';
+    $('totalCount').textContent = String(list.length);
 
-    showView("quiz");
+    switchView('exam');
     renderQuestion();
+    renderMap();
     startTimer();
-  }
-
-  function startSubjectQuiz(subjectId) {
-    const subj = state.subjects.find((s) => s.id === subjectId);
-    if (!subj) return;
-    startQuiz({
-      title: subj.name,
-      subjectId: subj.id,
-      questions: subj.questions.map((q) => ({ ...q, subjectName: subj.name })),
-    });
-  }
-
-  function startMixedQuiz() {
-    const all = state.subjects.flatMap((s) =>
-      s.questions.map((q) => ({ ...q, subjectName: s.name }))
-    );
-    startQuiz({
-      title: "Aralash test (barcha fanlar)",
-      subjectId: "mixed",
-      questions: all,
-    });
+    saveSession();
   }
 
   function startTimer() {
     updateTimerDisplay();
-    state.timerId = window.setInterval(() => {
-      if (!state.session) return;
-      state.session.elapsedSeconds = Math.floor((Date.now() - state.session.startedAt) / 1000);
+    state.exam.timerId = setInterval(() => {
+      state.exam.secondsLeft--;
       updateTimerDisplay();
-      if (
-        state.session.mode === "exam" &&
-        state.session.elapsedSeconds >= state.session.examLimitSeconds
-      ) {
-        finishQuiz();
+      if (state.exam.secondsLeft % 10 === 0) saveSession();
+      if (state.exam.secondsLeft <= 0) {
+        clearInterval(state.exam.timerId);
+        finishExam();
       }
     }, 1000);
   }
 
-  function stopTimer() {
-    if (state.timerId !== null) {
-      clearInterval(state.timerId);
-      state.timerId = null;
-    }
-  }
-
   function updateTimerDisplay() {
-    if (!state.session) return;
-    const el = $("quiz-timer");
-    if (state.session.mode === "exam") {
-      const remaining = Math.max(0, state.session.examLimitSeconds - state.session.elapsedSeconds);
-      el.textContent = formatTime(remaining);
-      el.classList.toggle("warning", remaining <= 60);
-    } else {
-      el.textContent = formatTime(state.session.elapsedSeconds);
-      el.classList.remove("warning");
-    }
+    const s = Math.max(0, state.exam.secondsLeft);
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    const el = $('examTimer');
+    el.textContent = `${mm}:${ss}`;
+    el.classList.toggle('danger', s <= 300);
   }
 
   function renderQuestion() {
-    const s = state.session;
-    if (!s) return;
+    const ex = state.exam;
+    const q = ex.list[ex.index];
+    if (!q) return;
 
-    const idx = s.currentIndex;
-    const q = s.questions[idx];
-    const total = s.questions.length;
-    const chosen = s.answers[idx];
-    const isPracticeLocked = s.mode === "practice" && chosen !== null;
+    $('qCounter').textContent = `${ex.index + 1} / ${ex.list.length}`;
+    $('qTopic').textContent = q.topic || 'Umumiy mavzu';
+    $('qText').textContent = q.question;
+    $('btnFlagQ').setAttribute('aria-pressed', ex.flagged.has(ex.index) ? 'true' : 'false');
+    $('btnFlagQ').textContent = ex.flagged.has(ex.index) ? 'Belgilangan ★' : 'Belgilab qöyiş';
 
-    $("question-counter").textContent = `${idx + 1} / ${total}`;
-    $("quiz-progress-fill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
-    $("question-text").textContent = q.question;
+    const letters = ['A', 'B', 'C', 'D'];
+    const chosen = ex.answers[ex.index];
+    $('optionsList').innerHTML = (q.options || []).map((opt, idx) => `
+      <button type="button" class="option-btn ${chosen === idx ? 'selected' : ''}" data-opt="${idx}">
+        <span class="opt-key">${letters[idx] || idx + 1}</span>
+        <span>${esc(opt)}</span>
+      </button>
+    `).join('');
 
-    const flagBtn = $("btn-flag-question");
-    const isFlagged = s.flagged.has(idx);
-    flagBtn.setAttribute("aria-pressed", String(isFlagged));
-    flagBtn.textContent = isFlagged ? "Belgilangan" : "Belgilab qo'yish";
+    $('optionsList').querySelectorAll('[data-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => selectOption(parseInt(btn.dataset.opt, 10)));
+    });
 
-    const list = $("options-list");
-    list.innerHTML = (q.options || [])
-      .map((opt, optIdx) => {
-        let cls = "option-btn";
-        if (isPracticeLocked) {
-          if (optIdx === q.correctIndex) cls += " correct";
-          else if (optIdx === chosen && chosen !== q.correctIndex) cls += " wrong";
-        } else if (chosen === optIdx) {
-          cls += " selected";
-        }
-        return `
-          <button
-            type="button"
-            class="${cls}"
-            data-option-index="${optIdx}"
-            ${isPracticeLocked ? "disabled" : ""}
-            role="radio"
-            aria-checked="${chosen === optIdx}"
-          >
-            <span class="option-letter">${LETTERS[optIdx] || optIdx + 1}</span>
-            <span>${escapeHtml(opt)}</span>
-          </button>`;
-      })
-      .join("");
+    $('qExplanation').hidden = true;
+    $('btnPrevQ').disabled = ex.index === 0;
+    $('btnNextQ').textContent = ex.index === ex.list.length - 1 ? 'Yakunlaş ✓' : 'Keyingi →';
 
-    const expBox = $("explanation-box");
-    if (isPracticeLocked) {
-      const isRight = chosen === q.correctIndex;
-      $("explanation-title").textContent = isRight ? "To'g'ri javob!" : "Noto'g'ri javob";
-      $("explanation-text").textContent =
-        q.explanation || `To'g'ri javob: ${LETTERS[q.correctIndex]} — ${q.options[q.correctIndex]}`;
-      expBox.hidden = false;
-    } else {
-      expBox.hidden = true;
-    }
-
-    $("btn-prev-question").disabled = idx === 0;
-    const nextBtn = $("btn-next-question");
-    nextBtn.textContent = idx === total - 1 ? "Yakunlash" : "Keyingi →";
-
-    renderNavigator();
+    const answered = Object.keys(ex.answers).length;
+    $('answeredCount').textContent = String(answered);
+    $('examProgressFill').style.width = `${Math.round((answered / ex.list.length) * 100)}%`;
+    renderMap();
   }
 
-  function renderNavigator() {
-    const s = state.session;
-    const grid = $("navigator-grid");
-    grid.innerHTML = s.questions
-      .map((_, i) => {
-        const classes = ["nav-pill"];
-        if (i === s.currentIndex) classes.push("current");
-        else if (s.flagged.has(i)) classes.push("flagged");
-        else if (s.answers[i] !== null) classes.push("answered");
-        return `<button type="button" class="${classes.join(" ")}" data-jump-index="${i}">${i + 1}</button>`;
-      })
-      .join("");
-  }
-
-  function selectOption(optIdx) {
-    const s = state.session;
-    if (!s) return;
-    if (s.mode === "practice" && s.answers[s.currentIndex] !== null) return;
-    s.answers[s.currentIndex] = optIdx;
+  function selectOption(idx) {
+    state.exam.answers[state.exam.index] = idx;
+    saveSession();
     renderQuestion();
   }
 
-  function finishQuiz() {
-    const s = state.session;
-    if (!s) return;
-    stopTimer();
-    s.elapsedSeconds = Math.floor((Date.now() - s.startedAt) / 1000);
+  function goQuestion(idx) {
+    if (idx < 0) return;
+    if (idx >= state.exam.list.length) return confirmFinishExam();
+    state.exam.index = idx;
+    renderQuestion();
+  }
 
-    let correct = 0;
-    let wrong = 0;
-    let skipped = 0;
-    s.questions.forEach((q, i) => {
-      if (s.answers[i] === null) skipped++;
-      else if (s.answers[i] === q.correctIndex) correct++;
+  function toggleFlag() {
+    if (state.exam.flagged.has(state.exam.index)) state.exam.flagged.delete(state.exam.index);
+    else state.exam.flagged.add(state.exam.index);
+    saveSession();
+    renderQuestion();
+  }
+
+  function renderMap() {
+    const ex = state.exam;
+    $('mapGrid').innerHTML = ex.list.map((_, i) => {
+      const cls = ['map-btn'];
+      if (ex.answers[i] !== undefined) cls.push('answered');
+      if (ex.flagged.has(i)) cls.push('flagged');
+      if (i === ex.index) cls.push('current');
+      return `<button type="button" class="${cls.join(' ')}" data-map="${i}">${i + 1}</button>`;
+    }).join('');
+    $('mapGrid').querySelectorAll('[data-map]').forEach((b) => {
+      b.addEventListener('click', () => goQuestion(parseInt(b.dataset.map, 10)));
+    });
+  }
+
+  function confirmFinishExam() {
+    const unanswered = state.exam.list.length - Object.keys(state.exam.answers).length;
+    const msg = unanswered > 0
+      ? `Hali ${unanswered} ta savolga javob berilmagan. Şunda ham testni yakunlaysizmi?`
+      : 'Barça savollarga javob berdingiz. Natijani hisoblaymizmi?';
+    showModal('📋', 'Testni yakunlaş', msg, finishExam, true);
+  }
+
+  function confirmQuitExam(afterFn) {
+    showModal('⚠️', 'Testdan çiqiş', 'Test hali yakunlanmadi. Çiqsangiz, joriy urinış töxtatiladi.', () => {
+      clearInterval(state.exam.timerId);
+      state.exam.active = false;
+      localStorage.removeItem(KEYS.session);
+      if (typeof afterFn === 'function') afterFn();
+      else switchView('home');
+    }, true);
+  }
+
+  function finishExam() {
+    clearInterval(state.exam.timerId);
+    const ex = state.exam;
+    ex.active = false;
+    localStorage.removeItem(KEYS.session);
+
+    let correct = 0, wrong = 0, skipped = 0;
+    const topicMap = new Map();
+    const details = ex.list.map((q, i) => {
+      const userAns = ex.answers[i];
+      const isSkipped = userAns === undefined;
+      const isCorrect = !isSkipped && userAns === q.correct;
+      if (isSkipped) skipped++;
+      else if (isCorrect) correct++;
       else wrong++;
+
+      const t = q.topic || 'Umumiy mavzu';
+      if (!topicMap.has(t)) topicMap.set(t, { topic: t, correct: 0, total: 0 });
+      const tm = topicMap.get(t);
+      tm.total++;
+      if (isCorrect) tm.correct++;
+
+      return { ...q, userAns, isSkipped, isCorrect, isFlagged: ex.flagged.has(i) };
     });
 
-    const total = s.questions.length;
-    const percent = Math.round((correct / total) * 100);
+    const total = ex.list.length;
+    const percent = total ? Math.round((correct / total) * 1000) / 10 : 0;
+    const spentSec = Math.max(1, Math.round((Date.now() - ex.startTime) / 1000));
+    const timeText = `${String(Math.floor(spentSec / 60)).padStart(2, '0')}:${String(spentSec % 60).padStart(2, '0')}`;
 
-    // Save history
-    const history = readJsonStorage(STORAGE_KEYS.history, []);
-    history.unshift({
-      id: Date.now(),
-      title: s.title,
+    const topics = Array.from(topicMap.values())
+      .map((t) => ({ ...t, percent: Math.round((t.correct / t.total) * 100) }))
+      .sort((a, b) => a.percent - b.percent || b.total - a.total);
+
+    const weakTopics = topics.filter((t) => t.percent < 60).slice(0, 3).map((t) => t.topic);
+
+    const record = {
+      id: 'att_' + Date.now(),
+      ts: Date.now(),
+      date: new Date().toLocaleString('uz-UZ'),
+      school: ex.school,
+      subject: ex.subject,
+      name: ex.teacher,
       correct,
       wrong,
       skipped,
       total,
       percent,
-      timeSeconds: s.elapsedSeconds,
-      date: new Date().toLocaleString("uz-UZ"),
-    });
-    writeJsonStorage(STORAGE_KEYS.history, history.slice(0, 30));
+      timeText,
+      switches: ex.switches,
+      weakTopics,
+      topics,
+      details
+    };
 
-    // Render result summary
-    $("result-subject-label").textContent = s.title;
-    $("result-percent").textContent = `${percent}%`;
-    const ring = $("result-score-ring");
-    ring.classList.remove("good", "low");
-    if (percent >= 80) ring.classList.add("good");
-    else if (percent < 60) ring.classList.add("low");
+    state.lastResult = record;
+    if (!ex.isRetryWrong) {
+      state.results.unshift(record);
+      saveResults();
+      sendResultToSheet(record);
+    }
 
-    let tier = "Qo'shimcha mashq qilish tavsiya etiladi.";
-    if (percent >= 80) tier = "A'lo natija! (Oliy toifa darajasiga yaqin ko'rsatkich)";
-    else if (percent >= 70) tier = "Yaxshi natija! (Birinchi toifa darajasiga yaqin ko'rsatkich)";
-    else if (percent >= 60) tier = "Qoniqarli natija! (Ikkinchi toifa darajasiga yaqin ko'rsatkich)";
-    $("result-tier").textContent = tier;
-
-    $("res-correct").textContent = String(correct);
-    $("res-wrong").textContent = String(wrong);
-    $("res-skipped").textContent = String(skipped);
-    $("res-time").textContent = formatTime(s.elapsedSeconds);
-
-    const retryWrongBtn = $("btn-retry-wrong");
-    retryWrongBtn.hidden = wrong === 0;
-
-    state.reviewFilter = "all";
-    document.querySelectorAll(".filter-tabs .tab").forEach((t) => {
-      t.classList.toggle("active", t.dataset.filter === "all");
-    });
-
-    renderReview();
-    renderHome();
-    showView("result");
+    renderAll();
+    renderResultView(record);
+    switchView('result');
   }
 
-  function renderReview() {
-    const s = state.session;
-    if (!s) return;
-    const container = $("review-list");
-
-    const items = s.questions
-      .map((q, i) => ({ q, i, chosen: s.answers[i], flagged: s.flagged.has(i) }))
-      .filter((item) => {
-        if (state.reviewFilter === "wrong") {
-          return item.chosen !== item.q.correctIndex;
-        }
-        if (state.reviewFilter === "flagged") {
-          return item.flagged;
-        }
-        return true;
+  async function sendResultToSheet(record) {
+    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
+    if (!url) return;
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: record.id,
+          date: record.date,
+          school: record.school,
+          subject: record.subject,
+          name: record.name,
+          correct: record.correct,
+          total: record.total,
+          percent: record.percent,
+          timeText: record.timeText,
+          switches: record.switches,
+          weakTopics: record.weakTopics.join('; ')
+        })
       });
+    } catch (e) { console.warn('Sheet submit error', e); }
+  }
 
+  // ---------- SESSION AUTO-SAVE ----------
+  function saveSession() {
+    if (!state.exam.active) return;
+    try {
+      localStorage.setItem(KEYS.session, JSON.stringify({
+        teacher: state.exam.teacher,
+        school: state.exam.school,
+        subject: state.exam.subject,
+        isRetryWrong: state.exam.isRetryWrong,
+        list: state.exam.list,
+        answers: state.exam.answers,
+        flagged: Array.from(state.exam.flagged),
+        index: state.exam.index,
+        secondsLeft: state.exam.secondsLeft,
+        startTime: state.exam.startTime,
+        switches: state.exam.switches
+      }));
+    } catch (_) {}
+  }
+
+  function checkSavedSession() {
+    try {
+      const raw = localStorage.getItem(KEYS.session);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || !saved.list?.length) return;
+      showModal('🔄', 'Tugallanmagan test topildi', `${saved.teacher} (${saved.subject}) uçun davom etayotgan diagnostika mavjud. Davom ettirasizmi?`, () => {
+        state.exam = {
+          ...saved,
+          active: true,
+          flagged: new Set(saved.flagged || []),
+          awayStart: 0,
+          timerId: null
+        };
+        $('examSubjectTitle').textContent = saved.subject;
+        $('examTeacherMeta').textContent = `${saved.teacher} · ${saved.school}`;
+        $('switchCount').textContent = String(saved.switches || 0);
+        $('totalCount').textContent = String(saved.list.length);
+        switchView('exam');
+        renderQuestion();
+        renderMap();
+        startTimer();
+      }, true);
+    } catch (_) {}
+  }
+
+  // ---------- RESULT VIEW ----------
+  function renderResultView(r) {
+    $('resScore').textContent = `${r.correct}/${r.total}`;
+    $('resPercent').textContent = `${String(r.percent).replace('.', ',')}%`;
+    $('resSubjectBadge').textContent = r.subject;
+    $('resTeacherTitle').textContent = `${r.name} · ${r.school}`;
+    $('resCorrect').textContent = String(r.correct);
+    $('resWrong').textContent = String(r.wrong);
+    $('resSkipped').textContent = String(r.skipped);
+    $('resTime').textContent = r.timeText;
+
+    let verdict = '';
+    if (r.percent >= 80) verdict = 'Yuqori daraja. Asosiy mavzular yaxşi özlaştiriilgan.';
+    else if (r.percent >= 60) verdict = 'Qoniqarli daraja. Pastdagi sust mavzular böyiça qöşimça tayyorgarlik tavsiya etiladi.';
+    else verdict = 'Diqqat talab etiladi. Quyidagi qizil belgilangan mavzular böyiça maqsadli darslar zarur.';
+    $('resVerdict').textContent = verdict;
+
+    $('btnRetryWrong').hidden = r.wrong + r.skipped === 0;
+
+    // Topic bars
+    $('resTopicList').innerHTML = r.topics.map((t) => {
+      const cls = t.percent < 60 ? 'weak' : t.percent < 80 ? 'mid' : 'good';
+      const label = t.percent < 60 ? 'Sust' : t.percent < 80 ? 'Örta' : 'Yaxşi';
+      return `
+        <div class="topic-row">
+          <div class="topic-name">${esc(t.topic)}</div>
+          <div class="topic-bar-track"><div class="topic-bar-fill ${cls}" style="width:${t.percent}%"></div></div>
+          <div class="topic-score">${t.correct}/${t.total} (${t.percent}%)</div>
+          <span class="status-tag ${cls}">${label}</span>
+        </div>
+      `;
+    }).join('');
+
+    state.reviewFilter = 'all';
+    document.querySelectorAll('[data-review-filter]').forEach((b) => b.classList.toggle('active', b.dataset.reviewFilter === 'all'));
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const r = state.lastResult;
+    if (!r) return;
+    const letters = ['A', 'B', 'C', 'D'];
+    const items = r.details.filter((d) => {
+      if (state.reviewFilter === 'wrong') return !d.isCorrect;
+      if (state.reviewFilter === 'flagged') return d.isFlagged;
+      return true;
+    });
     if (!items.length) {
-      container.innerHTML = `<p class="empty-state">Bu filtr bo'yicha savollar yo'q.</p>`;
+      $('reviewList').innerHTML = '<div class="empty-state">Tanlangan filtr böyiça savol yöq.</div>';
+      return;
+    }
+    $('reviewList').innerHTML = items.map((d, i) => `
+      <div class="review-item ${d.isCorrect ? 'is-correct' : 'is-wrong'}">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong style="font-size:0.86rem;">${i + 1}. ${esc(d.question)}</strong>
+          <span class="q-topic-pill">${esc(d.topic)}</span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--ink-2);">
+          Sizning javobingiz: <b>${d.isSkipped ? 'Javob berilmagan' : letters[d.userAns] + ') ' + esc(d.options[d.userAns])}</b> ·
+          Töğri javob: <b style="color:var(--ok);">${letters[d.correct]}) ${esc(d.options[d.correct])}</b>
+        </div>
+        ${d.explanation ? `<div style="margin-top:6px;font-size:0.8rem;color:var(--muted);">💡 ${esc(d.explanation)}</div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function retryWrongQuestions() {
+    const r = state.lastResult;
+    if (!r) return;
+    const wrongList = r.details.filter((d) => !d.isCorrect).map(({ userAns, isSkipped, isCorrect, isFlagged, ...q }) => q);
+    if (!wrongList.length) return;
+    startExam({ teacher: r.name, school: r.school, subject: r.subject, list: wrongList, isRetryWrong: true });
+  }
+
+  // ---------- MONITORING ----------
+  function renderMonitoring() {
+    const q = ($('monSearch').value || '').toLowerCase().trim();
+    const school = $('monSchool').value;
+    const subject = $('monSubject').value;
+    const status = $('monStatus').value;
+
+    const filtered = state.results.filter((r) => {
+      if (q && !(r.name || '').toLowerCase().includes(q)) return false;
+      if (school && r.school !== school) return false;
+      if (subject && r.subject !== subject) return false;
+      if (status === 'low' && r.percent >= 60) return false;
+      if (status === 'good' && r.percent < 60) return false;
+      return true;
+    });
+
+    $('monTotal').textContent = String(filtered.length);
+    const avg = filtered.length ? (filtered.reduce((a, b) => a + b.percent, 0) / filtered.length).toFixed(1) : '0';
+    $('monAvg').textContent = `${String(avg).replace('.', ',')}%`;
+    $('monHigh').textContent = String(filtered.filter((r) => r.percent >= 60).length);
+    $('monLow').textContent = String(filtered.filter((r) => r.percent < 60).length);
+
+    if (!filtered.length) {
+      $('monitoringBody').innerHTML = '<tr><td colspan="9" class="empty-state">Hozirça natijalar mavjud emas.</td></tr>';
       return;
     }
 
-    container.innerHTML = items
-      .map(({ q, i, chosen }) => {
-        const isCorrect = chosen === q.correctIndex;
-        const isSkipped = chosen === null;
-        const statusClass = isSkipped ? "skipped" : isCorrect ? "correct" : "wrong";
-        const statusLabel = isSkipped ? "Javobsiz" : isCorrect ? "To'g'ri" : "Xato";
-        const chosenText = isSkipped
-          ? "—"
-          : `${LETTERS[chosen]} — ${escapeHtml(q.options[chosen])}`;
-        const correctText = `${LETTERS[q.correctIndex]} — ${escapeHtml(q.options[q.correctIndex])}`;
-
-        return `
-          <article class="review-item">
-            <div class="review-item-head">
-              <span>${i + 1}-savol${q.subjectName ? ` · ${escapeHtml(q.subjectName)}` : ""}</span>
-              <span class="status-tag ${statusClass}">${statusLabel}</span>
-            </div>
-            <p class="review-question">${escapeHtml(q.question)}</p>
-            <div class="review-answers">
-              <div><strong>Sizning javobingiz:</strong> ${chosenText}</div>
-              <div><strong>To'g'ri javob:</strong> ${correctText}</div>
-            </div>
-            ${q.explanation ? `<p class="review-explanation">${escapeHtml(q.explanation)}</p>` : ""}
-          </article>`;
-      })
-      .join("");
+    $('monitoringBody').innerHTML = filtered.map((r, idx) => {
+      const cls = r.percent < 60 ? 'weak' : r.percent < 80 ? 'mid' : 'good';
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${esc(r.name)}</strong></td>
+          <td>${esc(r.school)}</td>
+          <td>${esc(r.subject)}</td>
+          <td>${r.correct}/${r.total}</td>
+          <td><span class="status-tag ${cls}">${String(r.percent).replace('.', ',')}%</span></td>
+          <td style="font-size:0.77rem;color:var(--muted);">${r.weakTopics?.length ? esc(r.weakTopics.join(', ')) : '—'}</td>
+          <td>${esc(r.timeText || '—')}</td>
+          <td style="font-size:0.76rem;color:var(--muted);white-space:nowrap;">${esc(r.date || '—')}</td>
+        </tr>
+      `;
+    }).join('');
   }
 
-  // History modal
-  function openHistoryModal() {
-    const history = readJsonStorage(STORAGE_KEYS.history, []);
-    const list = $("history-list");
-    if (!history.length) {
-      list.innerHTML = `<p class="empty-state">Hozircha yechilgan testlar yo'q.</p>`;
-    } else {
-      list.innerHTML = history
-        .map(
-          (h) => `
-          <div class="history-row">
-            <div>
-              <strong>${escapeHtml(h.title)}</strong>
-              <span>${escapeHtml(h.date)} · ${h.correct}/${h.total} to'g'ri · ${formatTime(h.timeSeconds)}</span>
-            </div>
-            <div class="history-score">${h.percent}%</div>
-          </div>`
-        )
-        .join("");
-    }
-    $("modal-history").showModal();
-  }
-
-  // CSV parsing (handles quoted fields cleanly)
-  function parseCsvLine(line) {
-    const result = [];
-    let current = "";
-    let inQuotes = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') {
-        if (inQuotes && line[i + 1] === '"') {
-          current += '"';
-          i++;
-        } else {
-          inQuotes = !inQuotes;
-        }
-      } else if (ch === "," && !inQuotes) {
-        result.push(current.trim());
-        current = "";
-      } else {
-        current += ch;
-      }
-    }
-    result.push(current.trim());
-    return result;
-  }
-
-  function parseCsvBank(text) {
-    const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
-    if (lines.length < 2) throw new Error("CSV faylda yetarli ma'lumot yo'q.");
-
-    const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase());
-    const idx = (name) => headers.indexOf(name);
-    const subjMap = new Map();
-
-    for (let i = 1; i < lines.length; i++) {
-      const cols = parseCsvLine(lines[i]);
-      const subjectName = cols[idx("subject")] || "Yuklangan savollar";
-      const question = cols[idx("question")];
-      const options = [
-        cols[idx("optiona")],
-        cols[idx("optionb")],
-        cols[idx("optionc")],
-        cols[idx("optiond")],
-      ].filter((v) => v !== undefined && v !== "");
-      const correctRaw = (cols[idx("correct")] || "A").trim().toUpperCase();
-      let correctIndex = LETTERS.indexOf(correctRaw);
-      if (correctIndex === -1) {
-        const parsedNum = Number(correctRaw);
-        correctIndex = Number.isInteger(parsedNum) ? parsedNum : 0;
-      }
-      const explanation = idx("explanation") >= 0 ? cols[idx("explanation")] : "";
-
-      if (!question || options.length < 2) continue;
-
-      const id = slugify(subjectName);
-      if (!subjMap.has(id)) {
-        subjMap.set(id, {
-          id,
-          name: subjectName,
-          description: "Foydalanuvchi yuklagan savollar",
-          questions: [],
-        });
-      }
-      subjMap.get(id).questions.push({
-        id: `csv-${Date.now()}-${i}`,
-        question,
-        options,
-        correctIndex: Math.min(Math.max(0, correctIndex), options.length - 1),
-        explanation,
+  // ---------- TOPICS MATRIX ----------
+  function renderTopicsMatrix() {
+    const subFilter = $('topicSubjectFilter').value;
+    const agg = new Map();
+    state.results.forEach((r) => {
+      if (subFilter && r.subject !== subFilter) return;
+      (r.topics || []).forEach((t) => {
+        const key = `${r.subject}||${t.topic}`;
+        if (!agg.has(key)) agg.set(key, { subject: r.subject, topic: t.topic, correct: 0, total: 0 });
+        const a = agg.get(key);
+        a.correct += t.correct;
+        a.total += t.total;
       });
+    });
+
+    const rows = Array.from(agg.values())
+      .map((a) => ({ ...a, percent: a.total ? Math.round((a.correct / a.total) * 100) : 0 }))
+      .sort((a, b) => a.percent - b.percent || b.total - a.total);
+
+    if (!rows.length) {
+      $('topicsMatrixContainer').innerHTML = '<div class="empty-state">Hozirça mavzular kesimida natijalar yiğilmagan. Birinçi diagnostika topşirilgandan söng uşbu jadval avtomatik töldiriladi.</div>';
+      return;
     }
 
-    const subjects = Array.from(subjMap.values());
-    if (!subjects.length) throw new Error("CSV dan birorta ham yaroqli savol topilmadi.");
-    return subjects;
+    $('topicsMatrixContainer').innerHTML = `<div class="topic-list">${rows.map((t) => {
+      const cls = t.percent < 60 ? 'weak' : t.percent < 80 ? 'mid' : 'good';
+      const label = t.percent < 60 ? 'Sust' : t.percent < 80 ? 'Örta' : 'Yaxşi';
+      return `
+        <div class="topic-row">
+          <div class="topic-name">
+            ${esc(t.topic)}
+            <div style="font-size:0.72rem;font-weight:500;color:var(--muted);">${esc(t.subject)}</div>
+          </div>
+          <div class="topic-bar-track"><div class="topic-bar-fill ${cls}" style="width:${t.percent}%"></div></div>
+          <div class="topic-score">${t.correct}/${t.total} (${t.percent}%)</div>
+          <span class="status-tag ${cls}">${label}</span>
+        </div>
+      `;
+    }).join('')}</div>`;
   }
 
-  function showImportFeedback(message, isError = false) {
-    const el = $("import-feedback");
-    el.textContent = message;
-    el.classList.toggle("error", isError);
-    el.hidden = false;
-  }
-
-  async function handleImportFile(file) {
-    if (!file) return;
-    try {
-      const text = await file.text();
-      let incoming = [];
-      if (file.name.toLowerCase().endsWith(".json")) {
-        const parsed = JSON.parse(text);
-        incoming = Array.isArray(parsed.subjects) ? parsed.subjects : (Array.isArray(parsed) ? parsed : []);
-        if (!incoming.length) throw new Error("JSON ichida 'subjects' ro'yxati topilmadi.");
-      } else {
-        incoming = parseCsvBank(text);
-      }
-
-      const existingCustom = readJsonStorage(STORAGE_KEYS.customBank, []);
-      const mergedCustom = mergeBanks(existingCustom, incoming);
-      writeJsonStorage(STORAGE_KEYS.customBank, mergedCustom);
-
-      state.subjects = mergeBanks(state.baseSubjects, mergedCustom);
-      renderHome();
-
-      const addedCount = incoming.reduce((acc, s) => acc + (s.questions?.length || 0), 0);
-      showImportFeedback(`${addedCount} ta savol muvaffaqiyatli yuklandi va saqlandi.`);
-    } catch (err) {
-      showImportFeedback(`Xatolik: ${err.message}`, true);
-    } finally {
-      $("input-import-file").value = "";
-    }
-  }
-
-  function downloadFile(filename, content, mime) {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
+  // ---------- CSV EXPORT ----------
+  function downloadCsv(filename, rows) {
+    const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
     a.download = filename;
-    document.body.appendChild(a);
     a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(a.href);
   }
 
-  // Event bindings
-  function bindEvents() {
-    $("btn-toggle-theme").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
-    $("brand-home-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      stopTimer();
-      showView("home");
-    });
-
-    $("btn-start-mixed").addEventListener("click", startMixedQuiz);
-
-    $("subject-search").addEventListener("input", (e) => {
-      renderSubjectCards(e.target.value.trim().toLowerCase());
-    });
-
-    $("subjects-grid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-start-subject]");
-      if (btn) startSubjectQuiz(btn.dataset.startSubject);
-    });
-
-    $("options-list").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-option-index]");
-      if (btn) selectOption(Number(btn.dataset.optionIndex));
-    });
-
-    $("navigator-grid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-jump-index]");
-      if (!btn || !state.session) return;
-      state.session.currentIndex = Number(btn.dataset.jumpIndex);
-      renderQuestion();
-    });
-
-    $("btn-flag-question").addEventListener("click", () => {
-      if (!state.session) return;
-      const idx = state.session.currentIndex;
-      if (state.session.flagged.has(idx)) state.session.flagged.delete(idx);
-      else state.session.flagged.add(idx);
-      renderQuestion();
-    });
-
-    $("btn-prev-question").addEventListener("click", () => {
-      if (!state.session || state.session.currentIndex === 0) return;
-      state.session.currentIndex--;
-      renderQuestion();
-    });
-
-    $("btn-next-question").addEventListener("click", () => {
-      if (!state.session) return;
-      if (state.session.currentIndex < state.session.questions.length - 1) {
-        state.session.currentIndex++;
-        renderQuestion();
-      } else {
-        finishQuiz();
-      }
-    });
-
-    $("btn-finish-quiz").addEventListener("click", finishQuiz);
-
-    $("btn-quit-quiz").addEventListener("click", () => {
-      stopTimer();
-      showView("home");
-    });
-
-    $("btn-back-home").addEventListener("click", () => showView("home"));
-
-    $("btn-retry-all").addEventListener("click", () => {
-      if (!state.session) return;
-      startQuiz({
-        title: state.session.title,
-        subjectId: state.session.subjectId,
-        questions: state.session.questions,
-        modeOverride: state.session.mode,
-      });
-    });
-
-    $("btn-retry-wrong").addEventListener("click", () => {
-      if (!state.session) return;
-      const wrongQs = state.session.questions.filter(
-        (q, i) => state.session.answers[i] !== q.correctIndex
-      );
-      startQuiz({
-        title: `${state.session.title} (xatolar)`,
-        subjectId: state.session.subjectId,
-        questions: wrongQs,
-        modeOverride: "practice",
-      });
-    });
-
-    document.querySelectorAll(".filter-tabs .tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        state.reviewFilter = tab.dataset.filter;
-        document.querySelectorAll(".filter-tabs .tab").forEach((t) => {
-          t.classList.toggle("active", t === tab);
-        });
-        renderReview();
-      });
-    });
-
-    // Modals
-    $("btn-open-history").addEventListener("click", openHistoryModal);
-    $("btn-open-import").addEventListener("click", () => {
-      $("import-feedback").hidden = true;
-      $("modal-import").showModal();
-    });
-
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", () => $(btn.dataset.close).close());
-    });
-
-    $("btn-clear-history").addEventListener("click", () => {
-      writeJsonStorage(STORAGE_KEYS.history, []);
-      renderHome();
-      openHistoryModal();
-    });
-
-    $("input-import-file").addEventListener("change", (e) => {
-      handleImportFile(e.target.files[0]);
-    });
-
-    $("btn-reset-bank").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEYS.customBank);
-      state.subjects = mergeBanks(state.baseSubjects, []);
-      renderHome();
-      showImportFeedback("Boshlang'ich savollar bazasi tiklandi.");
-    });
-
-    $("btn-download-json-tpl").addEventListener("click", () => {
-      const sample = {
-        subjects: [
-          {
-            id: "fizika",
-            name: "Fizika",
-            description: "Mexanika, elektr va optika",
-            questions: [
-              {
-                id: "fiz-1",
-                question: "SI tizimida kuch birligi qaysi?",
-                options: ["Joul", "Nyuton", "Vatt", "Paskal"],
-                correctIndex: 1,
-                explanation: "Kuch birligi Isaak Nyuton sharafiga Nyuton (N) deb ataladi.",
-              },
-            ],
-          },
-        ],
-      };
-      downloadFile("savollar-shablon.json", JSON.stringify(sample, null, 2), "application/json");
-    });
-
-    $("btn-download-csv-tpl").addEventListener("click", () => {
-      const csv = [
-        "subject,question,optionA,optionB,optionC,optionD,correct,explanation",
-        'Fizika,"SI tizimida kuch birligi qaysi?","Joul","Nyuton","Vatt","Paskal","B","Kuch birligi Nyuton (N)."',
-      ].join("\n");
-      downloadFile("savollar-shablon.csv", csv, "text/csv;charset=utf-8");
-    });
-
-    // Keyboard shortcuts during quiz
-    document.addEventListener("keydown", (e) => {
-      if ($("view-quiz").hidden || !state.session) return;
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-
-      const key = e.key.toLowerCase();
-      if (["1", "2", "3", "4"].includes(key)) {
-        selectOption(Number(key) - 1);
-      } else if (["a", "b", "c", "d"].includes(key)) {
-        selectOption(LETTERS.indexOf(key.toUpperCase()));
-      } else if (e.key === "ArrowLeft" && state.session.currentIndex > 0) {
-        state.session.currentIndex--;
-        renderQuestion();
-      } else if (e.key === "ArrowRight" && state.session.currentIndex < state.session.questions.length - 1) {
-        state.session.currentIndex++;
-        renderQuestion();
-      }
-    });
+  function exportCurrentResultCsv() {
+    const r = state.lastResult;
+    if (!r) return;
+    const rows = [['Mavzu', 'Töğri', 'Jami', 'Foiz (%)']];
+    r.topics.forEach((t) => rows.push([t.topic, t.correct, t.total, t.percent]));
+    downloadCsv(`diagnostika_${r.subject}_${r.name}.csv`, rows);
   }
 
-  initTheme();
-  bindEvents();
-  loadBank();
+  function exportMonitoringCsv() {
+    const rows = [['F.I.Sh.', 'Maktab', 'Fan', 'Töğri', 'Jami', 'Foiz (%)', 'Eng sust mavzular', 'Vaqt', 'Sana']];
+    state.results.forEach((r) => rows.push([r.name, r.school, r.subject, r.correct, r.total, r.percent, (r.weakTopics || []).join('; '), r.timeText, r.date]));
+    downloadCsv('attestatsiya_monitoring.csv', rows);
+  }
+
+  // ---------- MODAL ----------
+  function showModal(icon, title, body, onOk, showCancel = false) {
+    $('modalIcon').textContent = icon;
+    $('modalTitle').textContent = title;
+    $('modalBody').textContent = body;
+    $('modalCancelBtn').hidden = !showCancel;
+    const ov = $('appModal');
+    ov.classList.add('open');
+
+    const close = () => ov.classList.remove('open');
+    $('modalCancelBtn').onclick = close;
+    $('modalOkBtn').onclick = () => {
+      close();
+      if (typeof onOk === 'function') onOk();
+    };
+  }
+
+  // ---------- HELPERS ----------
+  function esc(str) {
+    return String(str ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+  function formatNum(n) {
+    return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
 })();

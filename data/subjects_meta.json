@@ -1,0 +1,2159 @@
+[
+  {
+    "subject": "Biologiya",
+    "slug": "biologiya",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Molekulyar biologiya (oqsil, DNK, RNK, fermentlar)",
+        "count": 10
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Hujayra biologiyasi va sitologiya",
+        "count": 5
+      },
+      {
+        "topic": "5-sinf Botanika. Urug'ning unib chiqishi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Botanika. Zamburug'lar dunyosi",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Zoologiya. Baliqlar nafas olishi",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Zoologiya. Sudralib yuruvchilar",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Odam anatomiyasi. Ovqat hazm qilish",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Odam anatomiyasi. Asab tizimi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Odam fiziologiyasi. Ayirish tizimi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Endokrinologiya. Qalqonsimon bez",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Sitologiya. Plazmatik membrana",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Sitologiya. Meyoz bo'linish",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Genetika. O'zgaruvchanlik turlari",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Seleksiya. Geterozis hodisasi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Virusologiya. Viruslar tuzilishi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Evolutsiya. Tabiiy tanlanish",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Ekologiya. Biotik omillar",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Genetika. Xromosomaga birikkan irsiylanish",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Molekulyar genetika. Genetik kod xususiyatlari",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Fotosintez. Qorong'ilik bosqichi (Kalvin sikli)",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Evolutsiya yo'nalishlari. Aromorfoz",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Biologiya va biotexnologiya. Gen muhandisligi",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Boshlang'ich ta'lim",
+    "slug": "boshlang_ich_ta_lim",
+    "count": 40,
+    "topicsCount": 36,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "3-sinf Matematika. Ko'p xonali sonlar",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Ona tili. Son so'z turkumi",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Matematika. Massa o'lchov birliklari",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Ona tili. Gapning ifoda maqsadiga ko'ra turlari",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Tabiiy fanlar. Quyosh sistemasi",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Matematika. Geometrik shakllar",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Ona tili. Antonimlar",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Matematika. Tenglamalar yechish",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Ona tili. Gapning ikkinchi darajali bo'laklari",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Matematika. Tezlik, vaqt, masofa",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Ona tili. Qo'shma otlar imlosi",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Tabiiy fanlar. Foydali qazilmalar",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Matematika. Amallar tartibi",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf O'qish savodxonligi. Maqollar",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Matematika. Kasr ulushlari",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Matematika. Harakatga doir murakkab masala",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Ona tili. So'z birikmasidagi boshqaruv",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Matematika. To'g'ri to'rtburchak va kvadrat yuzalari",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Ona tili. Ko'chirma gap va muallif gapi",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Tabiiy fanlar. Odam skeleti va muskullari",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf Matematika. Ko'paytirish tushunchasi",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf Ona tili. So'z turkumlari (Ot)",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf Matematika. Uzunlik o'lchov birliklari",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf O'qish savodxonligi. Bosh harflar imlosi",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf Tabiiy fanlar. Yil fasllari",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf Matematika. To'g'ri to'rtburchak",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf Ona tili. Harakat bildiruvchi so'zlar (Fe'l)",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Matematika. Ko'paytirish jadvali va xossalari",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Ona tili. So'z tarkibi (Asos va qo'shimcha)",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Matematika. To'g'ri to'rtburchak perimetri",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Ona tili. Gapning bosh bo'laklari",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Tabiiy fanlar. Tirik organizmlar guruhlari",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Matematika. Qoldiqli bo'lish",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Ona tili. Sifat darajalari va ma'nolari",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Matematika. Vaqt o'lchov birliklari",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "English",
+    "slug": "english",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Articles, nouns and quantifiers",
+        "count": 11
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Modal verbs",
+        "count": 4
+      },
+      {
+        "topic": "5-grade Grammar. Articles (a/an)",
+        "count": 1
+      },
+      {
+        "topic": "5-grade Vocabulary. Numbers",
+        "count": 1
+      },
+      {
+        "topic": "6-grade Grammar. Possessive pronouns",
+        "count": 1
+      },
+      {
+        "topic": "6-grade Grammar. Questions with 'Wh-'",
+        "count": 1
+      },
+      {
+        "topic": "7-grade Grammar. Superlative adjectives",
+        "count": 1
+      },
+      {
+        "topic": "7-grade Vocabulary. Opposites",
+        "count": 1
+      },
+      {
+        "topic": "7-grade Grammar. Conjunctions (and, but, because)",
+        "count": 1
+      },
+      {
+        "topic": "8-grade Grammar. Past Continuous vs Past Simple",
+        "count": 1
+      },
+      {
+        "topic": "8-grade Grammar. Countable and Uncountable nouns",
+        "count": 1
+      },
+      {
+        "topic": "9-grade Grammar. Modal verbs of deduction",
+        "count": 1
+      },
+      {
+        "topic": "9-grade Grammar. Used to + infinitive",
+        "count": 1
+      },
+      {
+        "topic": "10-grade Grammar. So vs Such",
+        "count": 1
+      },
+      {
+        "topic": "10-grade Grammar. Causative have/get",
+        "count": 1
+      },
+      {
+        "topic": "10-grade Grammar. Neither / Either",
+        "count": 1
+      },
+      {
+        "topic": "10-grade Vocabulary. Suffixes",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Subjunctive Mood",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Participle clauses",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Advanced modal verbs (must have done)",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Cleft sentences",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Vocabulary. Collocations and academic words",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Fizika",
+    "slug": "fizika",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Dinamika (Nyuton qonunlari, kuchlar)",
+        "count": 11
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Kinematika (harakat, tezlik, tezlanish)",
+        "count": 4
+      },
+      {
+        "topic": "6-sinf Fizika. Haroratni o'lchash",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Mexanika. Inersiya hodisasi",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Mexanika. Mexanik ish",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Mexanika. Quvvat birligi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Issiqlik miqdori",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Elektr toki. Tok kuchi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Magnitizm. Doimiy magnitlar",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Elektr zanjiri. Elektr quvvati",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Mexanika. Erkin tushish tezlanishi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Mexanika. Impuls saqlanish qonuni",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf To'lqinlar. To'lqin uzunligi va tezligi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Termodinamika. Termodinamikaning 1-qonuni",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Elektrostatika. Kulon qonuni",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Optika. Yupqa linza formulasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Elektromagnit tebranishlar. Tomson formulasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Termodinamika. Kanno sikli FIK",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf To'lqin optikasi. Difraksion panjara",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Atom fizikasi. Bor postulatlari",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Yadro fizikasi. Yadro bog'lanish energiyasi va massa defekti",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Astronomiya. Kepler qonunlari",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Fransuz tili",
+    "slug": "fransuz_tili",
+    "count": 40,
+    "topicsCount": 40,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "Universal dizayn (UDL) va Inklyuziya",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Nisbiy olmosh 'DONT'",
+        "count": 1
+      },
+      {
+        "topic": "UDL tamoyillari: Jismoniy imkoniyati cheklangan o'quvchilar",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Qiyosiy darajalar (Le comparatif)",
+        "count": 1
+      },
+      {
+        "topic": "FLE darsida 'Échafaudage' (Scaffolding)",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: So'z yasalishi (Prefikslar)",
+        "count": 1
+      },
+      {
+        "topic": "Peer Assessment (Tengdoshlar baholashi)",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: So'roq olmoshlari (Lequel / Laquelle)",
+        "count": 1
+      },
+      {
+        "topic": "Gamifikatsiya: Til labirintlari (Escape Game)",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Orttirma daraja (Le superlatif)",
+        "count": 1
+      },
+      {
+        "topic": "Inklyuziv ta'limda individual traektoriya",
+        "count": 1
+      },
+      {
+        "topic": "FLE darslarida Gamifikatsiya",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Vositali nutq (Discours indirect)",
+        "count": 1
+      },
+      {
+        "topic": "Baholash natijalarining shaffofligi",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Zamonlar moslashuvi (Concordance des temps)",
+        "count": 1
+      },
+      {
+        "topic": "Inklyuziv baholash etikasi",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: So'z yasalishi (Ot yasovchi qo'shimchalar)",
+        "count": 1
+      },
+      {
+        "topic": "Zamonaviy FLE o'qituvchisi missiyasi",
+        "count": 1
+      },
+      {
+        "topic": "DELF standartlari bo'yicha baholash",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Subjonctif mayli (Le Subjonctif)",
+        "count": 1
+      },
+      {
+        "topic": "UDL: Ko'p qirrali ifodalash",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: 'Si' shart ergash gaplari",
+        "count": 1
+      },
+      {
+        "topic": "Gamifikatsiya vositalari: Kahoot, Quizlet",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Passiv nisbat (Voix passive)",
+        "count": 1
+      },
+      {
+        "topic": "Formativ baholash rubrikasi: Fransuz tili",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik refleksiya: Dars tahlili",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Şart mayli (Conditionnel Présent)",
+        "count": 1
+      },
+      {
+        "topic": "Reflektiv tahlil: O'quvchi qayta aloqasi",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Shaxssiz iboralar",
+        "count": 1
+      },
+      {
+        "topic": "FLE: O'qib tushunish (Compréhension écrite)",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Sifatdosh (Gérondif)",
+        "count": 1
+      },
+      {
+        "topic": "Refleksiya va o'qituvchi farovonligi",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Ravishlar (Adverbes)",
+        "count": 1
+      },
+      {
+        "topic": "FLE: Rolli o'yinlarni loyihalash",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Nisbiy olmoshlar (Pronoms relatifs)",
+        "count": 1
+      },
+      {
+        "topic": "Reflektiv dars: Vaqtni boshqarish (Time management)",
+        "count": 1
+      },
+      {
+        "topic": "FLE: Yozma muloqot (Production écrite)",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: O'tgan zamonlarning birikishi",
+        "count": 1
+      },
+      {
+        "topic": "FLE: O'quvchilarda nutqiy faollikni baholash",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Zidlovchi bog'lovchilar",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Geografiya",
+    "slug": "geografiya",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Litosfera va relyef (tog' jinslari, geomorfologiya)",
+        "count": 11
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Geografik qobiq va Yer haqida umumiy ma'lumot",
+        "count": 4
+      },
+      {
+        "topic": "5-sinf Geografiya. Ufq tomonlari",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Atmosfera. Shamol yo'nalishi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Gidrosfera. Dunyodagi eng chuqur ko'l",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Materiklar. Avstraliya",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Materiklar. Antarktida",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf O'zbekiston geografiyasi. Maydoni",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf O'zbekiston geografiyasi. Eng baland nuqta",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf O'zbekiston tabiiy zonalari. Cho'llar",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf O'zbekiston gidrografiyasi. Ko'llar",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf O'zbekiston iqtisodiy geografiyasi. Energetika",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Sanoat. Avtomobilsozlik",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Iqtisodiy rayonlashtirish. Markaziy iqtisodiy rayon",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Jahon siyosiy xaritasi. Davlat boshqaruv shakllari",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Jahon tabiiy resurslari. Suv resurslari",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Jahon qishloq xo'jaligi. 'Yashil inqilob'",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Jahon iqtisodiyoti. Xalqaro integratsiya",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Demografik ko'rsatkichlar. HDI (Inson kamoloti indeksi)",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Iqlim o'zgarishi. Parnik effekti",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Iqtisodiy geografiya. O'zbekiston xalqaro transport koridorlari",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Geografik xaritalar tili. Izogipslar (Gorizontallar)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Huquq",
+    "slug": "huquq",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Inson huquqlari institutlari",
+        "count": 13
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Huquqiy atamalar",
+        "count": 2
+      },
+      {
+        "topic": "8-sinf Davlat va huquq asoslari. Vijdon erkinligi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Davlat va huquq asoslari. Mehnat shartnomasi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Davlat va huquq asoslari. Notariat",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Davlat va huquq asoslari. Fuqarolarning burchlari",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Davlat va huquq asoslari. Referendum tushunchasi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Davlat va huquq asoslari. Ekologik huquq",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Davlat va huquq asoslari. Iste'molchilar huquqlari",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Davlat va huquq asoslari. Qonun loyihasi bosqichlari",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Davlat va huquq asoslari. Mahalla instituti",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Davlat va huquq asoslari. Ota-onalar va farzandlar burchi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Davlat va huquq asoslari. Mehnat shartnomasini bekor qilish",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Davlat va huquq asoslari. Ma'muriy jazo turlari",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Huquq asoslari. Jinoyat tushunchasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Huquq asoslari. Zaruriy mudofaa",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Huquq asoslari. Bolalar huquqlari konvensiyasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Huquq asoslari. Da'vo muddati",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Huquq asoslari. Korrupsiyaga qarshi kurash",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Huquq asoslari. Jinoyat subyektiv tomoni",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Huquq asoslari. Fuqarolik holati va mulk",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Huquq asoslari. Saylov tizimi",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Informatika",
+    "slug": "informatika",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Dasturlash asoslari",
+        "count": 11
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Ma'lumotlar tuzilmasi",
+        "count": 4
+      },
+      {
+        "topic": "5-sinf Informatika. Kompyuter qurilmalari",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Axborot turlari",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Dasturiy ta'minot. Operatsion tizim",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Informatika. MS PowerPoint",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Internet. Brauzerlar",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Informatika. Qidiruv tizimlari",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Informatika. Elektron pochta (Email)",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Dasturlash. Python satrlar (String)",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Dasturlash. Python ro'yxat indekslari",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Web dasturlash. CSS tushunchasi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Informatika. Sanoq sistemalari",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Dasturlash. Python funksiyalari (def)",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Tarmoq texnologiyalari. IP-manzil",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Ma'lumotlar bazasi. Birlamchi kalit (Primary Key)",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Kriptografiya. Asimmetrik shifrlash",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Dasturlash. Python rekursiv funksiyasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Algoritmlar murakkabligi. O(n log n)",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Tarmoq topologiyalari. OSI modeli",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Dasturlash. Obyektga yo'naltirilgan dasturlash (OOP)",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Blokcheyn va bulutli texnologiyalar",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Iqtisodiy bilim asoslari",
+    "slug": "iqtisodiy_bilim_asoslari",
+    "count": 40,
+    "topicsCount": 2,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "9-sinf Iqtisod: Raqobatbardoshlik va barqaror iqtisodiy taraqqiyot",
+        "count": 25
+      },
+      {
+        "topic": "9-sinf Iqtisod: Moliya, soliq va xalqaro munosabatlar",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "subject": "Kimyo",
+    "slug": "kimyo",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Kimyoviy bog'lanish va molekula tuzilishi",
+        "count": 11
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Atom tuzilishi va davriy qonun",
+        "count": 4
+      },
+      {
+        "topic": "7-sinf Kimyo. Kislorodning fizik xossalari",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Kimyo. Suvning tarkibi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Kimyo. Asoslar",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Kimyo. Tuzlar nomenklaturasi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Kimyo. Fenolftalein indikatori",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Kimyo. Metallar xossasi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Kimyo. Allotropiya",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Kimyo. Kimyoviy reaksiya tiplari",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Kimyo. Galogenlar",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Kimyo. Ammiak sintezi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Organik kimyo. Alkinlar",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Organik kimyo. Aromatik uglevodorodlar (Benzol)",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Organik kimyo. Bir atomli spirtlar",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Organik kimyo. Karbon kislotalar",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Kimyo. Molyar massa hisoblash",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Kimyoviy kinetika. Vant-Goff qoidasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Analitik kimyo. Eritmalar pH ko'rsatkichi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Organik kimyo. Aminokislotalarning amfoterligi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Elektrokimyo. Metallar korroziyasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Biokimyo. Uglevodlar (Kraxmal va Sellyuloza)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Matematika",
+    "slug": "matematika",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Algebraik ifodalar va ayniyatlar",
+        "count": 13
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Sonlar va amallar (natural, butun, ratsional, haqiqiy sonlar)",
+        "count": 2
+      },
+      {
+        "topic": "5-sinf Matematika. To'g'ri to'rtburchak yuzi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Matematika. Sonning moduli",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Matematika. Koordinata to'g'ri chizig'i",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Geometriya. Teng yonli uchburchak",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Algebra. Birhadlar ko'paytmasi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Geometriya. Parallelogramm xossasi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Algebra. Kvadrat ildiz",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Geometriya. Romb yuzi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Algebra. Tengsizliklar sistemasi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Geometriya. Uchburchak yuzi (Geron formulasi)",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Logarifmlar. Asosiy xossasi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Trigonometriya. Qo'shish formulalari",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Stereometriya. To'g'ri to'rtburchakli parallelepiped",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Kombinatorika. O'rinlashtirishlar",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Ehtimollar nazariyasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Matematik analiz. Aniq integral",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Matematik analiz. Funksiyaning kritik nuqtasi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Stereometriya. Konus hajmi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Algebra. Logarifmik tenglama",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Vektorlar. Vektorlarning skalyar ko'paytmasi",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Musiqa",
+    "slug": "musiqa",
+    "count": 40,
+    "topicsCount": 16,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "7-sinf Musiqa: Jahon va milliy musiqa durdonalari",
+        "count": 25
+      },
+      {
+        "topic": "Opera XVI asr oxirida Italiyaning Florentsiya shahrida vujudga kelgan.",
+        "count": 1
+      },
+      {
+        "topic": "Sol kaliti boshlanish nuqtasi 2-chiziqdan yoziladi va Sol notasini belgilaydi.",
+        "count": 1
+      },
+      {
+        "topic": "Chang — maxsus cho'plar bilan urib chalinadigan ko'p torli urma cholg'udir.",
+        "count": 1
+      },
+      {
+        "topic": "Lapar — xalq musiqasida aytishuv shaklidagi raqsbop qo'shiq.",
+        "count": 1
+      },
+      {
+        "topic": "Alpomish — o'zbek xalq qahramonlik eposining eng yuksak namunasidir.",
+        "count": 1
+      },
+      {
+        "topic": "Xor — ko'pchilikning birgalikda, bir ovozda yoki ko'p ovozda kuylashidir.",
+        "count": 1
+      },
+      {
+        "topic": "Fortepiano klaviatura yordamida bolg'achalar torga urilishi natijasida tovush chiqaradi.",
+        "count": 1
+      },
+      {
+        "topic": "Allegro — italyancha 'tez, chaqqon, quvnoq' degan ma'noni anglatadi.",
+        "count": 1
+      },
+      {
+        "topic": "Andante — sokin, vazmin qadam tezligidagi sur'at.",
+        "count": 1
+      },
+      {
+        "topic": "Turg'un Alimatov — dutor, tanbur va sato ijrochiligining buyuk namoyandasi.",
+        "count": 1
+      },
+      {
+        "topic": "Fermata nota cho'zimini erkin ravishda cho'zish huquqini beradi.",
+        "count": 1
+      },
+      {
+        "topic": "Soprano — ayollar va bolalarning eng baland ovoz turidir.",
+        "count": 1
+      },
+      {
+        "topic": "Nadim Norxo'jayev — O'zbekistonning mashhur bolalar bastakori.",
+        "count": 1
+      },
+      {
+        "topic": "2/4 o'lchovi har bir takt 2 hissa bo'lib, har bir hissa chorak notaga teng ekanini bildiradi.",
+        "count": 1
+      },
+      {
+        "topic": "To'g'ri vokal qoidasi — gavdani tik, erkin tutish va to'g'ri diafragma orqali nafas olishdir.",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Nemis tili",
+    "slug": "nemis_tili",
+    "count": 40,
+    "topicsCount": 40,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "Formativ va summativ baholash farqi",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Infinitiv iboralar (um ... zu)",
+        "count": 1
+      },
+      {
+        "topic": "O'zaro baholash (Peerevaluation)",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Genitiv kelishigi",
+        "count": 1
+      },
+      {
+        "topic": "Summativ testlar validligi",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Sifatlarning kuchsiz turlanishi",
+        "count": 1
+      },
+      {
+        "topic": "Baholashda xolislik (Objektivität)",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Bog'lovchi so'zlar (Konnektoren)",
+        "count": 1
+      },
+      {
+        "topic": "Portfel baholash (Portfolio)",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Plusquamperfekt",
+        "count": 1
+      },
+      {
+        "topic": "Xatolarni to'g'rilash (Fehlerkorrektur)",
+        "count": 1
+      },
+      {
+        "topic": "CEFR B1 darajasi deskriptorlari",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Fe'llarning boshqaruvi (Dativ talab qiluvchi)",
+        "count": 1
+      },
+      {
+        "topic": "Baholash natijalaridan foydalanish",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Sabab ergash gaplar (da / weil)",
+        "count": 1
+      },
+      {
+        "topic": "O'quvchi motivatsiyasi va baho",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: So'z yasalishi (Sifat yasovchi qo'shimchalar)",
+        "count": 1
+      },
+      {
+        "topic": "Metodik xulosa: Zamonaviy nemis tili o'qituvchisi",
+        "count": 1
+      },
+      {
+        "topic": "Rubrikalar asosida baholash",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Passiv garov (Passiv)",
+        "count": 1
+      },
+      {
+        "topic": "Samarali qayta aloqa (Feedback)",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Subjunktiv II (Konjunktiv II)",
+        "count": 1
+      },
+      {
+        "topic": "O'zini-o'zi baholash (Selbstevaluation)",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Nisbiy ergash gaplar (Relativsätze)",
+        "count": 1
+      },
+      {
+        "topic": "Diagnostik baholash",
+        "count": 1
+      },
+      {
+        "topic": "UDL va Inklyuziv ta'lim asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili grammatikasi: Qiyosiy darajadagi bog'lovchilar",
+        "count": 1
+      },
+      {
+        "topic": "Inklyuziv ta'limda moslashuvchanlik",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Kelasi zamon (Futur I)",
+        "count": 1
+      },
+      {
+        "topic": "UDL: Ifodalash tamoyili (Action & Expression)",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Predlogli Dativ birikmalari",
+        "count": 1
+      },
+      {
+        "topic": "Ko'p tillilik va tillararo integratsiya",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Olmoshlar (Possessivpronomen)",
+        "count": 1
+      },
+      {
+        "topic": "Darsda jamoaviy muhit",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Buyruq mayli (Imperativ)",
+        "count": 1
+      },
+      {
+        "topic": "Scaffolding texnologiyasi: Nemis tili",
+        "count": 1
+      },
+      {
+        "topic": "A1-A2 darajasida retseptiv ko'nikmalar",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Refleksiv fe'llar",
+        "count": 1
+      },
+      {
+        "topic": "Differensiatsiyalashgan topshiriqlar",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Kundalik so'zlashuv iboralari",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Ona tili",
+    "slug": "ona_tili",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Grafika va orfografiya (imlo qoidalari)",
+        "count": 10
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Fonetika va orfoepiya (tovushlar, bo'g'in, urg'u)",
+        "count": 5
+      },
+      {
+        "topic": "5-sinf Fonetika. Bo'g'in ko'chirish",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Leksikologiya. Omonimlar",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Morfologiya. Otlarda ko'plik qo'shimchasi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Adabiyot. Ertaklar",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Morfologiya. Bog'lovchi",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Adabiyot. G'afur G'ulom",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Morfologiya. Yuklama (Partikula)",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Sintaksis. Ega va kesimning moslashuvi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Adabiyot. Abdulla Qahhor hikoyalari",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Sintaksis. Kirish so'zlar",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Sintaksis. Bog'langan qo'shma gap",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Adabiyot. Oybek ijodi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Adabiyot. O'tkir Hoshimov",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Leksikologiya. Frazeologizmlar (Ibora)",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf Sintaksis. Ko'chirma gapni o'zlashtirma gapga aylantirish",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Tilshunoslik. Leksik qatlamlar va arxaizmlar",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Adabiyot. Mumtoz adabiyot turlari (G'azal)",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Sintaksis. Ko'p ergash gapli qo'shma gap",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Adabiyot. Abdulla Oripov ijodi",
+        "count": 1
+      },
+      {
+        "topic": "11-sinf Imlo qoidalari. Yangilangan lotin alifbosi",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Rus tili",
+    "slug": "rus_tili",
+    "count": 40,
+    "topicsCount": 22,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: Русский язык 4 класс",
+        "count": 15
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "5-класс. Фонетика. Согласные звонкие и глухие",
+        "count": 1
+      },
+      {
+        "topic": "5-класс. Состав слова (Морфемика)",
+        "count": 1
+      },
+      {
+        "topic": "6-класс. Имя числительное",
+        "count": 1
+      },
+      {
+        "topic": "6-класс. Местоимение",
+        "count": 1
+      },
+      {
+        "topic": "7-класс. Наречие",
+        "count": 1
+      },
+      {
+        "topic": "7-класс. Литература. Басни И.А. Крылова",
+        "count": 1
+      },
+      {
+        "topic": "8-класс. Синтаксис. Главные члены предложения",
+        "count": 1
+      },
+      {
+        "topic": "8-класс. Синтаксис. Обращение",
+        "count": 1
+      },
+      {
+        "topic": "8-класс. Литература. Н.В. Гоголь",
+        "count": 1
+      },
+      {
+        "topic": "9-класс. Орфография. Правописание НЕ с разными частями речи",
+        "count": 1
+      },
+      {
+        "topic": "9-класс. Литература. А.С. Грибоедов",
+        "count": 1
+      },
+      {
+        "topic": "10-класс. Литература. И.С. Тургенев",
+        "count": 1
+      },
+      {
+        "topic": "10-класс. Литература. Ф.М. Достоевский",
+        "count": 1
+      },
+      {
+        "topic": "10-класс. Литература. А.П. Чехов",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Литература. С.А. Есенин",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Синтаксис. Сложные предложения с разными видами связи",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Пунктуация в сложносочиненном предложении",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Литература. М.А. Шолохов",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Изобразительно-выразительные средства языка",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Литература. А.И. Солженицын",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Tadbirkorlik asoslari",
+    "slug": "tadbirkorlik_asoslari",
+    "count": 40,
+    "topicsCount": 2,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "11-sinf Tadbirkorlik: Innovatsiyalar, eksport va zamonaviy biznes modellar",
+        "count": 25
+      },
+      {
+        "topic": "11-sinf Tadbirkorlik: Moliyaviy reja, marketing va savdo strategiyasi",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "subject": "Tarbiya",
+    "slug": "tarbiya",
+    "count": 40,
+    "topicsCount": 22,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "6-mavzu: Xalqaro baholash dasturlari (PISA, TIMSS, PIRLS) topshiriqlari",
+        "count": 5
+      },
+      {
+        "topic": "5-sinf Vatan tuyg'usi. Vatan – yagona va muqaddas",
+        "count": 2
+      },
+      {
+        "topic": "7-sinf Milliy istiqlol g'oyasi. Ma'naviyat va ma'rifat",
+        "count": 2
+      },
+      {
+        "topic": "7-sinf Milliy istiqlol g'oyasi. Komil inson g'oyasi",
+        "count": 2
+      },
+      {
+        "topic": "8-sinf Milliy istiqlol g'oyasi. Mafkuraviy immunitet",
+        "count": 2
+      },
+      {
+        "topic": "8-sinf Milliy istiqlol g'oyasi. O'zlikni anglash",
+        "count": 2
+      },
+      {
+        "topic": "8-sinf Milliy istiqlol g'oyasi. Yuksak ma'naviyat",
+        "count": 2
+      },
+      {
+        "topic": "9-sinf Milliy istiqlol g'oyasi. Fuqarolik jamiyati",
+        "count": 2
+      },
+      {
+        "topic": "9-sinf Milliy istiqlol g'oyasi. Diniy bag'rikenglik",
+        "count": 2
+      },
+      {
+        "topic": "9-sinf Milliy istiqlol g'oyasi. Millatlararo totuvlik",
+        "count": 2
+      },
+      {
+        "topic": "10-sinf Ma’naviyat asoslari. Sharqona axloq va odob",
+        "count": 2
+      },
+      {
+        "topic": "10-sinf Ma’naviyat asoslari. Milliy g'urur va millatchilik",
+        "count": 2
+      },
+      {
+        "topic": "5-sinf Vatan tuyg'usi. Davlatimiz ramzlari",
+        "count": 2
+      },
+      {
+        "topic": "11-sinf Ma’naviyat asoslari. Globallashuv va axborot xavfsizligi",
+        "count": 2
+      },
+      {
+        "topic": "5-mavzu: UDL (Universal Design for Learning) tamoyillari asosida inklyuziv ta'lim",
+        "count": 2
+      },
+      {
+        "topic": "5-sinf Vatan tuyg'usi. Oila — Vatan timsoli",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Vatan tuyg'usi. Sohibqiron Amir Temur o'gitlari",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Vatan tuyg'usi. Vatan ozodligi – oliy saodat",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Vatan tuyg'usi. Milliy va umumbashariy qadriyatlar",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Vatan tuyg'usi. Ta'lim va tarbiya uyg'unligi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Vatan tuyg'usi. Tarixiy xotira",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Milliy istiqlol g'oyasi. Milliy g'oyaning bosh maqsadi",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Tarix",
+    "slug": "tarix",
+    "count": 40,
+    "topicsCount": 23,
+    "sessions": {
+      "6": 40
+    },
+    "topics": [
+      {
+        "topic": "DTM va Milliy standart: O'rta asrlarda O'rta Osiyo (Somoniylar, Qoraxoniylar, Xorazmshohlar)",
+        "count": 12
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "DTM va Milliy standart: Ibtidoiy jamiyat va qadimgi O'rta Osiyo",
+        "count": 3
+      },
+      {
+        "topic": "5-sinf Tarixdan hikoyalar. Beruniy merosi",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Tarixdan hikoyalar. Ibn Sino merosi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Qadimgi dunyo tarixi. Qadimgi Misr",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Jahon tarixi. O'rta asrlar",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf O'zbekiston tarixi. Shahrisabz Oqsaroyi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Jahon tarixi. Uyg'onish davri",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf O'zbekiston tarixi. Xalqaro e'tirof",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Jahon tarixi. Arab xalifaligi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf O'zbekiston tarixi. Shohruh Mirzo davri",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Jahon tarixi. Buyuk geografik kashfiyotlar",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf O'zbekiston tarixi. Xiva xonligi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Jahon tarixi. Birinchi jahon urushi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf O'zbekiston tarixi. 1916-yil xalq qo'zg'oloni",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf O'zbekiston tarixi. Ikkinchi jahon urushi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf O'zbekiston tarixi. Toshkent zilzilasi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Qadimgi dunyo tarixi. Qadimgi Rim",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf O'zbekiston tarixi. Xorazmshohlar davlati",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf O'zbekiston tarixi. Buxoroda jadid matbuoti",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Jahon tarixi. Ikkinchi jahon urushi tugashi",
+        "count": 1
+      },
+      {
+        "topic": "10-sinf O'zbekiston tarixi. Shanxay hamkorlik tashkiloti",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Tasviriy san'at",
+    "slug": "tasviriy_san_at",
+    "count": 40,
+    "topicsCount": 36,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "1-sinf Tasviriy san'at. Mo'yqalam turlari",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf Tasviriy san'at. Palitra",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Tasviriy san'at. Molbert",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Tasviriy san'at. Avtoportret",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Tasviriy san'at. Me'morchilik (Arxitektura)",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. Sirkul vazifasi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. Transportir vazifasi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Tasviriy san'at. Ranglar kontrasti",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Tasviriy san'at. Yorug'-soya tushunchasi",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Tasviriy san'at. Havo perspektivasi",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Tasviriy san'at. Bahodir Jalolov",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. Uchta asosiy ko'rinish",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. Eskiz tushunchasi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Chizmachilik. Murakkab qirqimlar",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Chizmachilik. Rezbali birikmalar tasviri",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Tasviriy san'at. Sfumato uslubi",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Tasviriy san'at. Miniatyura maktablari",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. Egri chiziqlar (Lekalo)",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Chizmachilik. Sinig'i qirqim",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Chizmachilik. Topologik proyeksiyalar",
+        "count": 1
+      },
+      {
+        "topic": "1-sinf Tasviriy san'at. Bo'yoq turlari",
+        "count": 1
+      },
+      {
+        "topic": "2-sinf Tasviriy san'at. Hayvonlar tasviri",
+        "count": 1
+      },
+      {
+        "topic": "3-sinf Tasviriy san'at. Dengiz manzarasi",
+        "count": 1
+      },
+      {
+        "topic": "4-sinf Tasviriy san'at. Amaliy-dekorativ san'at",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Tasviriy san'at. Guash bo'yog'i",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. Formatlar",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. Chizma ramkasi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Tasviriy san'at. Kompozitsiya markazi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Tasviriy san'at. Ranglar doirasi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Tasviriy san'at. Xromatik va axromatik",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Tasviriy san'at. Mozaika va vitraj",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Tasviriy san'at. Chingiz Ahmarov",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. Asosiy yozuv (Shtamp)",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Chizmachilik. O'lcham qo'yish",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Chizmachilik. Izometrik proyeksiya",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Texnologiya",
+    "slug": "texnologiya",
+    "count": 40,
+    "topicsCount": 36,
+    "sessions": {
+      "5": 15,
+      "6": 25
+    },
+    "topics": [
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanishning etik va huquqiy asoslari",
+        "count": 5
+      },
+      {
+        "topic": "5-sinf Texnologiya. Mix sug'urish",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Texnologiya. Shurup burash",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Texnologiya. Yog'och yuzasini pardozlash",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Texnologiya. Pazandachilikda vitaminlar",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Texnologiya. Igna va to'g'nog'ich xavfsizligi",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Texnologiya. Simlarni tozalash",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Texnologiya. Qaychi xavfsizlik qoidasi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Texnologiya. Metallarga ishlov berish",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Texnologiya. Dasturxonga xizmat ko'rsatish (Servirovka)",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Texnologiya. Sun'iy yog'och materiallar",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Kasbga yo'naltirish",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Zanjirli va tasmali uzatmalar",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Shpon tushunchasi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Transformator vazifasi",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Loyihalash bosqichlari",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Metall qotishmalari",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Chervyakli uzatma xususiyati",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. CNC stanoklari (SDU)",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Kompozit materiallar",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Biznes-reja asoslari",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Texnologiya. Yog'och turlari",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Texnologiya. Duradgorlik dastgohi",
+        "count": 1
+      },
+      {
+        "topic": "5-sinf Texnologiya. Chilangarlik bolg'asi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Texnologiya. Qirqish asboblari",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Texnologiya. Pazandachilik gigiyenasi",
+        "count": 1
+      },
+      {
+        "topic": "6-sinf Texnologiya. Tikuvchilik choklari",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Texnologiya. Elektr zanjiri elementlari",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Texnologiya. Yog'och birikmalari",
+        "count": 1
+      },
+      {
+        "topic": "7-sinf Texnologiya. Qora va rangli metallar",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Texnologiya. Dazmollash qoidalari",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Texnologiya. Metallarni parmalash",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Texnologiya. Konservalash texnologiyasi",
+        "count": 1
+      },
+      {
+        "topic": "8-sinf Texnologiya. Elektr simlarini ulash",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. Frezerlik ishlari",
+        "count": 1
+      },
+      {
+        "topic": "9-sinf Texnologiya. 3D bosib chiqarish",
+        "count": 1
+      }
+    ]
+  }
+]
