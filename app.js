@@ -757,6 +757,9 @@
       btn.addEventListener('click', () => selectOption(parseInt(btn.dataset.opt, 10)));
     });
 
+    renderMath($('qText'));
+    renderMath($('optionsList'));
+
     $('qExplanation').hidden = true;
     $('btnPrevQ').disabled = ex.index === 0;
     $('btnNextQ').textContent = ex.index === ex.list.length - 1 ? 'Yakunlaş ✓' : 'Keyingi →';
@@ -1035,6 +1038,7 @@
       </div>
     `;
     }).join('');
+    renderMath($('reviewList'));
   }
 
   function retryWrongQuestions() {
@@ -1473,6 +1477,19 @@
   }
 
   // ---------- HELPERS ----------
+  function renderMath(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    } catch (_) {}
+  }
+
   function esc(str) {
     return String(str ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }

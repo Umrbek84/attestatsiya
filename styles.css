@@ -756,6 +756,7 @@ main.site-main {
   font-weight: 600;
   line-height: 1.55;
   color: var(--ink);
+  white-space: pre-wrap;
 }
 
 .options-list {
@@ -1082,6 +1083,7 @@ main.site-main {
   padding: 14px 16px;
   background: var(--surface-alt);
   margin-bottom: 10px;
+  white-space: pre-wrap;
 }
 
 .review-item.is-wrong {
