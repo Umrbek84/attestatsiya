@@ -629,11 +629,32 @@
       }
     }
 
-    const pool = state.questions.filter((q) => q.subject === subject);
+    const pool = shuffleArray(state.questions.filter((q) => q.subject === subject));
     if (!pool.length) return showGateAlert('Uşbu fan böyiça savollar topilmadi.');
 
-    const selected = pool.slice(0, CFG.questionsPerTest || 40);
+    const selected = pool.slice(0, CFG.questionsPerTest || 40).map(shuffleQuestionOptions);
     startExam({ teacher, school, subject, list: selected, isRetryWrong: false });
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function shuffleQuestionOptions(q) {
+    const opts = Array.isArray(q.options) ? q.options : [];
+    const indexed = opts.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+    const shuffled = shuffleArray(indexed);
+    const newCorrect = shuffled.findIndex((o) => o.isCorrect);
+    return {
+      ...q,
+      options: shuffled.map((o) => o.text),
+      correct: newCorrect >= 0 ? newCorrect : 0
+    };
   }
 
   function startExam({ teacher, school, subject, list, isRetryWrong }) {
@@ -972,25 +993,35 @@
       $('reviewList').innerHTML = '<div class="empty-state">Tanlangan filtr böyiça savol yöq.</div>';
       return;
     }
-    $('reviewList').innerHTML = items.map((d, i) => `
+    $('reviewList').innerHTML = items.map((d, i) => {
+      const statusHtml = d.isSkipped
+        ? '<span style="color:var(--warn);font-weight:700;">⚠️ Javob berilmagan</span>'
+        : d.isCorrect
+          ? '<span style="color:var(--ok);font-weight:700;">✅ Töğri</span>'
+          : '<span style="color:var(--bad);font-weight:700;">❌ Xato</span>';
+      return `
       <div class="review-item ${d.isCorrect ? 'is-correct' : 'is-wrong'}">
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <strong style="font-size:0.86rem;">${i + 1}. ${esc(d.question)}</strong>
           <span class="q-topic-pill">${esc(d.topic)}</span>
         </div>
-        <div style="font-size:0.82rem;color:var(--ink-2);">
-          Sizning javobingiz: <b>${d.isSkipped ? 'Javob berilmagan' : letters[d.userAns] + ') ' + esc(d.options[d.userAns])}</b> ·
-          Töğri javob: <b style="color:var(--ok);">${letters[d.correct]}) ${esc(d.options[d.correct])}</b>
+        <div style="font-size:0.82rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <span>Sizning javobingiz: <b>${d.isSkipped ? 'Javob berilmagan' : letters[d.userAns] + ') ' + esc(d.options[d.userAns])}</b></span>
+          <span>${statusHtml}</span>
         </div>
-        ${d.explanation ? `<div style="margin-top:6px;font-size:0.8rem;color:var(--muted);">💡 ${esc(d.explanation)}</div>` : ''}
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function retryWrongQuestions() {
     const r = state.lastResult;
     if (!r) return;
-    const wrongList = r.details.filter((d) => !d.isCorrect).map(({ userAns, isSkipped, isCorrect, isFlagged, ...q }) => q);
+    const wrongList = shuffleArray(
+      r.details
+        .filter((d) => !d.isCorrect)
+        .map(({ userAns, isSkipped, isCorrect, isFlagged, ...q }) => shuffleQuestionOptions(q))
+    );
     if (!wrongList.length) return;
     startExam({ teacher: r.name, school: r.school, subject: r.subject, list: wrongList, isRetryWrong: true });
   }
