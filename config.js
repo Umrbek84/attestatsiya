@@ -29,7 +29,7 @@ window.ATTEST_CONFIG = {
     controlCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/gviz/tq?tqx=out:csv&sheet=BOSHQARUV",
     teachersCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/gviz/tq?tqx=out:csv&sheet=OQITUVCHILAR",
     resultsCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/gviz/tq?tqx=out:csv&sheet=NATIJALAR",
-    submitScriptUrl: ""  // Google Apps Script Web App URL (POST natija yuboriş uçun)
+    submitScriptUrl: "https://script.google.com/macros/s/AKfycbzm6QQHpGQKHQ1ztZM1zR_GkOXZaZu5nR99U_7HtDrPh0HkDkirVLFvJ5tHg9MdNaUP/exec"  // Google Apps Script Web App URL (POST natija yuboriş uçun)
   },
 
   // Kiriş-çiqiş hisoblagič (GoatCounter)
