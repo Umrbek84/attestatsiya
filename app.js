@@ -739,6 +739,8 @@
     const el = $('examTimer');
     el.textContent = `${mm}:${ss}`;
     el.classList.toggle('danger', s <= 300);
+    const mEl = $('modalTimeLeft');
+    if (mEl) mEl.textContent = `${mm}:${ss}`;
   }
 
   function renderQuestion() {
@@ -854,7 +856,7 @@
           <span>Javobsiz</span>
         </div>
         <div class="finish-stat-box is-time">
-          <strong>${timeLeft}</strong>
+          <strong id="modalTimeLeft">${timeLeft}</strong>
           <span>Qoldi</span>
         </div>
       </div>
