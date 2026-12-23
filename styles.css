@@ -88,6 +88,24 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('assets/attestatsiya-hall-bg.jpg') center center / cover no-repeat;
+  filter: blur(3px);
+  transform: scale(1.03);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+[data-theme="dark"] body::before {
+  opacity: 0.12;
+  filter: blur(4px) brightness(0.75);
 }
 
 a {
