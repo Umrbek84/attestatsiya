@@ -1,159 +1,90 @@
 /**
- * attestatsiya.umamatov.uz — Xavfsiz Server Backend (Google Apps Script)
- *
- * Qanday öqnatiş kerak:
- * 1. Google Sheet (19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo) → Extensions → Apps Script ga joylang.
- * 2. Eski kodni töliq öçirib, uşbu kodni qöying va saqlang (Ctrl+S).
- * 3. Deploy → Manage deployments → Edit (qalamça) → Version: New version → Deploy bosing.
- *    (Yangi deployment yaratmang, /exec manzili özgarmaydi.)
- * 4. Şundan söng Google Sheet ulanışini "Restricted / Faqat özingiz" ga yopişingiz mumkin.
+ * attestatsiya.umamatov.uz — server (Google Apps Script)
+ * PIN va töğri javoblar faqat şu yerda. Sirlar kodda saqlanmaydi.
+ * Birinçi marta: ornatish() ni işga tuşiring, söng Deploy → Manage deployments → Edit → New version.
  */
 const SPREADSHEET_ID = "19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo";
 const DRIVE_FOLDER_ID = "18n641LlUbFRy9Mtm7p6J0XM_taz0J2F4";
-const RESULTS_JSON_FILENAME = "natijalar.json";
-const QUESTIONS_JSON_FILENAME = "questions.json";
-const QUESTIONS_PER_TEST = 40;
+const NATIJA_FILE = "natijalar.json";
+const SAVOL_FILE = "savollar.json";
+const SAVOL_URL = "https://raw.githubusercontent.com/Umrbek84/attestatsiya/22f2d80/data/questions.json";
+const SONI = 40;
 
-function jsonOut_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function getControl_() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const sh = ss.getSheetByName("BOSHQARUV");
-  const ctrl = { status: "Yopiq", pin: "", masterPin: "", notice: "" };
-  if (!sh) return ctrl;
-  const rows = sh.getDataRange().getDisplayValues();
-  for (let i = 0; i < rows.length; i++) {
-    const k = String(rows[i][0] || "").trim().toLowerCase();
-    const v = String(rows[i][1] || "").trim();
-    if (!v) continue;
-    if (k.indexOf("status") !== -1 || k.indexOf("holat") !== -1) ctrl.status = v;
-    else if (k === "pin" || k.indexOf("kunlik") !== -1) ctrl.pin = v;
-    else if (k.indexOf("master") !== -1) ctrl.masterPin = v;
-    else if (k.indexOf("notice") !== -1 || k.indexOf("elon") !== -1) ctrl.notice = v;
+function ornatish() {
+  const text = UrlFetchApp.fetch(SAVOL_URL).getContentText("UTF-8");
+  const n = JSON.parse(text).length;
+  faylYoz_(SAVOL_FILE, text);
+  const sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName("BOSHQARUV");
+  const d = sh.getDataRange().getDisplayValues();
+  for (let i = 1; i < d.length; i++) {
+    const k = String(d[i][0]).trim().toLowerCase();
+    if (k === "pin") sh.getRange(i + 1, 2).setNumberFormat("@").setValue(raqam_(6));
+    if (k === "masterpin") sh.getRange(i + 1, 2).setNumberFormat("@").setValue(raqam_(10));
   }
-  return ctrl;
+  DriveApp.getFileById(SPREADSHEET_ID).setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
+  Logger.log(n + " ta savol yuklandi. PINlar yangilandi (BOSHQARUV varağida). Jadval yopildi.");
 }
 
-function getTeachers_() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const sh = ss.getSheetByName("OQITUVCHILAR");
-  if (!sh) return [];
-  const rows = sh.getDataRange().getDisplayValues();
-  const list = [];
-  for (let i = 1; i < rows.length; i++) {
-    const school = String(rows[i][0] || "").trim();
-    const subject = String(rows[i][1] || "").trim();
-    const name = String(rows[i][2] || "").trim();
-    if (school && subject && name) {
-      list.push({ school: school, subject: subject, name: name });
-    }
+function raqam_(n) {
+  let s = String(1 + Math.floor(Math.random() * 9));
+  while (s.length < n) s += Math.floor(Math.random() * 10);
+  return s;
+}
+function papka_() { return DriveApp.getFolderById(DRIVE_FOLDER_ID); }
+function faylOqi_(nom) {
+  const it = papka_().getFilesByName(nom);
+  return it.hasNext() ? it.next().getBlob().getDataAsString("UTF-8") : "";
+}
+function faylYoz_(nom, matn) {
+  const it = papka_().getFilesByName(nom);
+  if (it.hasNext()) it.next().setContent(matn);
+  else papka_().createFile(nom, matn, MimeType.PLAIN_TEXT);
+}
+function natijalar_() {
+  const t = faylOqi_(NATIJA_FILE);
+  if (!t.trim()) return [];
+  const a = JSON.parse(t); // buzuq fayl ustidan yozib yubormaslik uçun xato çiqsin
+  if (!Array.isArray(a)) throw new Error("natijalar.json buzuq");
+  return a;
+}
+function varaq_(nom) { return SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(nom); }
+
+function sozlama_() {
+  const r = { status: "Yopiq", pin: "", master: "", notice: "" };
+  varaq_("BOSHQARUV").getDataRange().getDisplayValues().forEach(function (x) {
+    const k = String(x[0]).trim().toLowerCase(), v = String(x[1]).trim();
+    if (k === "status") r.status = v;
+    if (k === "pin") r.pin = v;
+    if (k === "masterpin") r.master = v;
+    if (k === "notice") r.notice = v;
+  });
+  return r;
+}
+function royxat_() {
+  return varaq_("OQITUVCHILAR").getDataRange().getDisplayValues().slice(1)
+    .map(function (r) { return { school: r[0], subject: r[1], name: r[2], prevScore: r[4] }; })
+    .filter(function (t) { return t.name && t.subject; });
+}
+
+// Notöğri PIN urinişlarini çeklaş
+function pinTekshir_(pin, faqatAdmin) {
+  const c = CacheService.getScriptCache();
+  const xato = Number(c.get("xato") || 0);
+  const s = sozlama_();
+  const master = s.master !== "" && pin === s.master;
+  if (master) return { s: s, master: true };
+  if (xato >= 100) throw new Error("Juda köp notöğri uriniş. 10 daqiqadan söng qayta urining.");
+  if (!faqatAdmin && s.pin !== "" && pin === s.pin) {
+    if (String(s.status).toLowerCase() === "yopiq") throw new Error("Test tizimi hozirda yopiq.");
+    return { s: s, master: false };
   }
-  return list;
+  c.put("xato", String(xato + 1), 600);
+  throw new Error("PIN-kod notöğri.");
 }
 
-function getQuestions_() {
-  // 1. Avval Drive papkadagi questions.json dan öqişga harakat qilamiz
-  try {
-    const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
-    const files = folder.getFilesByName(QUESTIONS_JSON_FILENAME);
-    if (files.hasNext()) {
-      const txt = files.next().getBlob().getDataAsString("UTF-8");
-      const parsed = JSON.parse(txt);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch (_) {}
-
-  // 2. Zaxira: Google Sheet dagi SAVOLLAR varağidan öqiş
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const sh = ss.getSheetByName("SAVOLLAR");
-  if (!sh) return [];
-  const rows = sh.getDataRange().getDisplayValues();
-  if (rows.length < 2) return [];
-  const hdr = rows[0].map(function (h) { return String(h || "").trim().toLowerCase(); });
-  const idx = function (names, def) {
-    for (let i = 0; i < names.length; i++) {
-      const pos = hdr.indexOf(names[i]);
-      if (pos !== -1) return pos;
-    }
-    return def;
-  };
-  const cId = idx(["id"], 0);
-  const cSub = idx(["subject", "fan"], 1);
-  const cTop = idx(["topic", "mavzu"], 2);
-  const cQ = idx(["question", "savol"], 3);
-  const cA = idx(["a", "opt_a", "variant_a"], 4);
-  const cB = idx(["b", "opt_b", "variant_b"], 5);
-  const cC = idx(["c", "opt_c", "variant_c"], 6);
-  const cD = idx(["d", "opt_d", "variant_d"], 7);
-  const cCor = idx(["correct", "togri", "javob"], 8);
-
-  const out = [];
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    const qText = String(r[cQ] || "").trim();
-    const sub = String(r[cSub] || "").trim();
-    if (!qText || !sub) continue;
-    const opts = [r[cA], r[cB], r[cC], r[cD]].map(function (x) { return String(x || "").trim(); });
-    let cor = 0;
-    const rawCor = String(r[cCor] || "").trim().toUpperCase();
-    if (rawCor === "A" || rawCor === "0") cor = 0;
-    else if (rawCor === "B" || rawCor === "1") cor = 1;
-    else if (rawCor === "C" || rawCor === "2") cor = 2;
-    else if (rawCor === "D" || rawCor === "3") cor = 3;
-    out.push({
-      id: String(r[cId] || ("q_" + i)).trim(),
-      subject: sub,
-      topic: String(r[cTop] || "Umumiy mavzu").trim(),
-      question: qText,
-      options: opts,
-      correct: cor
-    });
-  }
-  return out;
+function kalit_(school, subject, name) {
+  return [school, subject, name].map(function (x) { return String(x || "").trim().toLowerCase(); }).join("|");
 }
-
-function getResultsArray_() {
-  try {
-    const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
-    const files = folder.getFilesByName(RESULTS_JSON_FILENAME);
-    if (files.hasNext()) {
-      const content = files.next().getBlob().getDataAsString("UTF-8");
-      if (content && content.trim().startsWith("[")) {
-        const arr = JSON.parse(content);
-        if (Array.isArray(arr)) return arr;
-      }
-    }
-  } catch (_) {}
-
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const sh = ss.getSheetByName("NATIJALAR");
-  if (!sh) return [];
-  const rows = sh.getDataRange().getDisplayValues();
-  const out = [];
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    if (!r[2] || !r[3] || !r[4]) continue;
-    out.push({
-      id: r[0] || ("r_" + i),
-      date: r[1] || "",
-      school: r[2] || "",
-      subject: r[3] || "",
-      name: r[4] || "",
-      correct: Number(r[5]) || 0,
-      total: Number(r[6]) || 40,
-      percent: Number(r[7]) || 0,
-      timeText: r[8] || "",
-      weakTopics: r[9] ? String(r[9]).split(";").map(function (s) { return s.trim(); }).filter(Boolean) : [],
-      switches: Number(r[10]) || 0,
-      topics: []
-    });
-  }
-  return out;
-}
-
 function blokVaraq_() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sh = ss.getSheetByName("BLOKLANGANLAR");
@@ -163,331 +94,138 @@ function blokVaraq_() {
   }
   return sh;
 }
-
-function blokKalit_(school, subject, name) {
-  return [school, subject, name].map(function (x) { return String(x || "").trim().toLowerCase(); }).join("|");
-}
-
-function getBlockState_(school, subject, name) {
+function bloklangan_(k) {
   const d = blokVaraq_().getDataRange().getDisplayValues();
-  const k = blokKalit_(school, subject, name);
   for (let i = d.length - 1; i >= 1; i--) {
-    if (blokKalit_(d[i][2], d[i][3], d[i][1]) === k) {
-      return String(d[i][6] || "Yopiq").trim();
-    }
+    if (kalit_(d[i][2], d[i][3], d[i][1]) === k) return String(d[i][6] || "Yopiq").trim() !== "Ochiq";
   }
-  return "";
+  return false;
 }
-
-function getWeekKey_(dateObj) {
-  const d = new Date(dateObj.getTime());
-  d.setHours(0, 0, 0, 0);
-  const day = (d.getDay() + 6) % 7;
-  d.setDate(d.getDate() - day + 3);
-  const firstThu = new Date(d.getFullYear(), 0, 4);
-  const week = 1 + Math.round(((d - firstThu) / 86400000 - 3 + ((firstThu.getDay() + 6) % 7)) / 7);
-  return d.getFullYear() + "-W" + (week < 10 ? "0" + week : week);
+function blokYoz_(t, chiqish, ruxsat) {
+  blokVaraq_().appendRow([Utilities.formatDate(new Date(), "Asia/Tashkent", "dd.MM.yyyy HH:mm"),
+    t.name, t.school, t.subject, chiqish, "", ruxsat]);
 }
-
-function shuffleArr_(arr) {
-  const copy = arr.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = copy[i];
-    copy[i] = copy[j];
-    copy[j] = tmp;
+function hafta_(ms) {
+  return Utilities.formatDate(new Date(ms), "Asia/Tashkent", "YYYY-ww");
+}
+function aralash_(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
   }
-  return copy;
+  return a;
 }
 
-function doGet(e) {
-  try {
-    const p = (e && e.parameter) || {};
-    const action = String(p.action || "").trim();
-    const tur = String(p.tur || "").trim();
-
-    if (tur === "blokHolat") {
-      return jsonOut_({ ok: true, ruxsat: getBlockState_(p.school, p.subject, p.name) });
-    }
-
-    if (action === "init") {
-      const ctrl = getControl_();
-      const teachers = getTeachers_();
-      const qs = getQuestions_();
-      const subMap = {};
-      for (let i = 0; i < qs.length; i++) {
-        subMap[qs[i].subject] = (subMap[qs[i].subject] || 0) + 1;
-      }
-      return jsonOut_({
-        ok: true,
-        status: ctrl.status,
-        notice: ctrl.notice,
-        questionsCount: qs.length,
-        subjectsCount: Object.keys(subMap).length,
-        teachers: teachers
+const AMAL = {
+  holat: function () {
+    const s = sozlama_();
+    return { status: s.status, notice: s.notice, teachers: royxat_().length, submitted: natijalar_().length };
+  },
+  royxat: function (p) {
+    pinTekshir_(String(p.pin || ""), false);
+    return { list: royxat_().map(function (t) { return { school: t.school, subject: t.subject, name: t.name }; }) };
+  },
+  boshlash: function (p) {
+    const a = pinTekshir_(String(p.pin || ""), false);
+    const k = kalit_(p.school, p.subject, p.name);
+    const t = royxat_().filter(function (x) { return kalit_(x.school, x.subject, x.name) === k; })[0];
+    if (!t) throw new Error("Siz uşbu diagnostika röyxatida topilmadingiz.");
+    if (!a.master) {
+      if (bloklangan_(k)) return { blocked: true };
+      const h = hafta_(Date.now());
+      if (natijalar_().some(function (r) { return r.ts && kalit_(r.school, r.subject, r.name) === k && hafta_(r.ts) === h; }))
+        throw new Error("Siz joriy haftada diagnostikani topşirgansiz. Keyingi hafta qayta topşirasiz.");
+    } else if (bloklangan_(k)) blokYoz_(t, 0, "Ochiq");
+    const pool = JSON.parse(faylOqi_(SAVOL_FILE) || "[]").filter(function (q) { return q.subject === t.subject; });
+    if (!pool.length) throw new Error("Uşbu fan böyiça savollar topilmadi.");
+    const javob = [];
+    const list = aralash_(pool).slice(0, SONI).map(function (q) {
+      const o = aralash_(q.options.map(function (x, i) { return { x: x, ok: i === q.correct }; }));
+      javob.push(o.map(function (v) { return v.ok; }).indexOf(true));
+      return { id: q.id, topic: q.topic, question: q.question, images: q.images, options: o.map(function (v) { return v.x; }) };
+    });
+    const token = Utilities.getUuid();
+    CacheService.getScriptCache().put(token, JSON.stringify({
+      t: t, t0: Date.now(), javob: javob,
+      mavzu: list.map(function (q) { return q.topic || "Umumiy mavzu"; }),
+      ids: list.map(function (q) { return q.id; })
+    }), 21600);
+    return { token: token, list: list };
+  },
+  topshirish: function (p) {
+    const c = CacheService.getScriptCache();
+    const lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    try {
+      const done = c.get("r_" + p.token);
+      if (done) return JSON.parse(done);
+      const v = JSON.parse(c.get(String(p.token)) || "null");
+      if (!v) throw new Error("Test muddati tugagan yoki uriniş topilmadi.");
+      const ans = p.answers || {};
+      let correct = 0, wrong = 0, skipped = 0;
+      const mm = {};
+      const flags = v.javob.map(function (j, i) {
+        const m = v.mavzu[i];
+        if (!mm[m]) mm[m] = { topic: m, correct: 0, total: 0 };
+        mm[m].total++;
+        const bor = ans[i] !== undefined && ans[i] !== null;
+        const ok = bor && Number(ans[i]) === j;
+        if (!bor) skipped++; else if (ok) { correct++; mm[m].correct++; } else wrong++;
+        return ok;
       });
-    }
-
-    if (action === "unlock") {
-      const ctrl = getControl_();
-      const mPin = String(p.masterPin || "").trim();
-      if (!ctrl.masterPin || mPin !== ctrl.masterPin) {
-        return jsonOut_({ ok: false, error: "Master PIN notöğri!" });
-      }
-      blokVaraq_().appendRow([
-        Utilities.formatDate(new Date(), "Asia/Tashkent", "dd.MM.yyyy HH:mm"),
-        p.name || "", p.school || "", p.subject || "", 0, "", "Ochiq"
-      ]);
-      return jsonOut_({ ok: true });
-    }
-
-    if (action === "startTest") {
-      const ctrl = getControl_();
-      const school = String(p.school || "").trim();
-      const subject = String(p.subject || "").trim();
-      const name = String(p.name || "").trim();
-      const pin = String(p.pin || "").trim();
-
-      const isMaster = !!(ctrl.masterPin && pin === ctrl.masterPin);
-      const isOpen = String(ctrl.status || "").toLowerCase() !== "yopiq";
-
-      if (!isOpen && !isMaster) {
-        return jsonOut_({ ok: false, error: "Test tizimi hozirda yopiq. Maʼlumot uçun boş mutaxassis bilan boğlaning." });
-      }
-      if (!isMaster && (!ctrl.pin || pin !== ctrl.pin)) {
-        return jsonOut_({ ok: false, error: "PIN-kod notöğri. Qayta tekşiring." });
-      }
-
-      if (!isMaster) {
-        const teachers = getTeachers_();
-        if (teachers.length > 0) {
-          const exists = teachers.some(function (t) {
-            return t.school === school && t.subject === subject && t.name === name;
-          });
-          if (!exists) {
-            return jsonOut_({ ok: false, error: "Siz uşbu diagnostika röyxatida topilmadingiz." });
-          }
-        }
-        const blk = getBlockState_(school, subject, name);
-        if (blk === "Yopiq") {
-          return jsonOut_({ ok: false, blocked: true, error: "Bloklangan" });
-        }
-        const curWeek = getWeekKey_(new Date());
-        const results = getResultsArray_();
-        for (let i = 0; i < results.length; i++) {
-          const r = results[i];
-          if (r.school === school && r.subject === subject && r.name === name && r.date) {
-            const d = new Date(r.date);
-            if (!isNaN(d.getTime()) && getWeekKey_(d) === curWeek) {
-              return jsonOut_({
-                ok: false,
-                alreadySubmitted: true,
-                error: "Siz joriy haftada diagnostikani allaqachon topşirgansiz (" + r.correct + "/" + r.total + " · " + String(r.percent).replace(".", ",") + "%). Keyingi hafta qayta topşirişingiz mumkin."
-              });
-            }
-          }
-        }
-      }
-
-      const allQ = getQuestions_().filter(function (q) { return q.subject === subject; });
-      if (!allQ.length) {
-        return jsonOut_({ ok: false, error: "Uşbu fan böyiça savollar topilmadi." });
-      }
-
-      const picked = shuffleArr_(allQ).slice(0, QUESTIONS_PER_TEST);
-      const sessionId = "ses_" + Utilities.getUuid();
-      const answerKey = {};
-      const clientQuestions = picked.map(function (q) {
-        const opts = Array.isArray(q.options) ? q.options : [];
-        const indexed = opts.map(function (text, idx) {
-          return { text: text, isCorrect: idx === Number(q.correct) };
-        });
-        const shuf = shuffleArr_(indexed);
-        let newCorrect = 0;
-        const cleanOpts = shuf.map(function (o, idx) {
-          if (o.isCorrect) newCorrect = idx;
-          return o.text;
-        });
-        answerKey[q.id] = { correct: newCorrect, topic: q.topic || "Umumiy mavzu" };
-        return {
-          id: q.id,
-          subject: q.subject,
-          topic: q.topic || "Umumiy mavzu",
-          question: q.question,
-          options: cleanOpts,
-          images: Array.isArray(q.images) ? q.images : undefined
-        };
-      });
-
-      CacheService.getScriptCache().put(sessionId, JSON.stringify({
-        school: school,
-        subject: subject,
-        name: name,
-        isMaster: isMaster,
-        keys: answerKey
-      }), 21600);
-
-      return jsonOut_({
-        ok: true,
-        sessionId: sessionId,
-        isMaster: isMaster,
-        questions: clientQuestions
-      });
-    }
-
-    // Default / action=results -> Drive natijalar.json
-    return jsonOut_(getResultsArray_());
-  } catch (err) {
-    return jsonOut_({ ok: false, error: String(err) });
+      const total = v.javob.length;
+      const percent = Math.round(correct / total * 1000) / 10;
+      const topics = Object.keys(mm).map(function (m) {
+        const x = mm[m]; x.percent = Math.round(x.correct / x.total * 100); return x;
+      }).sort(function (a, b) { return a.percent - b.percent || b.total - a.total; });
+      const weak = topics.filter(function (x) { return x.percent < 60; }).slice(0, 3).map(function (x) { return x.topic; });
+      const sec = Math.max(1, Math.round((Date.now() - v.t0) / 1000));
+      const rec = {
+        id: "att_" + Date.now(), ts: Date.now(),
+        date: Utilities.formatDate(new Date(), "Asia/Tashkent", "dd.MM.yyyy HH:mm"),
+        school: v.t.school, subject: v.t.subject, name: v.t.name,
+        correct: correct, wrong: wrong, skipped: skipped, total: total, percent: percent,
+        timeText: ("0" + Math.floor(sec / 60)).slice(-2) + ":" + ("0" + sec % 60).slice(-2),
+        switches: Number(p.switches || 0), weakTopics: weak, topics: topics
+      };
+      const arr = natijalar_();
+      arr.unshift(rec);
+      faylYoz_(NATIJA_FILE, JSON.stringify(arr));
+      varaq_("NATIJALAR").appendRow([rec.id, rec.date, rec.school, rec.subject, rec.name,
+        correct, total, percent, rec.timeText, weak.join("; "), rec.switches]);
+      const out = { record: rec, flags: flags };
+      c.put("r_" + p.token, JSON.stringify(out), 21600);
+      c.remove(String(p.token));
+      return out;
+    } finally { lock.releaseLock(); }
+  },
+  blok: function (p) {
+    const v = JSON.parse(CacheService.getScriptCache().get(String(p.token)) || "null");
+    if (v) { blokYoz_(v.t, Number(p.switches || 4), "Yopiq"); CacheService.getScriptCache().remove(String(p.token)); }
+    return {};
+  },
+  blokdanChiqarish: function (p) {
+    pinTekshir_(String(p.pin || ""), true);
+    blokYoz_({ name: p.name, school: p.school, subject: p.subject }, 0, "Ochiq");
+    return {};
+  },
+  admin: function (p) {
+    pinTekshir_(String(p.pin || ""), true);
+    return { teachers: royxat_(), results: natijalar_() };
   }
-}
+};
 
+function javob_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+function doGet() { return javob_({ ok: true }); }
 function doPost(e) {
   try {
-    const payload = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-
-    if (payload.tur === "blok") {
-      blokVaraq_().appendRow([
-        Utilities.formatDate(new Date(), "Asia/Tashkent", "dd.MM.yyyy HH:mm"),
-        payload.name || "", payload.school || "", payload.subject || "",
-        Number(payload.switches || 4), "", "Yopiq"
-      ]);
-      return jsonOut_({ ok: true });
-    }
-
-    // Serverda ball hisoblaş
-    let correct = 0;
-    let wrong = 0;
-    let skipped = 0;
-    const topicMap = {};
-    const itemResults = [];
-
-    const sessionId = String(payload.sessionId || "").trim();
-    const cachedRaw = sessionId ? CacheService.getScriptCache().get(sessionId) : null;
-    const sessionData = cachedRaw ? JSON.parse(cachedRaw) : null;
-    const keys = (sessionData && sessionData.keys) || null;
-
-    let fallbackMap = null;
-    if (!keys) {
-      fallbackMap = {};
-      const allQ = getQuestions_();
-      for (let i = 0; i < allQ.length; i++) {
-        fallbackMap[allQ[i].id] = allQ[i];
-      }
-    }
-
-    const submittedAnswers = Array.isArray(payload.answers) ? payload.answers : [];
-    for (let i = 0; i < submittedAnswers.length; i++) {
-      const item = submittedAnswers[i];
-      const qid = item.id;
-      const userAns = (item.userAns === null || item.userAns === undefined) ? null : Number(item.userAns);
-      const isSkipped = userAns === null || isNaN(userAns);
-
-      let isCorrect = false;
-      let topic = item.topic || "Umumiy mavzu";
-
-      if (keys && keys[qid]) {
-        topic = keys[qid].topic || topic;
-        isCorrect = !isSkipped && userAns === Number(keys[qid].correct);
-      } else if (fallbackMap && fallbackMap[qid]) {
-        const fq = fallbackMap[qid];
-        topic = fq.topic || topic;
-        const correctText = (fq.options && fq.options[Number(fq.correct)]) || "";
-        isCorrect = !isSkipped && String(item.selectedText || "") === String(correctText);
-      }
-
-      if (isSkipped) skipped++;
-      else if (isCorrect) correct++;
-      else wrong++;
-
-      if (!topicMap[topic]) topicMap[topic] = { topic: topic, correct: 0, total: 0 };
-      topicMap[topic].total++;
-      if (isCorrect) topicMap[topic].correct++;
-
-      itemResults.push({ id: qid, isCorrect: isCorrect, isSkipped: isSkipped });
-    }
-
-    if (sessionId) {
-      try { CacheService.getScriptCache().remove(sessionId); } catch (_) {}
-    }
-
-    const total = submittedAnswers.length || 40;
-    const percent = total ? Math.round((correct / total) * 1000) / 10 : 0;
-    const topics = Object.keys(topicMap).map(function (k) {
-      const t = topicMap[k];
-      return { topic: t.topic, correct: t.correct, total: t.total, percent: Math.round((t.correct / t.total) * 100) };
-    }).sort(function (a, b) {
-      return a.percent - b.percent || b.total - a.total;
-    });
-    const weakTopics = topics.filter(function (t) { return t.percent < 60; }).slice(0, 3).map(function (t) { return t.topic; });
-
-    const recId = "att_" + Date.now();
-    const recDate = new Date().toISOString();
-
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const sheet = ss.getSheetByName("NATIJALAR") || ss.insertSheet("NATIJALAR");
-    sheet.appendRow([
-      recId,
-      recDate,
-      payload.school || "",
-      payload.subject || "",
-      payload.name || "",
-      correct,
-      total,
-      percent,
-      payload.timeText || "",
-      weakTopics.join("; "),
-      Number(payload.switches || 0)
-    ]);
-
-    const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
-    const files = folder.getFilesByName(RESULTS_JSON_FILENAME);
-    let arr = [];
-    let file = null;
-    if (files.hasNext()) {
-      file = files.next();
-      try {
-        const parsed = JSON.parse(file.getBlob().getDataAsString("UTF-8"));
-        if (Array.isArray(parsed)) arr = parsed;
-      } catch (_) {}
-    }
-
-    arr.unshift({
-      id: recId,
-      date: recDate,
-      school: payload.school || "",
-      subject: payload.subject || "",
-      name: payload.name || "",
-      correct: correct,
-      total: total,
-      percent: percent,
-      timeText: payload.timeText || "",
-      weakTopics: weakTopics,
-      topics: topics,
-      switches: Number(payload.switches || 0)
-    });
-
-    const jsonText = JSON.stringify(arr, null, 2);
-    if (file) file.setContent(jsonText);
-    else folder.createFile(RESULTS_JSON_FILENAME, jsonText, MimeType.PLAIN_TEXT);
-
-    return jsonOut_({
-      ok: true,
-      result: {
-        id: recId,
-        date: recDate,
-        correct: correct,
-        wrong: wrong,
-        skipped: skipped,
-        total: total,
-        percent: percent,
-        timeText: payload.timeText || "",
-        weakTopics: weakTopics,
-        topics: topics,
-        itemResults: itemResults
-      }
-    });
+    const p = JSON.parse(e.postData.contents || "{}");
+    if (!Object.prototype.hasOwnProperty.call(AMAL, p.amal)) throw new Error("Notöğri sörov. Sahifani yangilang.");
+    const o = AMAL[p.amal](p);
+    o.ok = true;
+    return javob_(o);
   } catch (err) {
-    return jsonOut_({ ok: false, error: String(err) });
+    return javob_({ ok: false, error: String(err.message || err) });
   }
 }

@@ -17,15 +17,8 @@ window.ATTEST_CONFIG = {
   maxTabSwitches: 3,
   phoneCallImmunityMs: 7000, // Telefonda qöngʼiroq/bildirişnoma uçun 7 soniya immunitet
 
-  // Kiriş va boşqaruv (Server orqali tekşiriladi; aloqa bölmasa xavfsizlik uçun Yopiq)
-  defaultStatus: "Yopiq",
-  allowDemoMode: false,
-
-  // Google Apps Script Web App manzili (jadval ulanışi yopiq böladi)
-  spreadsheetId: "19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo",
-  sheets: {
-    submitScriptUrl: "https://script.google.com/macros/s/AKfycbzm6QQHpGQKHQ1ztZM1zR_GkOXZaZu5nR99U_7HtDrPh0HkDkirVLFvJ5tHg9MdNaUP/exec"
-  },
+  // Server (Google Apps Script). PIN, röyxat va töğri javoblar faqat serverda.
+  apiUrl: "https://script.google.com/macros/s/AKfycbzm6QQHpGQKHQ1ztZM1zR_GkOXZaZu5nR99U_7HtDrPh0HkDkirVLFvJ5tHg9MdNaUP/exec",
 
   // Kiriş-çiqiş hisoblagič (GoatCounter)
   goatCounterEndpoint: "https://umamatov.goatcounter.com/count",

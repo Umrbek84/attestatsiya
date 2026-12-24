@@ -11,20 +11,17 @@
   };
 
   const state = {
-    questions: [],
     subjectsMeta: [],
-    teachers: [], // [{school, subject, name, pin, prevScore}]
+    teachers: [], // PIN kiritilgandan keyin serverdan keladi
+    totals: { teachers: 0, submitted: 0 },
+    adminPin: '',
     results: [],
     remote: {
-      status: CFG.defaultStatus || 'Yopiq',
-      notice: '',
-      questionsCount: 0,
-      subjectsCount: 0
+      status: 'Yopiq',
+      notice: ''
     },
     exam: {
       active: false,
-      sessionId: '',
-      isMaster: false,
       teacher: '',
       school: '',
       subject: '',
@@ -49,12 +46,12 @@
   document.addEventListener('DOMContentLoaded', async () => {
     initTheme();
     initVisitorCounter();
+    try { localStorage.removeItem(KEYS.results); } catch (_) {}
     bindUI();
     await loadLocalData();
-    loadResults();
     renderAll();
     checkSavedSession();
-    await syncRemoteSheets();
+    await loadStatus();
     renderAll();
   });
 
@@ -78,14 +75,12 @@
     try {
       const bust = `?t=${Date.now()}`;
       const [mRes, qmRes] = await Promise.all([
-        fetch('data/subjects_meta.json' + bust).catch(() => null),
+        fetch('data/subjects_meta.json').catch(() => null),
         fetch('data/questions_meta.json' + bust).catch(() => null)
       ]);
       if (mRes && mRes.ok) state.subjectsMeta = await mRes.json();
       if (qmRes && qmRes.ok) {
         const qm = await qmRes.json();
-        state.remote.questionsCount = qm.totalQuestions || 0;
-        state.remote.subjectsCount = qm.subjectsCount || 0;
         const box = $('questionsUpdateBox');
         const txt = $('questionsUpdateText');
         if (box && txt && qm && qm.updatedAt) {
@@ -100,95 +95,55 @@
     }
   }
 
-  // ---------- CSV PARSER ----------
-  function parseCsv(text) {
-    const rows = [];
-    let row = [], cell = '', inQuotes = false;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i], next = text[i + 1];
-      if (inQuotes) {
-        if (ch === '"' && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') inQuotes = false;
-        else cell += ch;
-      } else {
-        if (ch === '"') inQuotes = true;
-        else if (ch === ',') { row.push(cell.trim()); cell = ''; }
-        else if (ch === '\n' || ch === '\r') {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(cell.trim());
-          if (row.some((v) => v !== '')) rows.push(row);
-          row = []; cell = '';
-        } else cell += ch;
-      }
-    }
-    if (cell.length || row.length) {
-      row.push(cell.trim());
-      if (row.some((v) => v !== '')) rows.push(row);
-    }
-    return rows;
-  }
-
-  async function syncRemoteSheets() {
-    const s = CFG.sheets || {};
-    if (!s.submitScriptUrl) return;
-
-    // 1. Serverdan tizim holati va öqituvçilar röyxatini (PINlarsiz) olish
-    try {
-      const initRes = await fetch(`${s.submitScriptUrl}?action=init&t=${Date.now()}`, { cache: 'no-store' });
-      if (initRes.ok) {
-        const data = await initRes.json();
-        if (data && data.ok) {
-          if (data.status) state.remote.status = data.status;
-          if (data.notice) state.remote.notice = data.notice;
-          if (data.questionsCount) state.remote.questionsCount = Number(data.questionsCount);
-          if (data.subjectsCount) state.remote.subjectsCount = Number(data.subjectsCount);
-          if (Array.isArray(data.teachers) && data.teachers.length) {
-            state.teachers = data.teachers;
-          }
-        }
-      }
-    } catch (e) {
-      console.warn('Server init sync error:', e);
-    }
-
-    // 2. Natijalarni Drive natijalar.json dan olish
-    try {
-      const jRes = await fetch(`${s.submitScriptUrl}?action=results&t=${Date.now()}`, { cache: 'no-store' });
-      if (jRes.ok) {
-        const ct = jRes.headers.get('content-type') || '';
-        if (ct.includes('application/json') || ct.includes('text/plain')) {
-          const arr = await jRes.json();
-          if (Array.isArray(arr)) {
-            state.results = arr.filter((x) => x && x.name && x.subject);
-            saveResults();
-          }
-        }
-      }
-    } catch (e) {
-      console.warn('Drive JSON sync error:', e);
-    }
-  }
-
-  function mergeResults(localArr, remoteArr) {
-    const map = new Map();
-    [...remoteArr, ...localArr].forEach((item) => {
-      const key = item.id || `${item.name}|${item.subject}|${item.date}`;
-      map.set(key, item);
+  // ---------- SERVER ----------
+  // text/plain: brauzer oldindan OPTIONS sörovi yubormaydi (Apps Script uni qabul qilmaydi)
+  async function api(amal, data) {
+    const res = await fetch(CFG.apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ amal, ...(data || {}) })
     });
-    return Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    const j = await res.json();
+    if (!j || !j.ok) throw new Error((j && j.error) || 'Server javob bermadi.');
+    return j;
   }
 
-  function loadResults() {
+  async function loadStatus() {
     try {
-      const raw = JSON.parse(localStorage.getItem(KEYS.results) || '[]');
-      if (Array.isArray(raw)) state.results = mergeResults(raw, state.results);
-    } catch (_) {}
+      const j = await api('holat');
+      state.remote.status = j.status;
+      state.remote.notice = j.notice;
+      state.totals = { teachers: j.teachers, submitted: j.submitted };
+    } catch (e) { console.warn('Holat', e); }
   }
 
-  function saveResults() {
+  async function loadRoster() {
+    const pin = $('gatePin').value.trim();
+    if (pin.length < 6 || state.rosterPin === pin) return;
+    state.rosterPin = pin;
     try {
-      localStorage.setItem(KEYS.results, JSON.stringify(state.results.slice(0, 500)));
-    } catch (_) {}
+      const j = await api('royxat', { pin });
+      state.teachers = j.list;
+      showGateAlert('');
+      renderAll();
+    } catch (e) {
+      state.rosterPin = '';
+      showGateAlert(e.message);
+    }
+  }
+
+  // Monitoring va davomat faqat Master PIN bilan
+  async function openAdmin(view) {
+    const pin = state.adminPin || (window.prompt('Master PIN-kodni kiriting:') || '').trim();
+    if (!pin) return;
+    try {
+      const j = await api('admin', { pin });
+      state.adminPin = pin;
+      state.teachers = j.teachers;
+      state.results = j.results;
+      renderAll();
+      showView(view);
+    } catch (e) { showToast(e.message, '🚫'); }
   }
 
   // ---------- UI BINDINGS ----------
@@ -207,6 +162,8 @@
         : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
     });
 
+    $('gatePin').addEventListener('change', loadRoster);
+    $('gatePin').addEventListener('input', () => { clearTimeout(state.pinTimer); state.pinTimer = setTimeout(loadRoster, 900); });
     $('gateSchool').addEventListener('change', onGateSchoolChange);
     $('gateSubject').addEventListener('change', onGateSubjectChange);
     $('entryForm').addEventListener('submit', onEntrySubmit);
@@ -269,42 +226,15 @@
     });
   }
 
-  function getBlockedMap() {
-    try { return JSON.parse(localStorage.getItem(KEYS.blocked) || '{}'); } catch (_) { return {}; }
-  }
-
-  function isTeacherBlocked(school, subject, name) {
-    const map = getBlockedMap();
-    return Boolean(map[`${school}|${subject}|${name}`]);
-  }
-
-  function setTeacherBlocked(school, subject, name, blocked) {
-    const map = getBlockedMap();
-    const key = `${school}|${subject}|${name}`;
-    if (blocked) map[key] = { school, subject, name, at: new Date().toISOString() };
-    else delete map[key];
-    try { localStorage.setItem(KEYS.blocked, JSON.stringify(map)); } catch (_) {}
-  }
-
   async function unlockBlockedTeacher() {
     const pin = ($('unlockMasterPin')?.value || '').trim();
     const ex = state.exam;
-    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
-    if (!url || !pin) return showToast('Master PIN kiriting!', '🚫');
     try {
-      const q = `?action=unlock&school=${encodeURIComponent(ex.school)}&subject=${encodeURIComponent(ex.subject)}&name=${encodeURIComponent(ex.teacher)}&masterPin=${encodeURIComponent(pin)}`;
-      const res = await fetch(url + q, { cache: 'no-store' });
-      const data = await res.json();
-      if (!data || !data.ok) {
-        return showToast((data && data.error) || 'Master PIN notöğri!', '🚫');
-      }
-      setTeacherBlocked(ex.school, ex.subject, ex.teacher, false);
-      if ($('unlockMasterPin')) $('unlockMasterPin').value = '';
-      showToast('Blokdan muvaffaqiyatli çiqarildi!', '🔓');
+      await api('blokdanChiqarish', { pin, school: ex.school, subject: ex.subject, name: ex.teacher });
+      $('unlockMasterPin').value = '';
+      showToast('Blokdan çiqarildi!', '🔓');
       switchView('home');
-    } catch (_) {
-      showToast('Server bilan aloqa xatosi!', '⚠️');
-    }
+    } catch (e) { showToast(e.message, '🚫'); }
   }
 
   function showToast(msg, icon = '⚠️') {
@@ -366,8 +296,7 @@
     ex.active = false;
     localStorage.removeItem(KEYS.session);
     applyExamBlurMask(false);
-    setTeacherBlocked(ex.school, ex.subject, ex.teacher, true);
-    sendBlockToSheet(ex);
+    api('blok', { token: ex.token, switches: ex.switches || 4 }).catch(() => {});
 
     if ($('blockedReasonText')) {
       $('blockedReasonText').textContent = `${ex.teacher} (${ex.school}) — test maydonidan 4 marta çiqilgani sababli urinış 0 ball bilan bloklandi.`;
@@ -458,6 +387,11 @@
       confirmQuitExam(() => switchView(name));
       return;
     }
+    if (name === 'monitoring' || name === 'davomat') { openAdmin(name); return; }
+    showView(name);
+  }
+
+  function showView(name) {
     ['home', 'exam', 'result', 'monitoring', 'davomat', 'blocked'].forEach((v) => {
       const el = $('view-' + v);
       if (el) el.hidden = v !== name;
@@ -485,11 +419,11 @@
     }
     if (state.remote.notice) $('systemNoticeText').textContent = state.remote.notice;
 
-    $('kpiSubjects').textContent = String(subjects.length || state.remote.subjectsCount || 0);
-    $('kpiQuestions').textContent = formatNum(state.remote.questionsCount || state.questions.length || 0);
-    $('kpiTeachers').textContent = formatNum(state.teachers.length);
-    $('kpiSubmitted').textContent = formatNum(state.results.length);
-    if ($('visitSessionTests')) $('visitSessionTests').textContent = formatNum(state.results.length);
+    $('kpiSubjects').textContent = String(subjects.length);
+    $('kpiQuestions').textContent = formatNum(state.subjectsMeta.reduce((a, x) => a + x.count, 0));
+    $('kpiTeachers').textContent = formatNum(state.totals.teachers);
+    $('kpiSubmitted').textContent = formatNum(state.totals.submitted);
+    if ($('visitSessionTests')) $('visitSessionTests').textContent = formatNum(state.totals.submitted);
 
     populateGateDropdowns(subjects);
     renderSubjectsGrid();
@@ -497,10 +431,7 @@
   }
 
   function getSubjects() {
-    if (state.subjectsMeta && state.subjectsMeta.length) {
-      return state.subjectsMeta.map((m) => m.subject).filter(Boolean).sort((a, b) => a.localeCompare(b));
-    }
-    return Array.from(new Set(state.questions.map((q) => q.subject))).sort((a, b) => a.localeCompare(b));
+    return state.subjectsMeta.map((x) => x.subject).sort((a, b) => a.localeCompare(b));
   }
 
   function getDefaultSchools() {
@@ -519,12 +450,11 @@
     $('gateSubject').innerHTML = '<option value="">Fanni tanlang...</option>' +
       subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
 
-    const hasTeachers = state.teachers.length > 0;
-    $('gateTeacher').style.display = hasTeachers ? 'block' : 'none';
-    $('gateTeacherInput').style.display = hasTeachers ? 'none' : 'block';
-    $('gateHintNote').textContent = hasTeachers
-      ? `${state.teachers.length} nafar pedagog röyxati ulangan. PIN-kod bilan kiring.`
-      : 'Röyxat serverdan yuklanmoqda...';
+    $('gateTeacher').style.display = 'block';
+    $('gateTeacherInput').style.display = 'none';
+    $('gateHintNote').textContent = state.teachers.length
+      ? 'Maktab, fan va F.I.Sh. ni tanlang.'
+      : 'Avval PIN-kodni kiriting, söng maktab va F.I.Sh. röyxati çiqadi.';
   }
 
   function onGateSchoolChange() {
@@ -557,16 +487,15 @@
     }
 
     $('subjectsGrid').innerHTML = subjects.map((sub) => {
-      const qs = state.questions.filter((x) => x.subject === sub);
-      const topicsCount = new Set(qs.map((x) => x.topic)).size;
+      const meta = state.subjectsMeta.find((x) => x.subject === sub) || {};
       return `
         <div class="subject-card">
           <div class="subject-top">
             <h3 class="subject-name">${esc(sub)}</h3>
-            <span class="subject-badge">${qs.length} savol</span>
+            <span class="subject-badge">${meta.count || 0} savol</span>
           </div>
           <div class="subject-meta">
-            <span>📌 ${topicsCount} ta mavzu</span>
+            <span>📌 ${meta.topicsCount || 0} ta mavzu</span>
             <span>⏱ 60 daqiqa</span>
           </div>
           <div class="subject-actions">
@@ -614,85 +543,38 @@
 
     const school = $('gateSchool').value.trim();
     const subject = $('gateSubject').value.trim();
-    const teacher = (state.teachers.length ? $('gateTeacher').value : $('gateTeacherInput').value).trim();
+    const teacher = $('gateTeacher').value.trim();
     const pin = $('gatePin').value.trim();
 
-    if (!school) return showGateAlert('Iltimos, maktabni tanlang.');
-    if (!subject) return showGateAlert('Iltimos, fanni tanlang.');
-    if (!teacher) return showGateAlert('Iltimos, F.I.Sh. ni kiriting yoki tanlang.');
-    if (!pin) return showGateAlert('Iltimos, PIN-kodni kiriting.');
+    if (!pin) return showGateAlert('PIN-kodni kiriting.');
+    if (!school) return showGateAlert('Maktabni tanlang.');
+    if (!subject) return showGateAlert('Fanni tanlang.');
+    if (!teacher) return showGateAlert('F.I.Sh. ni tanlang.');
 
-    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
-    if (!url) return showGateAlert('Server manzili sozlanmagan.');
-
-    const btn = $('btnStartGate');
-    if (btn) { btn.disabled = true; btn.textContent = 'Tekşirilmoqda...'; }
-
+    const btn = $('btnStartDiagnostic');
+    btn.disabled = true;
     try {
-      const q = `?action=startTest&school=${encodeURIComponent(school)}&subject=${encodeURIComponent(subject)}&name=${encodeURIComponent(teacher)}&pin=${encodeURIComponent(pin)}&t=${Date.now()}`;
-      const res = await fetch(url + q, { cache: 'no-store' });
-      const data = await res.json();
-      if (!data || !data.ok) {
-        if (data && data.blocked) {
-          setTeacherBlocked(school, subject, teacher, true);
-          state.exam.school = school;
-          state.exam.subject = subject;
-          state.exam.teacher = teacher;
-          return switchView('blocked');
-        }
-        return showGateAlert((data && data.error) || 'Kiriş rad etildi.');
+      const j = await api('boshlash', { pin, school, subject, name: teacher });
+      if (j.blocked) {
+        Object.assign(state.exam, { school, subject, teacher });
+        return switchView('blocked');
       }
-      setTeacherBlocked(school, subject, teacher, false);
-      if (!Array.isArray(data.questions) || !data.questions.length) {
-        return showGateAlert('Uşbu fan böyiça savollar topilmadi.');
-      }
-      startExam({
-        teacher,
-        school,
-        subject,
-        list: data.questions,
-        sessionId: data.sessionId || '',
-        isMaster: !!data.isMaster,
-        isRetryWrong: false
-      });
+      startExam({ teacher, school, subject, list: j.list, token: j.token });
     } catch (err) {
-      showGateAlert('Server bilan aloqa öraşda xatolik. Internetni tekşirib qayta urinib köring.');
+      showGateAlert(err.message);
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'Testni boşlaş (40 savol)'; }
+      btn.disabled = false;
     }
   }
 
-  function shuffleArray(arr) {
-    const copy = arr.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
-  function shuffleQuestionOptions(q) {
-    const opts = Array.isArray(q.options) ? q.options : [];
-    const indexed = opts.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
-    const shuffled = shuffleArray(indexed);
-    const newCorrect = shuffled.findIndex((o) => o.isCorrect);
-    return {
-      ...q,
-      options: shuffled.map((o) => o.text),
-      correct: newCorrect >= 0 ? newCorrect : 0
-    };
-  }
-
-  function startExam({ teacher, school, subject, list, sessionId = '', isMaster = false, isRetryWrong = false }) {
+  function startExam({ teacher, school, subject, list, token }) {
     clearInterval(state.exam.timerId);
     state.exam = {
       active: true,
-      sessionId,
-      isMaster,
       teacher,
       school,
       subject,
-      isRetryWrong,
+      token,
       list,
       answers: {},
       flagged: new Set(),
@@ -704,7 +586,7 @@
       timerId: null
     };
 
-    $('examSubjectTitle').textContent = isRetryWrong ? `${subject} — Xatolar ustida işlaş` : subject;
+    $('examSubjectTitle').textContent = subject;
     $('examTeacherMeta').textContent = `${teacher} · ${school}`;
     $('switchCount').textContent = '0';
     $('totalCount').textContent = String(list.length);
@@ -878,162 +760,41 @@
     clearInterval(state.exam.timerId);
     const ex = state.exam;
     ex.active = false;
-    localStorage.removeItem(KEYS.session);
-
-    const spentSec = Math.max(1, Math.round((Date.now() - ex.startTime) / 1000));
-    const timeText = `${String(Math.floor(spentSec / 60)).padStart(2, '0')}:${String(spentSec % 60).padStart(2, '0')}`;
-
-    const answersPayload = ex.list.map((q, i) => {
-      const userAns = ex.answers[i];
-      return {
-        id: q.id,
-        topic: q.topic || 'Umumiy mavzu',
-        userAns: userAns === undefined ? null : userAns,
-        selectedText: userAns === undefined ? '' : (q.options && q.options[userAns]) || ''
-      };
-    });
-
-    let srvRes = null;
-    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
-    if (url) {
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            tur: 'submitTest',
-            sessionId: ex.sessionId || '',
-            school: ex.school,
-            subject: ex.subject,
-            name: ex.teacher,
-            timeText,
-            switches: ex.switches,
-            answers: answersPayload
-          })
-        });
-        const data = await res.json();
-        if (data && data.ok && data.result) srvRes = data.result;
-      } catch (e) {
-        console.warn('Server submit error:', e);
-      }
-    }
-
-    const itemMap = new Map();
-    if (srvRes && Array.isArray(srvRes.itemResults)) {
-      srvRes.itemResults.forEach((it) => itemMap.set(it.id, it));
-    }
-
-    const details = ex.list.map((q, i) => {
-      const userAns = ex.answers[i];
-      const isSkipped = userAns === undefined;
-      const srvIt = itemMap.get(q.id);
-      const isCorrect = srvIt ? !!srvIt.isCorrect : false;
-      return { ...q, userAns, isSkipped, isCorrect, isFlagged: ex.flagged.has(i) };
-    });
-
-    const record = {
-      id: (srvRes && srvRes.id) || ('att_' + Date.now()),
-      ts: Date.now(),
-      date: (srvRes && srvRes.date) || new Date().toLocaleString('uz-UZ'),
-      school: ex.school,
-      subject: ex.subject,
-      name: ex.teacher,
-      correct: srvRes ? Number(srvRes.correct) : 0,
-      wrong: srvRes ? Number(srvRes.wrong) : 0,
-      skipped: srvRes ? Number(srvRes.skipped) : details.filter((d) => d.isSkipped).length,
-      total: (srvRes && Number(srvRes.total)) || ex.list.length,
-      percent: srvRes ? Number(srvRes.percent) : 0,
-      timeText,
-      switches: ex.switches,
-      weakTopics: (srvRes && srvRes.weakTopics) || [],
-      topics: (srvRes && srvRes.topics) || [],
-      details
-    };
-
-    state.lastResult = record;
-    if (!ex.isRetryWrong) {
-      state.results.unshift(record);
-      saveResults();
-    }
-
-    renderAll();
-    renderResultView(record);
-    switchView('result');
-  }
-
-  // Bloklangan öqituvçini jadvalga (BLOKLANGANLAR) yozish — admin botda ruxsat beradi
-  async function sendBlockToSheet(ex) {
-    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
-    if (!url) return;
+    saveSessionData();
+    showModal('⏳', 'Natija hisoblanmoqda', 'Sahifani yopmang.');
     try {
-      await fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tur: 'blok', school: ex.school, subject: ex.subject, name: ex.teacher, switches: ex.switches || 4 })
-      });
-    } catch (_) {}
-  }
-
-  // Jadvaldagi oxirgi blok holati: 'Yopiq' | 'Ochiq' | '' (yözuv yöq yoki aloqa yöq)
-  async function fetchBlockState(school, subject, name) {
-    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
-    if (!url) return '';
-    try {
-      const q = '?tur=blokHolat&school=' + encodeURIComponent(school) + '&subject=' + encodeURIComponent(subject) + '&name=' + encodeURIComponent(name);
-      const ctl = new AbortController();
-      const t = setTimeout(() => ctl.abort(), 4000);
-      const r = await fetch(url + q, { signal: ctl.signal });
-      clearTimeout(t);
-      const j = await r.json();
-      return j && j.ok ? String(j.ruxsat || '') : '';
-    } catch (_) { return ''; }
-  }
-
-  async function sendResultToSheet(record) {
-    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
-    if (!url) return;
-    try {
-      await fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: record.id,
-          date: record.date,
-          school: record.school,
-          subject: record.subject,
-          name: record.name,
-          correct: record.correct,
-          total: record.total,
-          percent: record.percent,
-          timeText: record.timeText,
-          switches: record.switches,
-          weakTopics: record.weakTopics.join('; '),
-          topics: record.topics,
-          answers: (record.details || []).map((d) => ({
-            id: d.id,
-            topic: d.topic,
-            userAns: d.userAns ?? null,
-            correct: d.correct,
-            isCorrect: d.isCorrect
-          }))
-        })
-      });
-    } catch (e) { console.warn('Sheet submit error', e); }
+      const j = await api('topshirish', { token: ex.token, answers: ex.answers, switches: ex.switches });
+      localStorage.removeItem(KEYS.session);
+      $('appModal').classList.remove('open');
+      const details = ex.list.map((q, i) => ({
+        ...q,
+        userAns: ex.answers[i],
+        isSkipped: ex.answers[i] === undefined,
+        isCorrect: Boolean(j.flags[i]),
+        isFlagged: ex.flagged.has(i)
+      }));
+      state.lastResult = { ...j.record, details };
+      state.totals.submitted++;
+      renderAll();
+      renderResultView(state.lastResult);
+      switchView('result');
+    } catch (e) {
+      showModal('⚠️', 'Natija yuborilmadi', esc(e.message), finishExam, true, { okText: 'Qayta yuboriş' });
+    }
   }
 
   // ---------- SESSION AUTO-SAVE ----------
   function saveSession() {
-    if (!state.exam.active) return;
+    if (state.exam.active) saveSessionData();
+  }
+
+  function saveSessionData() {
     try {
       localStorage.setItem(KEYS.session, JSON.stringify({
-        sessionId: state.exam.sessionId,
-        isMaster: state.exam.isMaster,
         teacher: state.exam.teacher,
         school: state.exam.school,
         subject: state.exam.subject,
-        isRetryWrong: state.exam.isRetryWrong,
+        token: state.exam.token,
         list: state.exam.list,
         answers: state.exam.answers,
         flagged: Array.from(state.exam.flagged),
@@ -1050,7 +811,7 @@
       const raw = localStorage.getItem(KEYS.session);
       if (!raw) return;
       const saved = JSON.parse(raw);
-      if (!saved || !saved.list?.length) return;
+      if (!saved || !saved.token || !saved.list?.length) return;
       showModal('🔄', 'Tugallanmagan test topildi', `${saved.teacher} (${saved.subject}) uçun davom etayotgan diagnostika mavjud. Davom ettirasizmi?`, () => {
         state.exam = {
           ...saved,
