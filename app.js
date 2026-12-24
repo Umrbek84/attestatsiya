@@ -119,7 +119,7 @@
 
   async function loadRoster() {
     const pin = $('gatePin').value.trim();
-    if (pin.length < 6 || state.rosterPin === pin) return;
+    if (pin.length < 4 || state.rosterPin === pin) return;
     state.rosterPin = pin;
     try {
       const j = await api('royxat', { pin });
