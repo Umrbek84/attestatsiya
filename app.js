@@ -119,16 +119,21 @@
 
   async function loadRoster() {
     const pin = $('gatePin').value.trim();
-    if (pin.length < 4 || state.rosterPin === pin) return;
-    state.rosterPin = pin;
+    if (pin.length < 4) return showGateAlert('PIN-kodni kiriting.');
+    const btn = $('btnLoadRoster');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = 'Yuklanmoqda...';
     try {
       const j = await api('royxat', { pin });
       state.teachers = j.list;
       showGateAlert('');
       renderAll();
     } catch (e) {
-      state.rosterPin = '';
       showGateAlert(e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Röyxatni oçiş';
     }
   }
 
@@ -162,8 +167,10 @@
         : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
     });
 
-    $('gatePin').addEventListener('change', loadRoster);
-    $('gatePin').addEventListener('input', () => { clearTimeout(state.pinTimer); state.pinTimer = setTimeout(loadRoster, 900); });
+    $('btnLoadRoster').addEventListener('click', loadRoster);
+    $('gatePin').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); loadRoster(); }
+    });
     $('gateSchool').addEventListener('change', onGateSchoolChange);
     $('gateSubject').addEventListener('change', onGateSubjectChange);
     $('entryForm').addEventListener('submit', onEntrySubmit);
@@ -439,41 +446,40 @@
     if (fromTeachers.length) return fromTeachers.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     const list = [];
     for (let i = 1; i <= 55; i++) list.push(`${i}-maktab`);
+    list.push('4-IDUM', '5-IDUM', '9-IDUM');
     return list;
   }
 
-  function populateGateDropdowns(subjects) {
-    const schools = getDefaultSchools();
+  // Fan va F.I.Sh. PIN tekşirilgaç oçiladi; fanlar faqat tanlangan maktabda borlari
+  function populateGateDropdowns() {
+    const prev = { school: $('gateSchool').value, subject: $('gateSubject').value, teacher: $('gateTeacher').value };
     $('gateSchool').innerHTML = '<option value="">Maktabni tanlang...</option>' +
-      schools.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-
-    $('gateSubject').innerHTML = '<option value="">Fanni tanlang...</option>' +
-      subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-
-    $('gateTeacher').style.display = 'block';
-    $('gateTeacherInput').style.display = 'none';
-    $('gateHintNote').textContent = state.teachers.length
-      ? 'Maktab, fan va F.I.Sh. ni tanlang.'
-      : 'Avval PIN-kodni kiriting, söng maktab va F.I.Sh. röyxati çiqadi.';
+      getDefaultSchools().map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    $('gateSchool').value = prev.school;
+    onGateSchoolChange();
+    if (prev.subject) { $('gateSubject').value = prev.subject; if (!$('gateSubject').value) $('gateSubject').value = ''; onGateSubjectChange(); }
+    if (prev.teacher) { $('gateTeacher').value = prev.teacher; if (!$('gateTeacher').value) $('gateTeacher').value = ''; }
   }
 
   function onGateSchoolChange() {
-    if (!state.teachers.length) return;
     const school = $('gateSchool').value;
-    const subs = Array.from(new Set(
-      state.teachers.filter((t) => !school || t.school === school).map((t) => t.subject)
-    )).sort();
-    $('gateSubject').innerHTML = '<option value="">Fanni tanlang...</option>' +
+    const ready = state.teachers.length > 0 && !!school;
+    const subs = ready
+      ? Array.from(new Set(state.teachers.filter((t) => t.school === school).map((t) => t.subject))).sort((a, b) => a.localeCompare(b))
+      : [];
+    $('gateSubject').disabled = !ready;
+    $('gateSubject').innerHTML = `<option value="">${ready ? 'Fanni tanlang...' : 'Avval maktab va PIN-kod...'}</option>` +
       subs.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
     onGateSubjectChange();
   }
 
   function onGateSubjectChange() {
-    if (!state.teachers.length) return;
     const school = $('gateSchool').value;
     const subject = $('gateSubject').value;
-    const list = state.teachers.filter((t) => (!school || t.school === school) && (!subject || t.subject === subject));
-    $('gateTeacher').innerHTML = '<option value="">Öqituvçini tanlang...</option>' +
+    const ready = state.teachers.length > 0 && !!school && !!subject;
+    const list = ready ? state.teachers.filter((t) => t.school === school && t.subject === subject) : [];
+    $('gateTeacher').disabled = !ready;
+    $('gateTeacher').innerHTML = `<option value="">${ready ? 'Öqituvçini tanlang...' : 'Avval fanni tanlang...'}</option>` +
       list.map((t) => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('');
   }
 

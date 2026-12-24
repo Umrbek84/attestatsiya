@@ -89,7 +89,7 @@
         <aside class="gate-card" aria-label="Diagnostikaga kiriş">
           <div class="gate-head">
             <h2>Diagnostikaga kiriş</h2>
-            <p>Maktab, fan va F.I.Sh. ni tanlab, berilgan PIN-kod bilan testni boşlang.</p>
+            <p>Avval maktabni tanlab, PIN-kodni kiriting, söng fan va F.I.Sh. ni tanlab testni boşlang.</p>
           </div>
 
           <div class="gate-alert" id="gateAlert" hidden></div>
@@ -103,23 +103,8 @@
             </div>
 
             <div class="field">
-              <label for="gateSubject"><span>2. Fan</span></label>
-              <select id="gateSubject">
-                <option value="">Fanni tanlang...</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="gateTeacher"><span>3. F.I.Sh.</span></label>
-              <select id="gateTeacher" style="display:none;">
-                <option value="">Öqituvçini tanlang...</option>
-              </select>
-              <input type="text" id="gateTeacherInput" placeholder="Familiya Ism Şarif (namuna rejim)" />
-            </div>
-
-            <div class="field">
               <label for="gatePin">
-                <span>4. PIN-kod</span>
+                <span>2. PIN-kod</span>
                 <span style="font-weight:500;color:var(--muted);">kunlik kod</span>
               </label>
               <div class="pin-row">
@@ -128,6 +113,22 @@
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                 </button>
               </div>
+              <button type="button" class="btn btn-outline btn-sm btn-block" id="btnLoadRoster" style="margin-top:8px;">Röyxatni oçiş</button>
+            </div>
+
+            <div class="field">
+              <label for="gateSubject"><span>3. Fan</span></label>
+              <select id="gateSubject" disabled>
+                <option value="">Fanni tanlang...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gateTeacher"><span>4. F.I.Sh.</span></label>
+              <select id="gateTeacher" disabled>
+                <option value="">Öqituvçini tanlang...</option>
+              </select>
+              <input type="text" id="gateTeacherInput" style="display:none;" placeholder="Familiya Ism Şarif (namuna rejim)" />
             </div>
 
             <button type="submit" class="btn btn-primary btn-block" id="btnStartDiagnostic">
@@ -136,7 +137,7 @@
           </form>
 
           <p class="gate-meta-note" id="gateHintNote">
-            Namuna rejimi faol: öqituvçilar röyxati Google Sheetʼga yuklangunça istalgan fan böyiça sinov ötkaziş mumkin.
+            PIN-kodni masʼul xodimdan oling.
           </p>
         </aside>
       </div>
@@ -459,8 +460,8 @@
     <span>Asosiy portal</span>
   </a>
 
-  <script src="config.js?v=server2"></script>
-  <script src="app.js?v=server2" defer></script>
+  <script src="config.js?v=server3"></script>
+  <script src="app.js?v=server3" defer></script>
   <script data-goatcounter="https://umamatov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
