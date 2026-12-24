@@ -16,13 +16,15 @@
     teachers: [], // [{school, subject, name, pin, prevScore}]
     results: [],
     remote: {
-      status: CFG.defaultStatus || 'Ochiq',
-      pin: CFG.defaultPin || '',
-      masterPin: CFG.masterPin || '',
-      notice: ''
+      status: CFG.defaultStatus || 'Yopiq',
+      notice: '',
+      questionsCount: 0,
+      subjectsCount: 0
     },
     exam: {
       active: false,
+      sessionId: '',
+      isMaster: false,
       teacher: '',
       school: '',
       subject: '',
@@ -75,17 +77,15 @@
   async function loadLocalData() {
     try {
       const bust = `?t=${Date.now()}`;
-      const [qRes, mRes, tRes, qmRes] = await Promise.all([
-        fetch('data/questions.json' + bust),
-        fetch('data/subjects_meta.json').catch(() => null),
-        fetch('data/teachers.json' + bust).catch(() => null),
+      const [mRes, qmRes] = await Promise.all([
+        fetch('data/subjects_meta.json' + bust).catch(() => null),
         fetch('data/questions_meta.json' + bust).catch(() => null)
       ]);
-      if (qRes.ok) state.questions = await qRes.json();
       if (mRes && mRes.ok) state.subjectsMeta = await mRes.json();
-      if (tRes && tRes.ok) state.teachers = await tRes.json();
       if (qmRes && qmRes.ok) {
         const qm = await qmRes.json();
+        state.remote.questionsCount = qm.totalQuestions || 0;
+        state.remote.subjectsCount = qm.subjectsCount || 0;
         const box = $('questionsUpdateBox');
         const txt = $('questionsUpdateText');
         if (box && txt && qm && qm.updatedAt) {
@@ -130,93 +130,42 @@
 
   async function syncRemoteSheets() {
     const s = CFG.sheets || {};
-    // 1. Control sheet
-    if (s.controlCsvUrl) {
-      try {
-        const sep = s.controlCsvUrl.includes('?') ? '&' : '?';
-        const res = await fetch(`${s.controlCsvUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
-          const text = await res.text();
-          if (!text.trim().startsWith('<!')) {
-            const rows = parseCsv(text);
-            rows.forEach((r) => {
-              const k = (r[0] || '').toLowerCase();
-              const v = (r[1] || '').trim();
-              if (!v) return;
-              if (k.includes('status') || k.includes('holat')) state.remote.status = v;
-              else if (k === 'pin' || k.includes('kunlik')) state.remote.pin = v;
-              else if (k.includes('master')) state.remote.masterPin = v;
-              else if (k.includes('notice') || k.includes('elon')) state.remote.notice = v;
-            });
+    if (!s.submitScriptUrl) return;
+
+    // 1. Serverdan tizim holati va öqituvçilar röyxatini (PINlarsiz) olish
+    try {
+      const initRes = await fetch(`${s.submitScriptUrl}?action=init&t=${Date.now()}`, { cache: 'no-store' });
+      if (initRes.ok) {
+        const data = await initRes.json();
+        if (data && data.ok) {
+          if (data.status) state.remote.status = data.status;
+          if (data.notice) state.remote.notice = data.notice;
+          if (data.questionsCount) state.remote.questionsCount = Number(data.questionsCount);
+          if (data.subjectsCount) state.remote.subjectsCount = Number(data.subjectsCount);
+          if (Array.isArray(data.teachers) && data.teachers.length) {
+            state.teachers = data.teachers;
           }
         }
-      } catch (e) { console.warn('Control sync error', e); }
+      }
+    } catch (e) {
+      console.warn('Server init sync error:', e);
     }
 
-    // 2. Teachers list sheet
-    if (s.teachersCsvUrl) {
-      try {
-        const res = await fetch(s.teachersCsvUrl, { cache: 'no-store' });
-        if (res.ok) {
-          const rows = parseCsv(await res.text());
-          const body = rows.slice(1);
-          const parsed = body.map((r) => ({
-            school: r[0] || '',
-            subject: r[1] || '',
-            name: r[2] || '',
-            pin: r[3] || '',
-            prevScore: r[4] || ''
-          })).filter((t) => t.name && t.subject);
-          if (parsed.length) state.teachers = parsed;
-        }
-      } catch (e) { console.warn('Teachers sync error', e); }
-    }
-
-    // 3. Results: avval Drive'dagi natijalar.json (Apps Script doGet) dan o'qiymiz, bo'lmasa Sheet CSV dan
-    let loadedFromJson = false;
-    if (s.submitScriptUrl) {
-      try {
-        const jRes = await fetch(`${s.submitScriptUrl}?action=results&t=${Date.now()}`, { cache: 'no-store' });
-        if (jRes.ok) {
-          const ct = jRes.headers.get('content-type') || '';
-          if (ct.includes('application/json') || ct.includes('text/plain')) {
-            const arr = await jRes.json();
-            if (Array.isArray(arr)) {
-              state.results = arr.filter((x) => x && x.name && x.subject);
-              saveResults();
-              loadedFromJson = true;
-            }
+    // 2. Natijalarni Drive natijalar.json dan olish
+    try {
+      const jRes = await fetch(`${s.submitScriptUrl}?action=results&t=${Date.now()}`, { cache: 'no-store' });
+      if (jRes.ok) {
+        const ct = jRes.headers.get('content-type') || '';
+        if (ct.includes('application/json') || ct.includes('text/plain')) {
+          const arr = await jRes.json();
+          if (Array.isArray(arr)) {
+            state.results = arr.filter((x) => x && x.name && x.subject);
+            saveResults();
           }
         }
-      } catch (e) { console.warn('Drive JSON sync fallback to CSV:', e); }
-    }
-
-    if (!loadedFromJson && s.resultsCsvUrl) {
-      try {
-        const res = await fetch(s.resultsCsvUrl, { cache: 'no-store' });
-        if (res.ok) {
-          const rows = parseCsv(await res.text()).slice(1);
-          const remoteRes = rows.map((r) => ({
-            id: r[0] || ('r_' + Math.random().toString(36).slice(2, 8)),
-            date: r[1] || '',
-            school: r[2] || '',
-            subject: r[3] || '',
-            name: r[4] || '',
-            correct: Number(r[5]) || 0,
-            total: Number(r[6]) || 40,
-            percent: Number(r[7]) || 0,
-            timeText: r[8] || '',
-            weakTopics: (r[9] || '').split(';').map((x) => x.trim()).filter(Boolean),
-            topics: []
-          })).filter((x) => x.name && x.subject);
-          const localById = new Map(state.results.map((x) => [x.id, x]));
-          state.results = remoteRes.map((r) => {
-            const loc = localById.get(r.id);
-            return loc ? { ...r, topics: loc.topics || [], details: loc.details || [] } : r;
-          });
-          saveResults();
-        }
-      } catch (e) { console.warn('Results sync error', e); }
+      }
+    } catch (e) {
+      console.warn('Drive JSON sync error:', e);
     }
   }
 
@@ -337,16 +286,25 @@
     try { localStorage.setItem(KEYS.blocked, JSON.stringify(map)); } catch (_) {}
   }
 
-  function unlockBlockedTeacher() {
+  async function unlockBlockedTeacher() {
     const pin = ($('unlockMasterPin')?.value || '').trim();
-    if (pin !== String(state.remote.masterPin)) {
-      return showToast('Master PIN notöğri!', '🚫');
-    }
     const ex = state.exam;
-    setTeacherBlocked(ex.school, ex.subject, ex.teacher, false);
-    if ($('unlockMasterPin')) $('unlockMasterPin').value = '';
-    showToast('Blokdan muvaffaqiyatli çiqarildi!', '🔓');
-    switchView('home');
+    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
+    if (!url || !pin) return showToast('Master PIN kiriting!', '🚫');
+    try {
+      const q = `?action=unlock&school=${encodeURIComponent(ex.school)}&subject=${encodeURIComponent(ex.subject)}&name=${encodeURIComponent(ex.teacher)}&masterPin=${encodeURIComponent(pin)}`;
+      const res = await fetch(url + q, { cache: 'no-store' });
+      const data = await res.json();
+      if (!data || !data.ok) {
+        return showToast((data && data.error) || 'Master PIN notöğri!', '🚫');
+      }
+      setTeacherBlocked(ex.school, ex.subject, ex.teacher, false);
+      if ($('unlockMasterPin')) $('unlockMasterPin').value = '';
+      showToast('Blokdan muvaffaqiyatli çiqarildi!', '🔓');
+      switchView('home');
+    } catch (_) {
+      showToast('Server bilan aloqa xatosi!', '⚠️');
+    }
   }
 
   function showToast(msg, icon = '⚠️') {
@@ -527,8 +485,8 @@
     }
     if (state.remote.notice) $('systemNoticeText').textContent = state.remote.notice;
 
-    $('kpiSubjects').textContent = String(subjects.length);
-    $('kpiQuestions').textContent = formatNum(state.questions.length);
+    $('kpiSubjects').textContent = String(subjects.length || state.remote.subjectsCount || 0);
+    $('kpiQuestions').textContent = formatNum(state.remote.questionsCount || state.questions.length || 0);
     $('kpiTeachers').textContent = formatNum(state.teachers.length);
     $('kpiSubmitted').textContent = formatNum(state.results.length);
     if ($('visitSessionTests')) $('visitSessionTests').textContent = formatNum(state.results.length);
@@ -539,6 +497,9 @@
   }
 
   function getSubjects() {
+    if (state.subjectsMeta && state.subjectsMeta.length) {
+      return state.subjectsMeta.map((m) => m.subject).filter(Boolean).sort((a, b) => a.localeCompare(b));
+    }
     return Array.from(new Set(state.questions.map((q) => q.subject))).sort((a, b) => a.localeCompare(b));
   }
 
@@ -563,7 +524,7 @@
     $('gateTeacherInput').style.display = hasTeachers ? 'none' : 'block';
     $('gateHintNote').textContent = hasTeachers
       ? `${state.teachers.length} nafar pedagog röyxati ulangan. PIN-kod bilan kiring.`
-      : `Namuna rejimi faol (PIN: ${state.remote.pin}). Öqituvçilar röyxati ulanganda faqat röyxatdagilar kira oladi.`;
+      : 'Röyxat serverdan yuklanmoqda...';
   }
 
   function onGateSchoolChange() {
@@ -661,57 +622,44 @@
     if (!teacher) return showGateAlert('Iltimos, F.I.Sh. ni kiriting yoki tanlang.');
     if (!pin) return showGateAlert('Iltimos, PIN-kodni kiriting.');
 
-    const isOpen = String(state.remote.status).toLowerCase() !== 'yopiq';
-    const isMaster = pin === String(state.remote.masterPin);
+    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
+    if (!url) return showGateAlert('Server manzili sozlanmagan.');
 
-    if (!isOpen && !isMaster) {
-      return showGateAlert('Test tizimi hozirda yopiq. Maʼlumot uçun boş mutaxassis bilan boğlaning.');
-    }
+    const btn = $('btnStartGate');
+    if (btn) { btn.disabled = true; btn.textContent = 'Tekşirilmoqda...'; }
 
-    if (!isMaster) {
-      // Blok holati jadvalda ham saqlanadi: admin ruxsat bersa blok yechiladi, boşqa qurilmada ham blok qoladi
-      const holat = await fetchBlockState(school, subject, teacher);
-      if (holat === 'Ochiq') setTeacherBlocked(school, subject, teacher, false);
-      else if (holat === 'Yopiq') setTeacherBlocked(school, subject, teacher, true);
-    }
-
-    if (isTeacherBlocked(school, subject, teacher) && !isMaster) {
-      state.exam.school = school;
-      state.exam.subject = subject;
-      state.exam.teacher = teacher;
-      return switchView('blocked');
-    }
-    if (isMaster) setTeacherBlocked(school, subject, teacher, false);
-
-    // Haftasiga 1 martalik himoya (Master PIN bundan mustasno)
-    if (!isMaster) {
-      const curWeek = getWeekKey(new Date());
-      const prevThisWeek = state.results.find(
-        (r) => r.school === school && r.subject === subject && r.name === teacher && getWeekKey(r) === curWeek
-      );
-      if (prevThisWeek) {
-        return showGateAlert(
-          `Siz joriy haftada diagnostikani allaqachon topşirgansiz (${prevThisWeek.correct}/${prevThisWeek.total} · ${String(prevThisWeek.percent).replace('.', ',')}%). Keyingi hafta qayta topşirişingiz mumkin.`
-        );
+    try {
+      const q = `?action=startTest&school=${encodeURIComponent(school)}&subject=${encodeURIComponent(subject)}&name=${encodeURIComponent(teacher)}&pin=${encodeURIComponent(pin)}&t=${Date.now()}`;
+      const res = await fetch(url + q, { cache: 'no-store' });
+      const data = await res.json();
+      if (!data || !data.ok) {
+        if (data && data.blocked) {
+          setTeacherBlocked(school, subject, teacher, true);
+          state.exam.school = school;
+          state.exam.subject = subject;
+          state.exam.teacher = teacher;
+          return switchView('blocked');
+        }
+        return showGateAlert((data && data.error) || 'Kiriş rad etildi.');
       }
-    }
-
-    if (state.teachers.length) {
-      const rec = state.teachers.find((t) => t.school === school && t.subject === subject && t.name === teacher);
-      if (!rec && !isMaster) return showGateAlert('Siz uşbu diagnostika röyxatida topilmadingiz.');
-      const validPin = String(state.remote.pin || CFG.defaultPin);
-      if (pin !== validPin && !isMaster) return showGateAlert('PIN-kod notöğri. Qayta tekşiring.');
-    } else if (CFG.allowDemoMode) {
-      if (pin !== String(state.remote.pin) && !isMaster) {
-        return showGateAlert(`PIN-kod notöğri (namuna rejimi PIN-kodi: ${state.remote.pin}).`);
+      setTeacherBlocked(school, subject, teacher, false);
+      if (!Array.isArray(data.questions) || !data.questions.length) {
+        return showGateAlert('Uşbu fan böyiça savollar topilmadi.');
       }
+      startExam({
+        teacher,
+        school,
+        subject,
+        list: data.questions,
+        sessionId: data.sessionId || '',
+        isMaster: !!data.isMaster,
+        isRetryWrong: false
+      });
+    } catch (err) {
+      showGateAlert('Server bilan aloqa öraşda xatolik. Internetni tekşirib qayta urinib köring.');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Testni boşlaş (40 savol)'; }
     }
-
-    const pool = shuffleArray(state.questions.filter((q) => q.subject === subject));
-    if (!pool.length) return showGateAlert('Uşbu fan böyiça savollar topilmadi.');
-
-    const selected = pool.slice(0, CFG.questionsPerTest || 40).map(shuffleQuestionOptions);
-    startExam({ teacher, school, subject, list: selected, isRetryWrong: false });
   }
 
   function shuffleArray(arr) {
@@ -735,10 +683,12 @@
     };
   }
 
-  function startExam({ teacher, school, subject, list, isRetryWrong }) {
+  function startExam({ teacher, school, subject, list, sessionId = '', isMaster = false, isRetryWrong = false }) {
     clearInterval(state.exam.timerId);
     state.exam = {
       active: true,
+      sessionId,
+      isMaster,
       teacher,
       school,
       subject,
@@ -924,58 +874,79 @@
     }, true);
   }
 
-  function finishExam() {
+  async function finishExam() {
     clearInterval(state.exam.timerId);
     const ex = state.exam;
     ex.active = false;
     localStorage.removeItem(KEYS.session);
 
-    let correct = 0, wrong = 0, skipped = 0;
-    const topicMap = new Map();
-    const details = ex.list.map((q, i) => {
-      const userAns = ex.answers[i];
-      const isSkipped = userAns === undefined;
-      const isCorrect = !isSkipped && userAns === q.correct;
-      if (isSkipped) skipped++;
-      else if (isCorrect) correct++;
-      else wrong++;
-
-      const t = q.topic || 'Umumiy mavzu';
-      if (!topicMap.has(t)) topicMap.set(t, { topic: t, correct: 0, total: 0 });
-      const tm = topicMap.get(t);
-      tm.total++;
-      if (isCorrect) tm.correct++;
-
-      return { ...q, userAns, isSkipped, isCorrect, isFlagged: ex.flagged.has(i) };
-    });
-
-    const total = ex.list.length;
-    const percent = total ? Math.round((correct / total) * 1000) / 10 : 0;
     const spentSec = Math.max(1, Math.round((Date.now() - ex.startTime) / 1000));
     const timeText = `${String(Math.floor(spentSec / 60)).padStart(2, '0')}:${String(spentSec % 60).padStart(2, '0')}`;
 
-    const topics = Array.from(topicMap.values())
-      .map((t) => ({ ...t, percent: Math.round((t.correct / t.total) * 100) }))
-      .sort((a, b) => a.percent - b.percent || b.total - a.total);
+    const answersPayload = ex.list.map((q, i) => {
+      const userAns = ex.answers[i];
+      return {
+        id: q.id,
+        topic: q.topic || 'Umumiy mavzu',
+        userAns: userAns === undefined ? null : userAns,
+        selectedText: userAns === undefined ? '' : (q.options && q.options[userAns]) || ''
+      };
+    });
 
-    const weakTopics = topics.filter((t) => t.percent < 60).slice(0, 3).map((t) => t.topic);
+    let srvRes = null;
+    const url = CFG.sheets && CFG.sheets.submitScriptUrl;
+    if (url) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            tur: 'submitTest',
+            sessionId: ex.sessionId || '',
+            school: ex.school,
+            subject: ex.subject,
+            name: ex.teacher,
+            timeText,
+            switches: ex.switches,
+            answers: answersPayload
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok && data.result) srvRes = data.result;
+      } catch (e) {
+        console.warn('Server submit error:', e);
+      }
+    }
+
+    const itemMap = new Map();
+    if (srvRes && Array.isArray(srvRes.itemResults)) {
+      srvRes.itemResults.forEach((it) => itemMap.set(it.id, it));
+    }
+
+    const details = ex.list.map((q, i) => {
+      const userAns = ex.answers[i];
+      const isSkipped = userAns === undefined;
+      const srvIt = itemMap.get(q.id);
+      const isCorrect = srvIt ? !!srvIt.isCorrect : false;
+      return { ...q, userAns, isSkipped, isCorrect, isFlagged: ex.flagged.has(i) };
+    });
 
     const record = {
-      id: 'att_' + Date.now(),
+      id: (srvRes && srvRes.id) || ('att_' + Date.now()),
       ts: Date.now(),
-      date: new Date().toLocaleString('uz-UZ'),
+      date: (srvRes && srvRes.date) || new Date().toLocaleString('uz-UZ'),
       school: ex.school,
       subject: ex.subject,
       name: ex.teacher,
-      correct,
-      wrong,
-      skipped,
-      total,
-      percent,
+      correct: srvRes ? Number(srvRes.correct) : 0,
+      wrong: srvRes ? Number(srvRes.wrong) : 0,
+      skipped: srvRes ? Number(srvRes.skipped) : details.filter((d) => d.isSkipped).length,
+      total: (srvRes && Number(srvRes.total)) || ex.list.length,
+      percent: srvRes ? Number(srvRes.percent) : 0,
       timeText,
       switches: ex.switches,
-      weakTopics,
-      topics,
+      weakTopics: (srvRes && srvRes.weakTopics) || [],
+      topics: (srvRes && srvRes.topics) || [],
       details
     };
 
@@ -983,7 +954,6 @@
     if (!ex.isRetryWrong) {
       state.results.unshift(record);
       saveResults();
-      sendResultToSheet(record);
     }
 
     renderAll();
@@ -1058,6 +1028,8 @@
     if (!state.exam.active) return;
     try {
       localStorage.setItem(KEYS.session, JSON.stringify({
+        sessionId: state.exam.sessionId,
+        isMaster: state.exam.isMaster,
         teacher: state.exam.teacher,
         school: state.exam.school,
         subject: state.exam.subject,

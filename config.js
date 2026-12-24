@@ -17,19 +17,14 @@ window.ATTEST_CONFIG = {
   maxTabSwitches: 3,
   phoneCallImmunityMs: 7000, // Telefonda qöngʼiroq/bildirişnoma uçun 7 soniya immunitet
 
-  // Kirish va boshqaruv (Google Sheet ulanganda avtomatik jonli yangilanadi)
-  defaultPin: "",
-  masterPin: "",
-  defaultStatus: "Ochiq", // "Ochiq" | "Yopiq"
-  allowDemoMode: true, // Oʼqituvçilar röyxati yuklangunça namuna rejimini yoqib turiş
+  // Kiriş va boşqaruv (Server orqali tekşiriladi; aloqa bölmasa xavfsizlik uçun Yopiq)
+  defaultStatus: "Yopiq",
+  allowDemoMode: false,
 
-  // Google Sheets / Apps Script manzillari (ПЕД АТТЕСТАЦИЯ → attestatsiya.umamatov.uz)
+  // Google Apps Script Web App manzili (jadval ulanışi yopiq böladi)
   spreadsheetId: "19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo",
   sheets: {
-    controlCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/export?format=csv&gid=0",
-    teachersCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/export?format=csv&gid=1231021007",
-    resultsCsvUrl: "https://docs.google.com/spreadsheets/d/19TqlrE8taUuZwdIwpun9Gm6rWmEHrhgCmpmLB482vfo/export?format=csv&gid=1694162368",
-    submitScriptUrl: "https://script.google.com/macros/s/AKfycbzm6QQHpGQKHQ1ztZM1zR_GkOXZaZu5nR99U_7HtDrPh0HkDkirVLFvJ5tHg9MdNaUP/exec"  // Google Apps Script Web App URL (POST natija yuboriş uçun)
+    submitScriptUrl: "https://script.google.com/macros/s/AKfycbzm6QQHpGQKHQ1ztZM1zR_GkOXZaZu5nR99U_7HtDrPh0HkDkirVLFvJ5tHg9MdNaUP/exec"
   },
 
   // Kiriş-çiqiş hisoblagič (GoatCounter)
