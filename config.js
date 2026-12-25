@@ -15,12 +15,12 @@ window.ATTEST_CONFIG = {
   questionsPerTest: 40,
   defaultMinutes: 60,
   maxTabSwitches: 3,
-  phoneCallImmunityMs: 7000, // Telefonda qöngʼiroq/bildirişnoma uçun 7 soniya immunitet
+  phoneCallImmunityMs: 3000, // Şundan qisqa çalğiş (qönğiroq, bildirişnoma) çiqiş deb sanalmaydi
 
   // Server (Google Apps Script). PIN, röyxat va töğri javoblar faqat serverda.
   apiUrl: "https://script.google.com/macros/s/AKfycbzm6QQHpGQKHQ1ztZM1zR_GkOXZaZu5nR99U_7HtDrPh0HkDkirVLFvJ5tHg9MdNaUP/exec",
 
-  // Kiriş-çiqiş hisoblagič (GoatCounter)
+  // Kiriş-çiqiş hisoblagiç (GoatCounter)
   goatCounterEndpoint: "https://umamatov.goatcounter.com/count",
   goatCounterSite: "https://umamatov.goatcounter.com"
 };

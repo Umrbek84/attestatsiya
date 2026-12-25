@@ -6,13 +6,10 @@
   <title>attestatsiya.umamatov.uz — Dastlabki diagnostika va mavzular tahlili</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <meta name="description" content="Qöşköpir tumani taʼlim bölimi — attestatsiyada 40 balldan past natija olgan pedagoglar uçun dastlabki diagnostika, PIN-kodli kiriş, monitoring va mavzular kesimida tahlil platformasi." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body>
   <!-- STICKY TOPBAR -->
@@ -35,7 +32,7 @@
       <div class="top-actions">
         <div class="status-pill" id="statusPill" title="Tizim holati">
           <span class="status-dot"></span>
-          <span id="statusText">OCHIQ</span>
+          <span id="statusText">OÇIQ</span>
         </div>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Mavzuni almaştiriş" title="Yoruğ / qoronğu rejim">
           ◐
@@ -55,9 +52,9 @@
             Malaka toifasini oşiriş va attestatsiyaga tizimli tayyorgarlik köriş uçun diagnostika platformasi. Har bir fan böyiça <strong>40 ta savol</strong> — yakunida natija, xatolar tahlili va yuqori ball sari aniq yönaliş beriladi.
           </p>
 
-          <div class="notice-strip" id="systemNoticeBox">
+          <div class="notice-strip" id="systemNoticeBox" style="display:none;">
             <span>ℹ️</span>
-            <span id="systemNoticeText">Hozirda namuna bazasi (20 ta fan, har birida 40 ta savol) yuklangan. 2026-yilgi rasmiy spetsifikatsiya va öqituvçilar röyxati ulanganda tizim töliq işga tuşadi.</span>
+            <span id="systemNoticeText"></span>
           </div>
 
           <div class="kpi-row">
@@ -89,7 +86,7 @@
         <aside class="gate-card" aria-label="Diagnostikaga kiriş">
           <div class="gate-head">
             <h2>Diagnostikaga kiriş</h2>
-            <p>Avval maktabni tanlab, PIN-kodni kiriting, söng fan va F.I.Sh. ni tanlab testni boşlang.</p>
+            <p>Maktabni tanlang va şaxsiy kodingizni kiriting. Fan va F.I.Ş. kod böyiça oçiladi.</p>
           </div>
 
           <div class="gate-alert" id="gateAlert" hidden></div>
@@ -104,16 +101,16 @@
 
             <div class="field">
               <label for="gatePin">
-                <span>2. PIN-kod</span>
-                <span style="font-weight:500;color:var(--muted);">kunlik kod</span>
+                <span>2. Şaxsiy kod</span>
+                <span style="font-weight:500;color:var(--muted);">8 raqam</span>
               </label>
               <div class="pin-row">
-                <input type="password" id="gatePin" maxlength="12" inputmode="numeric" placeholder="••••" />
-                <button type="button" class="btn btn-outline btn-sm" id="togglePinBtn" title="Körsatiş / Yaşiriş" aria-label="PIN-kodni körsatiş">
+                <input type="password" id="gatePin" maxlength="12" inputmode="numeric" placeholder="••••••••" autocomplete="off" />
+                <button type="button" class="btn btn-outline btn-sm" id="togglePinBtn" title="Körsatiş / Yaşiriş" aria-label="Kodni körsatiş">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                 </button>
               </div>
-              <button type="button" class="btn btn-outline btn-sm btn-block" id="btnLoadRoster" style="margin-top:8px;">Röyxatni oçiş</button>
+              <button type="button" class="btn btn-outline btn-sm btn-block" id="btnLoadRoster" style="margin-top:8px;">Kodni tekşiriş</button>
             </div>
 
             <div class="field">
@@ -124,11 +121,10 @@
             </div>
 
             <div class="field">
-              <label for="gateTeacher"><span>4. F.I.Sh.</span></label>
+              <label for="gateTeacher"><span>4. F.I.Ş.</span></label>
               <select id="gateTeacher" disabled>
                 <option value="">Öqituvçini tanlang...</option>
               </select>
-              <input type="text" id="gateTeacherInput" style="display:none;" placeholder="Familiya Ism Şarif (namuna rejim)" />
             </div>
 
             <button type="submit" class="btn btn-primary btn-block" id="btnStartDiagnostic">
@@ -137,7 +133,7 @@
           </form>
 
           <p class="gate-meta-note" id="gateHintNote">
-            PIN-kodni masʼul xodimdan oling.
+            Kod har bir pedagogga alohida beriladi. Uni maktabingiz masʼul xodimidan oling va boşqaga bermang.
           </p>
         </aside>
       </div>
@@ -205,7 +201,7 @@
         </div>
         <div>
           <div class="eyebrow" id="resSubjectBadge">Natija</div>
-          <h2 id="resTeacherTitle" style="margin:0 0 6px;">Öqituvçi F.I.Sh.</h2>
+          <h2 id="resTeacherTitle" style="margin:0 0 6px;">Öqituvçi F.I.Ş.</h2>
           <p id="resVerdict" style="margin:0;color:var(--ink-2);font-size:0.92rem;"></p>
 
           <div class="result-metrics">
@@ -223,18 +219,9 @@
       </div>
 
       <div class="panel-card">
-        <div class="section-header" style="margin-bottom:12px;">
-          <div>
-            <h3>Savollar tahlili</h3>
-            <p class="panel-sub" style="margin:0;">Har bir savol böyiça sizning javobingiz va holati (töğri / xato)</p>
-          </div>
-          <div class="filter-tabs">
-            <button type="button" class="nav-pill active" data-review-filter="all">Barçasi</button>
-            <button type="button" class="nav-pill" data-review-filter="wrong">Xatolar</button>
-            <button type="button" class="nav-pill" data-review-filter="flagged">Belgilanganlar</button>
-          </div>
-        </div>
-        <div id="reviewList"></div>
+        <h3 style="margin:0 0 4px;">Mavzular böyiça natija</h3>
+        <p class="panel-sub">Eng sust özlaştirilgan mavzular yuqorida. Tayyorgarlikni şulardan boşlang.</p>
+        <div id="resTopics"></div>
       </div>
     </section>
 
@@ -243,7 +230,7 @@
       <div class="section-header">
         <div>
           <h2>Monitoring va natijalar jadvali</h2>
-          <p>Barça topşirilgan diagnostika natijalari — maktab, fan va oqsayotgan mavzular kesimida.</p>
+          <p>Tanlangan davrda har pedagogning har fandan eng past natijasi olinadi. Sahifa har daqiqada özi yangilanadi.</p>
         </div>
       </div>
 
@@ -267,7 +254,8 @@
       </div>
 
       <div class="filter-bar">
-        <input type="search" id="monSearch" class="search-box" placeholder="F.I.Sh. böyiça qidiriş..." style="min-width:0;" />
+        <input type="search" id="monSearch" class="search-box" placeholder="F.I.Ş. böyiça qidiriş..." style="min-width:0;" />
+        <select id="monWeek" class="search-box" style="min-width:0;" aria-label="Hafta"><option value="">Barça haftalar</option></select>
         <select id="monSchool" class="search-box" style="min-width:0;"><option value="">Barça maktablar</option></select>
         <select id="monSubject" class="search-box" style="min-width:0;"><option value="">Barça fanlar</option></select>
         <select id="monStatus" class="search-box" style="min-width:0;">
@@ -282,7 +270,7 @@
           <thead>
             <tr>
               <th>№</th>
-              <th>F.I.Sh.</th>
+              <th>F.I.Ş.</th>
               <th>Maktab</th>
               <th>Fan</th>
               <th>Ball</th>
@@ -294,6 +282,12 @@
           </thead>
           <tbody id="monitoringBody"></tbody>
         </table>
+      </div>
+
+      <div class="panel-card" style="margin-top:18px;">
+        <h3 style="margin:0 0 4px;">Mavzular tahlili</h3>
+        <p class="panel-sub" id="topicsMatrixSub"></p>
+        <div id="topicsMatrixContainer"></div>
       </div>
     </section>
 
@@ -330,6 +324,7 @@
 
       <div class="filter-bar" style="margin-bottom:16px;">
         <input type="search" id="davSearch" class="search-box" placeholder="Maktab yoki MTT nomini qidiriş..." style="min-width:0;" />
+        <select id="davWeek" class="search-box" style="min-width:0;" aria-label="Hafta"><option value="">Barça haftalar</option></select>
         <select id="davSort" class="search-box" style="min-width:0;">
           <option value="name">Raqam / nom böyiça</option>
           <option value="pct_desc">Davomat % (eng yuqoridan)</option>
@@ -362,7 +357,7 @@
         <div style="font-size:3.2rem;margin-bottom:8px;">🚫</div>
         <h2 style="margin:0 0 8px;color:var(--bad);">Test jarayoni bloklandi!</h2>
         <p id="blockedReasonText" style="color:var(--ink-2);font-size:0.92rem;margin-bottom:18px;">
-          Test oynasidan 4 marta çiqilgani yoki taqiqlangan harakat qayd etilgani sababli urinış 0 ball bilan töxtatildi.
+          Test oynasidan 4 marta çiqilgani yoki taqiqlangan harakat qayd etilgani sababli uriniş 0 ball bilan töxtatildi.
         </p>
         <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;text-align:left;">
           <label for="unlockMasterPin" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:6px;">
@@ -393,12 +388,26 @@
     </div>
   </div>
 
+  <!-- MASTER PIN -->
+  <div class="modal-overlay" id="masterPinModal">
+    <form class="modal-box" id="masterPinForm" autocomplete="off">
+      <h3>Master PIN</h3>
+      <p style="font-size:0.9rem;color:var(--ink-2);">Monitoring va Davomat faqat masʼul xodim uçun oçiladi.</p>
+      <input type="password" id="masterPinInput" class="search-box" inputmode="numeric" autocomplete="off" aria-label="Master PIN" placeholder="••••••••••" style="min-width:0;width:100%;text-align:center;" />
+      <p id="masterPinError" role="alert" style="color:var(--bad);font-size:0.86rem;margin:10px 0 0;" hidden></p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;">
+        <button type="button" class="btn btn-outline btn-sm" id="masterPinCancel">Bekor qiliş</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="masterPinOk">Kiriş</button>
+      </div>
+    </form>
+  </div>
+
   <!-- TEACHER DETAILS MODAL (CLONED FROM PEDAGOG.UMAMATOV.UZ) -->
   <div class="modal-overlay" id="teacherDetailModal">
     <div class="modal-box modal-wide">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
         <div>
-          <h3 id="tdName" style="margin:0 0 3px;font-size:1.18rem;">ÖQİTUVÇİ F.I.Ş.</h3>
+          <h3 id="tdName" style="margin:0 0 3px;font-size:1.18rem;">ÖQITUVÇI F.I.Ş.</h3>
           <div id="tdMeta" style="font-size:0.82rem;color:var(--muted);">Maktab · Fan</div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" id="btnCloseTeacherModal">✕ Yopiş</button>
@@ -430,7 +439,7 @@
           <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.44-.751-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.155.232.171.326.016.094.036.308.02.475z"/></svg>
           Telegram (@umrbek_mamatov)
         </a>
-        <a href="https://facebook.com/Umrbek Mamatov" target="_blank" rel="noopener">
+        <a href="https://facebook.com/umrbek.mamatov" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           Facebook
         </a>
@@ -446,7 +455,7 @@
 
       <div class="f-copy">
         <span>© 2026 Umrbek Mamatov. Barça huquqlar himoyalangan.</span>
-        <span class="f-visit-inline" title="Sayt taşriflari hisoblagiči">
+        <span class="f-visit-inline" title="Sayt taşriflari hisoblagiçi">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           Sayt taşriflari: <strong id="visitLocalCount">1</strong>
         </span>
@@ -460,8 +469,8 @@
     <span>Asosiy portal</span>
   </a>
 
-  <script src="config.js?v=server3"></script>
-  <script src="app.js?v=server3" defer></script>
+  <script src="config.js?v=26"></script>
+  <script src="app.js?v=26" defer></script>
   <script data-goatcounter="https://umamatov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

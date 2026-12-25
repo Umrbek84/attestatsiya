@@ -35,7 +35,7 @@
   --radius-sm: 10px;
   --radius: 16px;
   --radius-lg: 22px;
-  --font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Times New Roman', 'Liberation Serif', Times, serif;
 }
 
 [data-theme="dark"] {
@@ -1630,4 +1630,10 @@ tr.dav-total-row td {
   #um-portal-back span {
     display: none;
   }
+}
+
+/* Çop etiş */
+@media print {
+  body, button, input, select, table { font-family: 'Times New Roman', 'Liberation Serif', Times, serif; }
+  .topbar, .site-footer, .filter-bar, #um-portal-back, .toast-container { display: none !important; }
 }

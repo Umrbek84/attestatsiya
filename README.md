@@ -1,25 +1,40 @@
-# Attestatsiya Platformasi (`attestatsiya.umamatov.uz`)
+# attestatsiya.umamatov.uz
 
-O'qituvchilar uchun bepul attestatsiya tayyorgarlik platformasi.
+Qöşköpir tumani pedagoglari uçun haftalik dastlabki diagnostika (attestatsiyaga tayyorgarlik). Sayt GitHub Pagesʼda, server Google Apps Scriptʼda, maʼlumot Google Sheets va Driveʼda turadi.
 
-## Sayt manzili
-- Domen: `http://attestatsiya.umamatov.uz` (HTTPS sertifikat GitHub Pages tomonidan avtomatik chiqariladi)
-- Hosting: GitHub Pages (`main` branch, `/` root)
-- Repozitoriy: `https://github.com/Umrbek84/attestatsiya`
+## Qanday işlaydi
+- Pedagog maktabini tanlaydi va **şaxsiy kodini** (8 raqam) kiritadi. Röyxatda faqat özi körinadi.
+- 40 ta savol, 60 daqiqa. Sahifadan çiqib ketsa, öşa kod bilan qaytib davom etadi: savollar, javoblar va vaqt saqlanadi. Server 65 daqiqadan keyin javobni qabul qilmaydi.
+- Haftada bir marta topşiriladi (hafta duşanbadan boşlanadi, Toşkent vaqti). Qayta urinişga Master PIN bilan ruxsat beriladi.
+- Natijada ball va mavzular böyiça tahlil çiqadi. Qaysi savol töğri, qaysi biri xato ekani körsatilmaydi.
+- Monitoring va Davomat Master PIN bilan oçiladi, har daqiqada özi yangilanadi. Bir haftada bir neça uriniş bölsa, eng past natija olinadi.
 
-## Imkoniyatlar
-- Fanlar bo'yicha testlar va barcha fanlardan aralash test
-- **Mashq rejimi** (darhol to'g'ri javob va izoh bilan) va **Imtihon rejimi** (taymer bilan)
-- Savollarni belgilab qo'yish va savollar xaritasi
-- Natijalar tahlili: to'g'ri / xato / javobsiz, filtr va "Xatolar ustida ishlash"
-- Oxirgi natijalar tarixi (`localStorage`)
-- O'z savollar bazangizni `.json` yoki `.csv` formatida yuklash (brauzer ichida)
-- Yorug' / qorong'u rejim va mobil qurilmalarga moslashuvchan dizayn
+## Fayllar
+| Fayl | Vazifasi |
+|---|---|
+| `index.html`, `app.js`, `styles.css` | Sayt |
+| `config.js` | Apps Script manzili va test sozlamalari |
+| `apps_script_drive_json.gs` | Server kodi (Apps Scriptʼga qölda qöyiladi) |
+| `data/subjects_meta.json`, `data/questions_meta.json` | Fan va mavzular soni, **javobsiz** |
 
-## Yangi savol qo'shish
-Barcha foydalanuvchilar uchun umumiy savollarni doimiy qo'shish uchun [`data/questions.json`](data/questions.json) faylini tahrirlab `main` branch'ga push qiling.
+## Repoga qöyilmaydi
+Repo oçiq. Savollar bazasi (`savollar.json`), töğri javoblar, PIN, şaxsiy kodlar, pedagoglar röyxati va natijalar bu yerga **heç qaçon** qöşilmaydi. Ular faqat Driveʼdagi yopiq papkada turadi.
 
-## DNS sozlamalari (`ahost.uz`)
-| Type  | Name / Host    | Value / Target       | TTL   |
-|-------|----------------|----------------------|-------|
-| CNAME | `attestatsiya` | `umrbek84.github.io` | 14440 |
+## Serverni yangilaş
+1. Driveʼdagi papkada `savollar.json` ning yangi nusxasini yuklang (eski fayl ustidan, «Versiyalarni boşqariş» orqali).
+2. Apps Scriptʼga `apps_script_drive_json.gs` matnini töliq qöying va saqlang.
+3. `ornatish` funksiyasini işga tuşiring, jurnalni öqing.
+4. **Deploy → Manage deployments → Edit → New version → Deploy**. Manzil özgarmaydi.
+5. Şu zahoti saytni ham yangilang: eski sayt yangi server bilan işlamaydi.
+
+## Google jadval varaqlari
+- `BOSHQARUV`: holat, Master PIN, eʼlon.
+- `OQITUVCHILAR`: röyxat va şaxsiy kodlar. Kodni almaştiriş uçun katakni böşatib, `kodlarniYarat` ni işga tuşiring.
+- `NATIJALAR`: natijalarning asosiy manbai. Qator öçirilsa, monitoringdan ham yöqoladi.
+- `TESTLAR`: boşlangan testlar va javob kaliti. Qölda tahrirlanmaydi.
+- `BLOKLANGANLAR`: bloklangan pedagoglar.
+
+## DNS (ahost.uz)
+| Type | Host | Target |
+|---|---|---|
+| CNAME | `attestatsiya` | `umrbek84.github.io` |

@@ -7,12 +7,14 @@
     session: 'attest_active_session_v1',
     results: 'attest_results_v1',
     blocked: 'attest_blocked_v1',
-    visits: 'attest_visits_v1'
+    visits: 'attest_visits_v1',
+    device: 'attest_device_v1'
   };
 
   const state = {
     subjectsMeta: [],
-    teachers: [], // PIN kiritilgandan keyin serverdan keladi
+    teachers: [], // Master PIN bilan serverdan keladi
+    gateList: [], // şaxsiy kod tekşirilgaç keladigan qatorlar (faqat tanlangan maktab)
     totals: { teachers: 0, submitted: 0 },
     adminPin: '',
     results: [],
@@ -31,13 +33,12 @@
       flagged: new Set(),
       index: 0,
       secondsLeft: (CFG.defaultMinutes || 60) * 60,
-      startTime: 0,
+      endAt: 0,
       switches: 0,
       awayStart: 0,
       timerId: null
     },
-    lastResult: null,
-    reviewFilter: 'all'
+    lastResult: null
   };
 
   const $ = (id) => document.getElementById(id);
@@ -53,6 +54,7 @@
     checkSavedSession();
     await loadStatus();
     renderAll();
+    setInterval(refreshAdmin, 60000);
   });
 
   function initTheme() {
@@ -86,7 +88,7 @@
         if (box && txt && qm && qm.updatedAt) {
           const todayStr = new Date().toISOString().slice(0, 10);
           const when = qm.dateLabel === todayStr ? `Bugun (${qm.updatedAt})` : qm.updatedAt;
-          txt.textContent = `${when} yangi savollar çiqarildi: ${qm.week}-bosqiç · ${formatNum(qm.totalQuestions)} ta savol (har bir fandan ${qm.perSubject} tadan).`;
+          txt.textContent = `${when} yangi savollar çiqarildi: ${qm.week}-bosqiç · ${formatNum(qm.totalQuestions)} ta savol (har bir fanda kamida ${qm.perSubject} ta).`;
           box.style.display = 'flex';
         }
       }
@@ -97,14 +99,23 @@
 
   // ---------- SERVER ----------
   // text/plain: brauzer oldindan OPTIONS sörovi yubormaydi (Apps Script uni qabul qilmaydi)
+  // Qurilma belgisi: notöğri urinişlar şu qurilma kesimida çeklanadi
+  function deviceId() {
+    try {
+      let d = localStorage.getItem(KEYS.device);
+      if (!d) { d = crypto.randomUUID(); localStorage.setItem(KEYS.device, d); }
+      return d;
+    } catch (_) { return ''; }
+  }
+
   async function api(amal, data) {
     const res = await fetch(CFG.apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ amal, ...(data || {}) })
+      body: JSON.stringify({ amal, q: deviceId(), ...(data || {}) })
     });
     const j = await res.json();
-    if (!j || !j.ok) throw new Error((j && j.error) || 'Server javob bermadi.');
+    if (!j || !j.ok) throw Object.assign(new Error((j && j.error) || 'Server javob bermadi.'), { kod: j && j.kod });
     return j;
   }
 
@@ -118,37 +129,79 @@
   }
 
   async function loadRoster() {
-    const pin = $('gatePin').value.trim();
-    if (pin.length < 4) return showGateAlert('PIN-kodni kiriting.');
+    const pin = $('gatePin').value.trim(), school = $('gateSchool').value;
+    if (!school) return showGateAlert('Avval maktabni tanlang.');
+    if (pin.length < 8) return showGateAlert('Şaxsiy kodingizni töliq kiriting (8 raqam).');
     const btn = $('btnLoadRoster');
     if (btn.disabled) return;
     btn.disabled = true;
-    btn.textContent = 'Yuklanmoqda...';
+    btn.textContent = 'Tekşirilmoqda...';
     try {
-      const j = await api('royxat', { pin });
-      state.teachers = j.list;
+      const j = await api('royxat', { pin, school });
+      if ($('gateSchool').value !== school) return;
+      state.gateList = j.list;
       showGateAlert('');
-      renderAll();
+      fillGateSubjects();
     } catch (e) {
+      state.gateList = [];
+      fillGateSubjects();
       showGateAlert(e.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Röyxatni oçiş';
+      btn.textContent = 'Kodni tekşiriş';
     }
   }
 
   // Monitoring va davomat faqat Master PIN bilan
   async function openAdmin(view) {
-    const pin = state.adminPin || (window.prompt('Master PIN-kodni kiriting:') || '').trim();
-    if (!pin) return;
+    if (state.adminPin) {
+      try { await loadAdmin(state.adminPin); return showView(view); }
+      catch (e) { state.adminPin = ''; }
+    }
+    const inp = $('masterPinInput');
+    inp.value = '';
+    $('masterPinError').hidden = true;
+    $('masterPinModal').classList.add('open');
+    inp.focus();
+    $('masterPinForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const pin = inp.value.trim(), btn = $('masterPinOk');
+      if (!pin || btn.disabled) return;
+      btn.disabled = true;
+      try {
+        await loadAdmin(pin);
+        closeMasterPin();
+        showView(view);
+      } catch (err) {
+        $('masterPinError').textContent = err.message;
+        $('masterPinError').hidden = false;
+        inp.select();
+      } finally { btn.disabled = false; }
+    };
+  }
+
+  function closeMasterPin() {
+    $('masterPinModal').classList.remove('open');
+    $('masterPinInput').value = '';
+  }
+
+  async function loadAdmin(pin) {
+    const j = await api('admin', { pin });
+    state.adminPin = pin;
+    state.teachers = j.teachers;
+    state.results = j.results;
+    populateFilterDropdowns(getSubjects());
+  }
+
+  // Monitoring yoki Davomat oçiq turganda maʼlumot har daqiqada özi yangilanadi
+  async function refreshAdmin() {
+    const mon = !$('view-monitoring').hidden, dav = !$('view-davomat').hidden;
+    if (!state.adminPin || document.hidden || (!mon && !dav)) return;
     try {
-      const j = await api('admin', { pin });
-      state.adminPin = pin;
-      state.teachers = j.teachers;
-      state.results = j.results;
-      renderAll();
-      showView(view);
-    } catch (e) { showToast(e.message, '🚫'); }
+      await loadAdmin(state.adminPin);
+      if (!$('view-monitoring').hidden) renderMonitoring();
+      if (!$('view-davomat').hidden) renderDavomat();
+    } catch (e) { console.warn('Yangilaş', e); }
   }
 
   // ---------- UI BINDINGS ----------
@@ -171,7 +224,8 @@
     $('gatePin').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); loadRoster(); }
     });
-    $('gateSchool').addEventListener('change', onGateSchoolChange);
+    $('gateSchool').addEventListener('change', () => { state.gateList = []; fillGateSubjects(); });
+    $('gatePin').addEventListener('input', () => { if (state.gateList.length) { state.gateList = []; fillGateSubjects(); } });
     $('gateSubject').addEventListener('change', onGateSubjectChange);
     $('entryForm').addEventListener('submit', onEntrySubmit);
     $('subjectSearch')?.addEventListener('input', renderSubjectsGrid);
@@ -185,20 +239,10 @@
     $('btnGoMonitoring').addEventListener('click', () => switchView('monitoring'));
     $('btnBackHome').addEventListener('click', () => switchView('home'));
 
-    document.querySelectorAll('[data-review-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-review-filter]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.reviewFilter = btn.dataset.reviewFilter;
-        renderReviewList();
-      });
-    });
-
-    ['monSearch', 'monSchool', 'monSubject', 'monStatus'].forEach((id) => {
+    ['monSearch', 'monWeek', 'monSchool', 'monSubject', 'monStatus'].forEach((id) => {
       $(id).addEventListener('input', renderMonitoring);
       $(id).addEventListener('change', renderMonitoring);
     });
-    $('topicSubjectFilter')?.addEventListener('change', renderTopicsMatrix);
 
     document.querySelectorAll('[data-dav-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -210,6 +254,9 @@
     });
     $('davSearch')?.addEventListener('input', renderDavomat);
     $('davSort')?.addEventListener('change', renderDavomat);
+    $('davWeek').addEventListener('change', renderDavomat);
+    $('masterPinCancel').addEventListener('click', closeMasterPin);
+    $('masterPinModal').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMasterPin(); });
 
     // Keyboard shortcuts during exam
     document.addEventListener('keydown', (e) => {
@@ -280,7 +327,7 @@
             <div style="background:var(--bad-soft);color:var(--bad);padding:10px;border-radius:10px;font-weight:700;font-size:0.84rem;margin-bottom:14px;">
               ⚠️ 4 marta takrorlansa, test avtomatik 0 ball bilan BLOKLANADI!
             </div>
-            <button type="button" class="btn btn-primary" id="btnResumeFocus">TESTGA QAYTİŞ →</button>
+            <button type="button" class="btn btn-primary" id="btnResumeFocus">TESTGA QAYTIŞ →</button>
           </div>
         `;
         document.body.appendChild(overlay);
@@ -306,7 +353,7 @@
     api('blok', { token: ex.token, switches: ex.switches || 4 }).catch(() => {});
 
     if ($('blockedReasonText')) {
-      $('blockedReasonText').textContent = `${ex.teacher} (${ex.school}) — test maydonidan 4 marta çiqilgani sababli urinış 0 ball bilan bloklandi.`;
+      $('blockedReasonText').textContent = `${ex.teacher} (${ex.school}) — test maydonidan 4 marta çiqilgani sababli uriniş 0 ball bilan bloklandi.`;
     }
     switchView('blocked');
   }
@@ -323,11 +370,11 @@
       const awaySec = Math.max(1, Math.round(awayMs / 1000));
       const c = state.exam.switches;
       if (c === 1) {
-        showModal('⚠️', 'OGOHLANTİRİŞ (1/3)!', `Test maydonidan çiqib, boşqa ilova, oyna yoki yon panelga (AI va h.k.) ötdingiz (<b>${awaySec} soniya</b>).<br><b style="color:var(--bad);">4-marta takrorlansa, testingiz avtomatik BLOKLANADI!</b>`);
+        showModal('⚠️', 'OGOHLANTIRIŞ (1/3)!', `Test maydonidan çiqib, boşqa ilova, oyna yoki yon panelga (AI va h.k.) ötdingiz (<b>${awaySec} soniya</b>).<br><b style="color:var(--bad);">4-marta takrorlansa, testingiz avtomatik BLOKLANADI!</b>`);
       } else if (c === 2) {
-        showModal('⚠️', 'OGOHLANTİRİŞ (2/3)!', `Siz yana test maydonidan çiqdingiz (${awaySec} soniya).<br>Diqqatingizni testda saqlang! Yana 2 ta çiqiş qoldi.`);
+        showModal('⚠️', 'OGOHLANTIRIŞ (2/3)!', `Siz yana test maydonidan çiqdingiz (${awaySec} soniya).<br>Diqqatingizni testda saqlang! Yana 2 ta çiqiş qoldi.`);
       } else if (c === 3) {
-        showModal('🚨', 'OXIRGI OGOHLANTİRİŞ (3/3)!', `<b style="color:var(--bad);">OGOH BÖLING! Yana 1 marta çiqsangiz (4-marta), test şu zahotiyoq BLOKLANADI va 0 BALL bilan bekor qilinadi!</b>`);
+        showModal('🚨', 'OXIRGI OGOHLANTIRIŞ (3/3)!', `<b style="color:var(--bad);">OGOH BÖLING! Yana 1 marta çiqsangiz (4-marta), test şu zahotiyoq BLOKLANADI va 0 BALL bilan bekor qilinadi!</b>`);
       } else if (c >= 4) {
         blockExamDueToCheating();
       }
@@ -346,7 +393,7 @@
       if (state.exam.awayStart > 0) {
         const awayMs = Date.now() - state.exam.awayStart;
         state.exam.awayStart = 0;
-        if (awayMs >= 3000) {
+        if (awayMs >= (CFG.phoneCallImmunityMs || 3000)) {
           triggerViolation(awayMs);
         } else if (awayMs >= 800) {
           showToast(`Qisqa çalğiş (${Math.max(1, Math.round(awayMs / 1000))} s). Test maydonidan çiqmang!`, '⚠️');
@@ -380,7 +427,7 @@
       if (!state.exam.active) return;
       if ((e.ctrlKey || e.metaKey) && ['c', 'a', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
         e.preventDefault();
-        showToast('Klaviatura orqali köçiriş cheklangan!', '🚫');
+        showToast('Klaviatura orqali köçiriş çeklangan!', '🚫');
       }
       if (e.key === 'F12' || e.key === 'PrintScreen' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
         e.preventDefault();
@@ -418,13 +465,14 @@
     const subjects = getSubjects();
     const isOpen = String(state.remote.status).toLowerCase() !== 'yopiq';
     $('statusPill').classList.toggle('closed', !isOpen);
-    $('statusText').textContent = isOpen ? 'OCHIQ' : 'YOPIQ';
+    $('statusText').textContent = isOpen ? 'OÇIQ' : 'YOPIQ';
     if (!isOpen) {
       showGateAlert('Test tizimi hozirda yopiq. Faqat boş mutaxassis (Master PIN) orqali kiriş mumkin.');
     } else {
       showGateAlert('');
     }
-    if (state.remote.notice) $('systemNoticeText').textContent = state.remote.notice;
+    $('systemNoticeText').textContent = state.remote.notice || '';
+    $('systemNoticeBox').style.display = state.remote.notice ? 'flex' : 'none';
 
     $('kpiSubjects').textContent = String(subjects.length);
     $('kpiQuestions').textContent = formatNum(state.subjectsMeta.reduce((a, x) => a + x.count, 0));
@@ -442,45 +490,37 @@
   }
 
   function getDefaultSchools() {
-    const fromTeachers = Array.from(new Set(state.teachers.map((t) => t.school).filter(Boolean)));
-    if (fromTeachers.length) return fromTeachers.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     const list = [];
     for (let i = 1; i <= 55; i++) list.push(`${i}-maktab`);
     list.push('4-IDUM', '5-IDUM', '9-IDUM');
     return list;
   }
 
-  // Fan va F.I.Sh. PIN tekşirilgaç oçiladi; fanlar faqat tanlangan maktabda borlari
+  // Fan va F.I.Ş. şaxsiy kod tekşirilgaç oçiladi: pedagogga faqat özining qatorlari keladi
   function populateGateDropdowns() {
-    const prev = { school: $('gateSchool').value, subject: $('gateSubject').value, teacher: $('gateTeacher').value };
+    if ($('gateSchool').options.length > 1) return;
     $('gateSchool').innerHTML = '<option value="">Maktabni tanlang...</option>' +
       getDefaultSchools().map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-    $('gateSchool').value = prev.school;
-    onGateSchoolChange();
-    if (prev.subject) { $('gateSubject').value = prev.subject; if (!$('gateSubject').value) $('gateSubject').value = ''; onGateSubjectChange(); }
-    if (prev.teacher) { $('gateTeacher').value = prev.teacher; if (!$('gateTeacher').value) $('gateTeacher').value = ''; }
+    fillGateSubjects();
   }
 
-  function onGateSchoolChange() {
-    const school = $('gateSchool').value;
-    const ready = state.teachers.length > 0 && !!school;
-    const subs = ready
-      ? Array.from(new Set(state.teachers.filter((t) => t.school === school).map((t) => t.subject))).sort((a, b) => a.localeCompare(b))
-      : [];
+  function fillGateSubjects() {
+    const ready = state.gateList.length > 0;
+    const subs = Array.from(new Set(state.gateList.map((t) => t.subject))).sort((a, b) => a.localeCompare(b));
     $('gateSubject').disabled = !ready;
-    $('gateSubject').innerHTML = `<option value="">${ready ? 'Fanni tanlang...' : 'Avval maktab va PIN-kod...'}</option>` +
+    $('gateSubject').innerHTML = `<option value="">${ready ? 'Fanni tanlang...' : 'Avval maktab va şaxsiy kod...'}</option>` +
       subs.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if (subs.length === 1) $('gateSubject').value = subs[0];
     onGateSubjectChange();
   }
 
   function onGateSubjectChange() {
-    const school = $('gateSchool').value;
     const subject = $('gateSubject').value;
-    const ready = state.teachers.length > 0 && !!school && !!subject;
-    const list = ready ? state.teachers.filter((t) => t.school === school && t.subject === subject) : [];
-    $('gateTeacher').disabled = !ready;
-    $('gateTeacher').innerHTML = `<option value="">${ready ? 'Öqituvçini tanlang...' : 'Avval fanni tanlang...'}</option>` +
+    const list = subject ? state.gateList.filter((t) => t.subject === subject) : [];
+    $('gateTeacher').disabled = !list.length;
+    $('gateTeacher').innerHTML = `<option value="">${list.length ? 'Öqituvçini tanlang...' : 'Avval fanni tanlang...'}</option>` +
       list.map((t) => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('');
+    if (list.length === 1) $('gateTeacher').value = list[0].name;
   }
 
   function renderSubjectsGrid() {
@@ -524,15 +564,27 @@
   }
 
   function populateFilterDropdowns(subjects) {
-    const schools = Array.from(new Set([...getDefaultSchools(), ...state.results.map((r) => r.school).filter(Boolean)]))
+    // Avtomatik yangilanganda tanlangan filtr saqlanadi
+    const fill = (id, first, items) => {
+      const prev = $(id).value;
+      $(id).innerHTML = `<option value="">${first}</option>` + items.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+      if (items.some(([v]) => String(v) === prev)) $(id).value = prev;
+    };
+    const uniq = (arr) => Array.from(new Set(arr.filter(Boolean)));
+    const schools = uniq([...(state.teachers.length ? state.teachers.map((t) => t.school) : getDefaultSchools()), ...state.results.map((r) => r.school)])
       .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    $('monSchool').innerHTML = '<option value="">Barça maktablar</option>' +
-      schools.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-    $('monSubject').innerHTML = '<option value="">Barça fanlar</option>' +
-      subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-    if ($('topicSubjectFilter')) {
-      $('topicSubjectFilter').innerHTML = '<option value="">Barça fanlar</option>' +
-        subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    fill('monSchool', 'Barça maktablar', schools.map((s) => [s, s]));
+    fill('monSubject', 'Barça fanlar', subjects.map((s) => [s, s]));
+
+    const now = weekOf(Date.now());
+    const bor = uniq(state.results.map((r) => weekOf(getResultTime(r))));
+    const weeks = uniq([now, ...bor]).sort((a, b) => b - a).map((w) => [w, weekLabel(w) + (w === now ? ' (joriy hafta)' : '')]);
+    fill('monWeek', 'Barça haftalar', weeks);
+    fill('davWeek', 'Barça haftalar', weeks);
+    if (!state.weekReady && state.adminPin) {
+      state.weekReady = true;
+      $('davWeek').value = String(now);
+      $('monWeek').value = String(bor.length ? Math.max(...bor) : now);
     }
   }
 
@@ -552,10 +604,10 @@
     const teacher = $('gateTeacher').value.trim();
     const pin = $('gatePin').value.trim();
 
-    if (!pin) return showGateAlert('PIN-kodni kiriting.');
+    if (!pin) return showGateAlert('Şaxsiy kodingizni kiriting.');
     if (!school) return showGateAlert('Maktabni tanlang.');
     if (!subject) return showGateAlert('Fanni tanlang.');
-    if (!teacher) return showGateAlert('F.I.Sh. ni tanlang.');
+    if (!teacher) return showGateAlert('F.I.Ş. ni tanlang.');
 
     const btn = $('btnStartDiagnostic');
     btn.disabled = true;
@@ -565,7 +617,7 @@
         Object.assign(state.exam, { school, subject, teacher });
         return switchView('blocked');
       }
-      startExam({ teacher, school, subject, list: j.list, token: j.token });
+      startExam({ teacher, school, subject, list: j.list, token: j.token, qoldi: j.qoldi });
     } catch (err) {
       showGateAlert(err.message);
     } finally {
@@ -573,8 +625,12 @@
     }
   }
 
-  function startExam({ teacher, school, subject, list, token }) {
+  function startExam({ teacher, school, subject, list, token, qoldi }) {
     clearInterval(state.exam.timerId);
+    // Qayta kirişda server öşa testni qaytaradi: şu qurilmadagi javoblar tiklanadi
+    const saved = readSavedSession();
+    const same = saved && saved.token === token ? saved : {};
+    const left = qoldi || (CFG.defaultMinutes || 60) * 60;
     state.exam = {
       active: true,
       teacher,
@@ -582,19 +638,19 @@
       subject,
       token,
       list,
-      answers: {},
-      flagged: new Set(),
-      index: 0,
-      secondsLeft: Math.max(10, list.length * 90), // 40 savol = 60 daqiqa
-      startTime: Date.now(),
-      switches: 0,
+      answers: same.answers || {},
+      flagged: new Set(same.flagged || []),
+      index: same.index || 0,
+      secondsLeft: left,
+      endAt: Date.now() + left * 1000,
+      switches: same.switches || 0,
       awayStart: 0,
       timerId: null
     };
 
     $('examSubjectTitle').textContent = subject;
     $('examTeacherMeta').textContent = `${teacher} · ${school}`;
-    $('switchCount').textContent = '0';
+    $('switchCount').textContent = String(state.exam.switches);
     $('totalCount').textContent = String(list.length);
 
     switchView('exam');
@@ -607,7 +663,7 @@
   function startTimer() {
     updateTimerDisplay();
     state.exam.timerId = setInterval(() => {
-      state.exam.secondsLeft--;
+      state.exam.secondsLeft = Math.round((state.exam.endAt - Date.now()) / 1000);
       updateTimerDisplay();
       if (state.exam.secondsLeft % 10 === 0) saveSession();
       if (state.exam.secondsLeft <= 0) {
@@ -753,10 +809,10 @@
   }
 
   function confirmQuitExam(afterFn) {
-    showModal('⚠️', 'Testdan çiqiş', 'Test hali yakunlanmadi. Çiqsangiz, joriy urinış töxtatiladi.', () => {
+    showModal('⚠️', 'Testdan çiqiş', 'Test hali yakunlanmadi. Çiqsangiz ham vaqt töxtamaydi: vaqt tugaguniça şaxsiy kod bilan qayta kirib, öşa testni davom ettirişingiz mumkin.', () => {
       clearInterval(state.exam.timerId);
+      saveSessionData();
       state.exam.active = false;
-      localStorage.removeItem(KEYS.session);
       if (typeof afterFn === 'function') afterFn();
       else switchView('home');
     }, true);
@@ -772,20 +828,18 @@
       const j = await api('topshirish', { token: ex.token, answers: ex.answers, switches: ex.switches });
       localStorage.removeItem(KEYS.session);
       $('appModal').classList.remove('open');
-      const details = ex.list.map((q, i) => ({
-        ...q,
-        userAns: ex.answers[i],
-        isSkipped: ex.answers[i] === undefined,
-        isCorrect: Boolean(j.flags[i]),
-        isFlagged: ex.flagged.has(i)
-      }));
-      state.lastResult = { ...j.record, details };
+      state.lastResult = j.record;
       state.totals.submitted++;
       renderAll();
       renderResultView(state.lastResult);
       switchView('result');
     } catch (e) {
-      showModal('⚠️', 'Natija yuborilmadi', esc(e.message), finishExam, true, { okText: 'Qayta yuboriş' });
+      if (e.kod) { // server qatʼiy rad etdi: qayta yuborişdan foyda yöq
+        localStorage.removeItem(KEYS.session);
+        showModal('⚠️', 'Natija qabul qilinmadi', esc(e.message));
+        return switchView('home');
+      }
+      showModal('⚠️', 'Natija yuborilmadi', `${esc(e.message)}<br>Javoblaringiz şu qurilmada saqlandi.`, finishExam, true, { okText: 'Qayta yuboriş' });
     }
   }
 
@@ -806,19 +860,24 @@
         flagged: Array.from(state.exam.flagged),
         index: state.exam.index,
         secondsLeft: state.exam.secondsLeft,
-        startTime: state.exam.startTime,
+        endAt: state.exam.endAt,
         switches: state.exam.switches
       }));
     } catch (_) {}
   }
 
+  function readSavedSession() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEYS.session) || 'null');
+      return s && s.token && s.endAt && s.list?.length ? s : null;
+    } catch (_) { return null; }
+  }
+
   function checkSavedSession() {
     try {
-      const raw = localStorage.getItem(KEYS.session);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (!saved || !saved.token || !saved.list?.length) return;
-      showModal('🔄', 'Tugallanmagan test topildi', `${saved.teacher} (${saved.subject}) uçun davom etayotgan diagnostika mavjud. Davom ettirasizmi?`, () => {
+      const saved = readSavedSession();
+      if (!saved) return;
+      showModal('🔄', 'Tugallanmagan test topildi', `${esc(saved.teacher)} (${esc(saved.subject)}) uçun davom etayotgan diagnostika mavjud. Davom ettirasizmi?`, () => {
         state.exam = {
           ...saved,
           active: true,
@@ -850,63 +909,52 @@
     $('resTime').textContent = r.timeText;
 
     let verdict = '';
-    if (r.percent >= 80) verdict = 'Yuqori daraja. Asosiy mavzular yaxşi özlaştiriilgan.';
+    if (r.percent >= 80) verdict = 'Yuqori daraja. Asosiy mavzular yaxşi özlaştirilgan.';
     else if (r.percent >= 60) verdict = 'Qoniqarli daraja. Pastdagi sust mavzular böyiça qöşimça tayyorgarlik tavsiya etiladi.';
     else verdict = 'Diqqat talab etiladi. Quyidagi qizil belgilangan mavzular böyiça maqsadli darslar zarur.';
     $('resVerdict').textContent = verdict;
 
-    state.reviewFilter = 'all';
-    document.querySelectorAll('[data-review-filter]').forEach((b) => b.classList.toggle('active', b.dataset.reviewFilter === 'all'));
-    renderReviewList();
+    $('resTopics').innerHTML = topicListHtml(r.topics || []);
   }
 
-  function renderReviewList() {
-    const r = state.lastResult;
-    if (!r) return;
-    const letters = ['A', 'B', 'C', 'D'];
-    const items = r.details.filter((d) => {
-      if (state.reviewFilter === 'wrong') return !d.isCorrect;
-      if (state.reviewFilter === 'flagged') return d.isFlagged;
-      return true;
-    });
-    if (!items.length) {
-      $('reviewList').innerHTML = '<div class="empty-state">Tanlangan filtr böyiça savol yöq.</div>';
-      return;
-    }
-    $('reviewList').innerHTML = items.map((d, i) => {
-      const statusHtml = d.isSkipped
-        ? '<span style="color:var(--warn);font-weight:700;">⚠️ Javob berilmagan</span>'
-        : d.isCorrect
-          ? '<span style="color:var(--ok);font-weight:700;">✅ Töğri</span>'
-          : '<span style="color:var(--bad);font-weight:700;">❌ Xato</span>';
-      const imgsHtml = Array.isArray(d.images) && d.images.length
-        ? `<div class="q-images">${d.images.map((src) => `<img src="${esc(src)}" alt="Savol rasmi" class="q-image" loading="lazy">`).join('')}</div>`
-        : '';
+  function topicListHtml(rows) {
+    return `<div class="topic-list">${rows.map((t) => {
+      const cls = t.percent < 60 ? 'weak' : t.percent < 80 ? 'mid' : 'good';
+      const label = t.percent < 60 ? 'Sust' : t.percent < 80 ? 'Örta' : 'Yaxşi';
       return `
-      <div class="review-item ${d.isCorrect ? 'is-correct' : 'is-wrong'}">
-        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-          <strong style="font-size:0.86rem;">${i + 1}. ${esc(d.question)}</strong>
-          <span class="q-topic-pill">${esc(d.topic)}</span>
+        <div class="topic-row">
+          <div class="topic-name">
+            ${esc(t.topic)}
+            ${t.subject ? `<div style="font-size:0.72rem;font-weight:500;color:var(--muted);">${esc(t.subject)}</div>` : ''}
+          </div>
+          <div class="topic-bar-track"><div class="topic-bar-fill ${cls}" style="width:${t.percent}%"></div></div>
+          <div class="topic-score">${t.correct}/${t.total} (${t.percent}%)</div>
+          <span class="status-tag ${cls}">${label}</span>
         </div>
-        ${imgsHtml}
-        <div style="font-size:0.82rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <span>Sizning javobingiz: <b>${d.isSkipped ? 'Javob berilmagan' : letters[d.userAns] + ') ' + esc(d.options[d.userAns])}</b></span>
-          <span>${statusHtml}</span>
-        </div>
-      </div>
-    `;
-    }).join('');
-    renderMath($('reviewList'));
+      `;
+    }).join('')}</div>`;
   }
 
   // ---------- MONITORING ----------
+  // Tanlangan davrda har pedagog va fan uçun bitta natija: eng pasti
+  const resKey = (r) => [r.school, r.subject, r.name].map((x) => String(x || '').trim().toLowerCase()).join('|');
+  function lowestResults(week) {
+    const map = new Map();
+    state.results.forEach((r) => {
+      if (week && weekOf(getResultTime(r)) !== Number(week)) return;
+      const k = resKey(r), old = map.get(k);
+      if (!old || r.percent < old.percent) map.set(k, r);
+    });
+    return Array.from(map.values());
+  }
+
   function renderMonitoring() {
     const q = ($('monSearch').value || '').toLowerCase().trim();
     const school = $('monSchool').value;
     const subject = $('monSubject').value;
     const status = $('monStatus').value;
 
-    const filtered = state.results.filter((r) => {
+    const filtered = lowestResults($('monWeek').value).filter((r) => {
       if (q && !(r.name || '').toLowerCase().includes(q)) return false;
       if (school && r.school !== school) return false;
       if (subject && r.subject !== subject) return false;
@@ -921,15 +969,16 @@
     $('monHigh').textContent = String(filtered.filter((r) => r.percent >= 60).length);
     $('monLow').textContent = String(filtered.filter((r) => r.percent < 60).length);
 
+    renderTopicsMatrix(filtered);
     if (!filtered.length) {
-      $('monitoringBody').innerHTML = '<tr><td colspan="9" class="empty-state">Hozirça natijalar mavjud emas.</td></tr>';
+      $('monitoringBody').innerHTML = '<tr><td colspan="9" class="empty-state">Tanlangan davr va filtr böyiça natija yöq.</td></tr>';
       return;
     }
 
     // Öqituvçilar kesimida ösiş dinamikasi (xronologik tartibda)
     const historyMap = new Map();
     state.results.forEach((r) => {
-      const k = `${r.school}|${r.subject}|${r.name}`;
+      const k = resKey(r);
       if (!historyMap.has(k)) historyMap.set(k, []);
       historyMap.get(k).push(r);
     });
@@ -937,7 +986,7 @@
 
     $('monitoringBody').innerHTML = filtered.map((r, idx) => {
       const cls = r.percent < 60 ? 'weak' : r.percent < 80 ? 'mid' : 'good';
-      const hist = historyMap.get(`${r.school}|${r.subject}|${r.name}`) || [];
+      const hist = historyMap.get(resKey(r)) || [];
       let dynHtml = '';
       if (hist.length >= 2) {
         const chain = hist.map((h) => `${String(h.percent).replace('.', ',')}%`).join(' → ');
@@ -971,12 +1020,12 @@
     if (!target) return;
 
     const allAttempts = state.results
-      .filter((r) => r.name === target.name && r.school === target.school && r.subject === target.subject)
+      .filter((r) => resKey(r) === resKey(target))
       .sort((a, b) => getResultTime(a) - getResultTime(b));
 
     let dynamicsBanner = '';
     if (allAttempts.length >= 2) {
-      const chain = allAttempts.map((a, i) => `${i + 1}-hafta: <b>${String(a.percent).replace('.', ',')}%</b>`).join(' → ');
+      const chain = allAttempts.map((a, i) => `${i + 1}-uriniş: <b>${String(a.percent).replace('.', ',')}%</b>`).join(' → ');
       const diff = Math.round((allAttempts[allAttempts.length - 1].percent - allAttempts[0].percent) * 10) / 10;
       const diffStr = diff > 0 ? `+${String(diff).replace('.', ',')}%` : `${String(diff).replace('.', ',')}%`;
       const diffCol = diff >= 0 ? 'var(--ok)' : 'var(--bad)';
@@ -1000,7 +1049,7 @@
 
       const attemptsRows = allAttempts.map((a, i) => `
         <tr>
-          <td>${i + 1}-urinış</td>
+          <td>${i + 1}-uriniş</td>
           <td>${esc(a.date || '—')}</td>
           <td><b>${a.correct} / ${a.total}</b></td>
           <td><b>${String(a.percent).replace('.', ',')}%</b></td>
@@ -1026,7 +1075,7 @@
               </tr>
             `;
           }).join('')
-        : '<tr><td colspan="4" class="empty-state">Mavzular kesimidagi tafsilotlar bu urinış uçun yozilmagan.</td></tr>';
+        : '<tr><td colspan="4" class="empty-state">Mavzular kesimidagi tafsilotlar bu uriniş uçun yozilmagan.</td></tr>';
 
       $('tdBody').innerHTML = `
         ${dynamicsBanner}
@@ -1097,12 +1146,8 @@
     const q = ($('davSearch')?.value || '').toLowerCase().trim();
     const sortMode = $('davSort')?.value || 'name';
 
-    // Map submitted results by school|name
-    const submittedMap = new Map();
-    state.results.forEach((r) => {
-      const key = `${(r.school || '').trim()}|${(r.name || '').trim().toLowerCase()}`;
-      if (!submittedMap.has(key)) submittedMap.set(key, r);
-    });
+    // Maktab, fan va F.I.Ş. böyiça soliştiriladi: ikki fanli pedagogning har fani alohida
+    const submittedMap = new Map(lowestResults($('davWeek').value).map((r) => [resKey(r), r]));
 
     const filteredTeachers = state.teachers.filter((t) =>
       tab === 'mtt' ? isMttName(t.school) : !isMttName(t.school)
@@ -1117,8 +1162,7 @@
     let rows = Array.from(bySchool.entries()).map(([school, list]) => {
       let done = 0;
       const details = list.map((t) => {
-        const key = `${(t.school || '').trim()}|${(t.name || '').trim().toLowerCase()}`;
-        const sub = submittedMap.get(key) || null;
+        const sub = submittedMap.get(resKey(t)) || null;
         if (sub) done++;
         return { ...t, submission: sub };
       });
@@ -1220,7 +1264,7 @@
           <thead>
             <tr>
               <th>№</th>
-              <th>F.I.Sh.</th>
+              <th>F.I.Ş.</th>
               <th>Fan / Lavozim</th>
               <th style="text-align:center;">Ball</th>
               <th style="text-align:center;">Holati</th>
@@ -1234,108 +1278,22 @@
   }
 
   // ---------- TOPICS MATRIX ----------
-  function renderTopicsMatrix() {
-    const subFilter = $('topicSubjectFilter').value;
+  function renderTopicsMatrix(results) {
     const agg = new Map();
-    state.results.forEach((r) => {
-      if (subFilter && r.subject !== subFilter) return;
-      (r.topics || []).forEach((t) => {
-        const key = `${r.subject}||${t.topic}`;
-        if (!agg.has(key)) agg.set(key, { subject: r.subject, topic: t.topic, correct: 0, total: 0 });
-        const a = agg.get(key);
-        a.correct += t.correct;
-        a.total += t.total;
-      });
-    });
-
+    results.forEach((r) => (r.topics || []).forEach((t) => {
+      const key = `${r.subject}||${t.topic}`;
+      if (!agg.has(key)) agg.set(key, { subject: r.subject, topic: t.topic, correct: 0, total: 0 });
+      const a = agg.get(key);
+      a.correct += t.correct;
+      a.total += t.total;
+    }));
     const rows = Array.from(agg.values())
       .map((a) => ({ ...a, percent: a.total ? Math.round((a.correct / a.total) * 100) : 0 }))
       .sort((a, b) => a.percent - b.percent || b.total - a.total);
-
-    if (!rows.length) {
-      $('topicsMatrixContainer').innerHTML = '<div class="empty-state">Hozirça mavzular kesimida natijalar yiğilmagan. Birinçi diagnostika topşirilgandan söng uşbu jadval avtomatik töldiriladi.</div>';
-      return;
-    }
-
-    $('topicsMatrixContainer').innerHTML = `<div class="topic-list">${rows.map((t) => {
-      const cls = t.percent < 60 ? 'weak' : t.percent < 80 ? 'mid' : 'good';
-      const label = t.percent < 60 ? 'Sust' : t.percent < 80 ? 'Örta' : 'Yaxşi';
-      return `
-        <div class="topic-row">
-          <div class="topic-name">
-            ${esc(t.topic)}
-            <div style="font-size:0.72rem;font-weight:500;color:var(--muted);">${esc(t.subject)}</div>
-          </div>
-          <div class="topic-bar-track"><div class="topic-bar-fill ${cls}" style="width:${t.percent}%"></div></div>
-          <div class="topic-score">${t.correct}/${t.total} (${t.percent}%)</div>
-          <span class="status-tag ${cls}">${label}</span>
-        </div>
-      `;
-    }).join('')}</div>`;
-  }
-
-  // ---------- CSV EXPORT ----------
-  function downloadCsv(filename, rows) {
-    const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
-
-  function exportCurrentResultCsv() {
-    const r = state.lastResult;
-    if (!r) return;
-    const rows = [['Mavzu', 'Töğri', 'Jami', 'Foiz (%)']];
-    r.topics.forEach((t) => rows.push([t.topic, t.correct, t.total, t.percent]));
-    downloadCsv(`diagnostika_${r.subject}_${r.name}.csv`, rows);
-  }
-
-  function downloadJson(filename, data) {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
-
-  function exportCurrentResultJson() {
-    const r = state.lastResult;
-    if (!r) return;
-    downloadJson(`natija_${r.subject}_${r.name}.json`, {
-      id: r.id,
-      date: r.date,
-      school: r.school,
-      subject: r.subject,
-      name: r.name,
-      correct: r.correct,
-      total: r.total,
-      percent: r.percent,
-      timeText: r.timeText,
-      switches: r.switches,
-      weakTopics: r.weakTopics,
-      topics: r.topics,
-      answers: (r.details || []).map((d) => ({
-        id: d.id,
-        topic: d.topic,
-        userAns: d.userAns ?? null,
-        correct: d.correct,
-        isCorrect: d.isCorrect
-      }))
-    });
-  }
-
-  function exportMonitoringJson() {
-    downloadJson('natijalar.json', state.results);
-  }
-
-  function exportMonitoringCsv() {
-    const rows = [['F.I.Sh.', 'Maktab', 'Fan', 'Töğri', 'Jami', 'Foiz (%)', 'Eng sust mavzular', 'Vaqt', 'Sana']];
-    state.results.forEach((r) => rows.push([r.name, r.school, r.subject, r.correct, r.total, r.percent, (r.weakTopics || []).join('; '), r.timeText, r.date]));
-    downloadCsv('attestatsiya_monitoring.csv', rows);
+    $('topicsMatrixSub').textContent = `${$('monSchool').value || 'Barça maktablar'} · ${$('monSubject').value || 'barça fanlar'} · ${rows.length} ta mavzu, eng sustidan boşlab`;
+    $('topicsMatrixContainer').innerHTML = rows.length
+      ? topicListHtml(rows)
+      : '<div class="empty-state">Tanlangan davr va filtr böyiça mavzular natijasi yöq.</div>';
   }
 
   // ---------- MODAL ----------
@@ -1367,19 +1325,14 @@
     return Number.isFinite(parsed) ? parsed : 0;
   }
 
-  function getWeekKey(input) {
-    let d;
-    if (input instanceof Date) {
-      d = new Date(input.getTime());
-    } else if (input && typeof input === 'object') {
-      const ms = getResultTime(input);
-      d = ms ? new Date(ms) : null;
-    }
-    if (!d || isNaN(d.getTime())) return '';
-    const day = (d.getDay() + 6) % 7;
-    d.setHours(0, 0, 0, 0);
-    d.setDate(d.getDate() - day);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  // Hafta raqami (duşanbadan, Toşkent vaqti) — serverdagi hafta_ bilan bir xil hisob
+  function weekOf(ms) {
+    return ms ? Math.floor((Math.floor((ms + 18000000) / 86400000) + 3) / 7) : 0;
+  }
+  function weekLabel(w) {
+    const f = (day) => { const d = new Date(day * 86400000); return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+    const mon = w * 7 - 3;
+    return `${f(mon)} – ${f(mon + 6)}.${new Date((mon + 6) * 86400000).getUTCFullYear()}`;
   }
 
   function renderMath(el) {

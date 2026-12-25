@@ -1,508 +1,115 @@
 [
   {
     "subject": "Biologiya",
-    "slug": "biologiya",
-    "count": 40,
-    "topicsCount": 9,
-    "sessions": {
-      "7": 4,
-      "9": 4,
-      "1": 11,
-      "10": 3,
-      "11": 9,
-      "12": 2,
-      "8": 4,
-      "5": 3
-    },
+    "count": 210,
+    "topicsCount": 39,
     "topics": [
       {
         "topic": "Biologiya (2026 spetsifikatsiya)",
-        "count": 30
+        "count": 138
+      },
+      {
+        "topic": "2. Hujayra biologiyasi va molekulyar asoslar",
+        "count": 29
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 3
+      },
+      {
+        "topic": "5. Ekosistema, biosfera va ekologik qonuniyatlar",
+        "count": 2
+      },
+      {
+        "topic": "Tiriklikning tuziliş darajalari",
+        "count": 2
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 2
       },
       {
         "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
         "count": 2
       },
       {
-        "topic": "2. Hujayra biologiyasi va molekulyar asoslar",
-        "count": 2
-      },
-      {
-        "topic": "Umurtqali hayvonlar zoologiyasi",
+        "topic": "Genetika",
         "count": 1
       },
       {
-        "topic": "Oziq zanjiri va trofik darajalar",
+        "topic": "1. Biologiya fani asoslari va tiriklikning xilma-xilligi",
         "count": 1
       },
       {
-        "topic": "2-mavzu: 'Kelajak soatlari' samaradorligini oşirişda pedagogning roli",
+        "topic": "DNK va axborot oqimi",
         "count": 1
       },
       {
-        "topic": "Pedagogika va didaktika asoslari",
-        "count": 1
-      },
-      {
-        "topic": "Ayiriş tizimi",
+        "topic": "Mitoz va meyoz",
         "count": 1
       },
       {
         "topic": "Energiya almaşinuvi jarayonlari",
         "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Boshlang'ich ta'lim",
-    "slug": "boshlang_ich_ta_lim",
-    "count": 40,
-    "topicsCount": 15,
-    "sessions": {
-      "6": 8,
-      "12": 5,
-      "5": 6,
-      "8": 4,
-      "11": 1,
-      "9": 3,
-      "7": 6,
-      "1": 2,
-      "10": 1,
-      "4": 4
-    },
-    "topics": [
-      {
-        "topic": "Boshlang'ich ta'lim (2026 spetsifikatsiya)",
-        "count": 21
       },
       {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 4
-      },
-      {
-        "topic": "2-mavzu: «Kelajak soatlari» samaradorligini oşirişda pedagogning roli",
-        "count": 2
-      },
-      {
-        "topic": "1. Boşlanğiç sinflarda ona tili, öqiş savodxonligi va metodika",
-        "count": 2
-      },
-      {
-        "topic": "Matematika: Matnli masala",
+        "topic": "Tayanç-harakat tizimi",
         "count": 1
       },
       {
-        "topic": "Matematika: Sonlarni yaxlitlaş",
+        "topic": "Modda va energiya oqimi qonuniyatlari",
         "count": 1
       },
       {
-        "topic": "Tabiiy fanlar: Ösimliklarning oziqlanişi",
+        "topic": "Biologik metodlar va xulosalar",
         "count": 1
       },
       {
-        "topic": "Matematika: Böliş amali",
+        "topic": "Köpayiş va individual rivojlaniş",
         "count": 1
       },
       {
-        "topic": "KRS 12-mavzu: Öqib tuşunişni örgatişning beşta didaktik tamoyili asosida öqiş savodxonligini rivojlantiriş",
+        "topic": "Organik va anorganik moddalar",
         "count": 1
       },
       {
-        "topic": "Ona tili: Böğin",
+        "topic": "Qon aylaniş va nafas oliş",
         "count": 1
       },
       {
-        "topic": "Ona tili: Gapning boş bölaklari",
+        "topic": "Organizmlarning moslaniş belgilari",
         "count": 1
       },
       {
-        "topic": "Öqiş savodxonligi: Maqollar",
+        "topic": "Hujayra organoidlari",
         "count": 1
       },
       {
-        "topic": "2. Boşlanğiç sinflarda matematika va öqitiş metodikasi",
+        "topic": "Irsiyat, özgaruvçanlik va seleksiya",
         "count": 1
       },
       {
-        "topic": "Ona tili",
+        "topic": "Özlaştirişni baholaş va qayta aloqa",
         "count": 1
       },
       {
-        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "English",
-    "slug": "english",
-    "count": 40,
-    "topicsCount": 8,
-    "sessions": {
-      "7": 3,
-      "5": 3,
-      "10": 4,
-      "8": 4,
-      "11": 4,
-      "6": 6,
-      "1": 3,
-      "9": 6,
-      "4": 5,
-      "12": 2
-    },
-    "topics": [
-      {
-        "topic": "English (2026 spetsifikatsiya)",
-        "count": 23
-      },
-      {
-        "topic": "2. Til sohalarining qöllanilişi (Grammatika va leksika)",
-        "count": 10
-      },
-      {
-        "topic": "Tenses (verb tenses)",
-        "count": 2
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "topic": "Taʼlim samaradorligini taʼminlaş",
         "count": 1
       },
       {
-        "topic": "11-class Engliş. Gerund vs Infinitive",
+        "topic": "Xavfsiz rivojlantiruvçi taʼlim muhiti",
         "count": 1
       },
       {
-        "topic": "KRS 12-mavzu: Sunʼiy intellekt yordamida öquv materiallari va baholaş instrumentlarini yaratişning samarali usullari",
-        "count": 1
-      },
-      {
-        "topic": "11-class Engliş. Phrasal verbs",
-        "count": 1
-      },
-      {
-        "topic": "2-mavzu: 'Kelajak soatlari' samaradorligini oşirişda pedagogning roli",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Fizika",
-    "slug": "fizika",
-    "count": 40,
-    "topicsCount": 16,
-    "sessions": {
-      "1": 7,
-      "6": 6,
-      "8": 2,
-      "4": 2,
-      "11": 6,
-      "5": 8,
-      "12": 5,
-      "9": 2,
-      "7": 2
-    },
-    "topics": [
-      {
-        "topic": "Fizika (2026 spetsifikatsiya)",
-        "count": 19
-      },
-      {
-        "topic": "1. Mexanika (kinematika, dinamika, saqlaniş qonunlari)",
-        "count": 7
-      },
-      {
-        "topic": "Temperatura va issiqlik miqdori",
-        "count": 1
-      },
-      {
-        "topic": "4. Optika, atom va yadro fizikasi",
-        "count": 1
-      },
-      {
-        "topic": "Fizika: Yadro fizikasi",
-        "count": 1
-      },
-      {
-        "topic": "Mexanika: Nyutonning ikkinçi qonuni",
-        "count": 1
-      },
-      {
-        "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
-        "count": 1
-      },
-      {
-        "topic": "1-mavzu: Ijtimoiy-hissiy taʼlim (SEL) asosida pedagogning kasbiy barqarorligi",
-        "count": 1
-      },
-      {
-        "topic": "Özgarmas tok (Om qonuni, elektr zanjiri)",
-        "count": 1
-      },
-      {
-        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 1
-      },
-      {
-        "topic": "Elektrodinamika: Zanjir qismi uçun Om qonuni",
-        "count": 1
-      },
-      {
-        "topic": "Atom va yadro fizikasi: Radioaktiv yemiriliş qonuni",
-        "count": 1
-      },
-      {
-        "topic": "Elektrodinamika: Qarşiliklarni ulaş",
-        "count": 1
-      },
-      {
-        "topic": "Izojarayonlar va pV-diagramma",
+        "topic": "Fanni öqitiş metodikasi",
         "count": 1
       },
       {
         "topic": "Pedagogika tamoyillari",
         "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Fransuz tili",
-    "slug": "fransuz_tili",
-    "count": 40,
-    "topicsCount": 9,
-    "sessions": {
-      "7": 6,
-      "10": 8,
-      "11": 7,
-      "6": 4,
-      "8": 4,
-      "5": 3,
-      "12": 3,
-      "4": 3,
-      "9": 2
-    },
-    "topics": [
-      {
-        "topic": "Fransuz tili (2026 spetsifikatsiya)",
-        "count": 24
       },
       {
-        "topic": "2. Til sohalarining qöllanilişi (Grammatika va leksika)",
-        "count": 7
-      },
-      {
-        "topic": "KRS 10-mavzu: FLE darslarida grammatika va luğatni gamifikatsiya asosida öqitiş",
-        "count": 3
-      },
-      {
-        "topic": "KRS 11-mavzu: Reseptiv til könikmalarini rivojlantirişning zamonaviy yondaşuvlari (DELF scolaire)",
-        "count": 1
-      },
-      {
-        "topic": "KRS 12-mavzu: Öquvçilarda produktiv til könikmalarni rivojlantirişning pedagogik texnologiyalari",
-        "count": 1
-      },
-      {
-        "topic": "Dalillarga asoslangan dars rejalaştiriş",
-        "count": 1
-      },
-      {
-        "topic": "Fransuz tili: Sifatlarning moslaşuvi",
-        "count": 1
-      },
-      {
-        "topic": "KRS 9-mavzu: Til kompetensiyalarini rivojlantiruvçi faoliyatlar",
-        "count": 1
-      },
-      {
-        "topic": "FLE: Tinglab tuşuniş strategiyalari",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Geografiya",
-    "slug": "geografiya",
-    "count": 40,
-    "topicsCount": 11,
-    "sessions": {
-      "10": 4,
-      "4": 3,
-      "1": 3,
-      "12": 5,
-      "9": 3,
-      "11": 7,
-      "8": 2,
-      "6": 7,
-      "7": 2,
-      "5": 4
-    },
-    "topics": [
-      {
-        "topic": "Geografiya (2026 spetsifikatsiya)",
-        "count": 24
-      },
-      {
-        "topic": "1. Geografiyaning boşlanğiç va umumiy asoslari",
-        "count": 5
-      },
-      {
-        "topic": "Vazirlik BMBA Attestatsiya 2026. Geografiya böyiça namunaviy test",
-        "count": 3
-      },
-      {
-        "topic": "Litosfera va relyef (toğ jinslari, geomorfologiya)",
-        "count": 1
-      },
-      {
-        "topic": "Jahon tabiiy resurslari",
-        "count": 1
-      },
-      {
-        "topic": "2. Materiklar va okeanlar tabiiy geografiyasi",
-        "count": 1
-      },
-      {
-        "topic": "Jahon siyosiy xaritasi",
-        "count": 1
-      },
-      {
-        "topic": "Atmosfera va iqlim",
-        "count": 1
-      },
-      {
-        "topic": "2-mavzu: 'Kelajak soatlari' samaradorligini oşirişda pedagogning roli",
-        "count": 1
-      },
-      {
-        "topic": "Geografiya: Xorazm vohasi",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Huquq",
-    "slug": "huquq",
-    "count": 40,
-    "topicsCount": 8,
-    "sessions": {
-      "4": 6,
-      "12": 6,
-      "11": 10,
-      "5": 4,
-      "6": 3,
-      "8": 2,
-      "10": 5,
-      "9": 1,
-      "1": 1,
-      "7": 2
-    },
-    "topics": [
-      {
-        "topic": "Huquq (2026 spetsifikatsiya)",
-        "count": 27
-      },
-      {
-        "topic": "1. Davlat va huquq nazariyasi hamda tarmoq huquqlari",
-        "count": 5
-      },
-      {
-        "topic": "1-mavzu: Ijtimoiy-hissiy taʼlim (SEL) asosida pedagogning kasbiy barqarorligi",
-        "count": 2
-      },
-      {
-        "topic": "2. Konstitutsiyaviy huquq asoslari",
-        "count": 2
-      },
-      {
-        "topic": "Konstitutsiyaviy huquq: Fuqarolik huquqi",
-        "count": 1
-      },
-      {
-        "topic": "Davlat va huquq asoslari: Ombudsman instituti",
-        "count": 1
-      },
-      {
-        "topic": "Davlat va huquq asoslari: Mehnat kodeksi",
-        "count": 1
-      },
-      {
-        "topic": "Huquq asoslari: Aybsizlik prezumpsiyasi",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Informatika",
-    "slug": "informatika",
-    "count": 40,
-    "topicsCount": 14,
-    "sessions": {
-      "1": 4,
-      "11": 9,
-      "8": 5,
-      "6": 6,
-      "4": 2,
-      "5": 4,
-      "12": 4,
-      "9": 1,
-      "10": 3,
-      "7": 2
-    },
-    "topics": [
-      {
-        "topic": "Informatika (2026 spetsifikatsiya)",
-        "count": 21
-      },
-      {
-        "topic": "1. Axborot va raqamli savodxonlik asoslari",
-        "count": 4
-      },
-      {
-        "topic": "3. Mantiqiy fikrlaş, algoritmlaş va dasturlaş",
-        "count": 3
-      },
-      {
-        "topic": "Algoritmlar",
-        "count": 2
-      },
-      {
-        "topic": "Pedagogika tamoyillari",
-        "count": 1
-      },
-      {
-        "topic": "OOP",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 1
-      },
-      {
-        "topic": "KRS 12-mavzu: Informatika fanini öqitişda universal dizayn (UDL) tamoyillari asosida inklyuziv taʼlimni taşkil etiş",
-        "count": 1
-      },
-      {
-        "topic": "Informatika: Ikki ölçovli massivlar va röyxat metodlari",
-        "count": 1
-      },
-      {
-        "topic": "Operatsion tizim va tizimli dasturlar",
-        "count": 1
-      },
-      {
-        "topic": "4. Kompyuter tarmoqlari, web va kiberxavfsizlik",
-        "count": 1
-      },
-      {
-        "topic": "2. Kompyuter tizimlari va dasturiy muhit",
+        "topic": "Raqamli savodxonlik va sunʼiy intellekt",
         "count": 1
       },
       {
@@ -510,54 +117,1166 @@
         "count": 1
       },
       {
-        "topic": "Informatika: Kriptografiya",
+        "topic": "Ekologiya: Trofik zanjir",
+        "count": 1
+      },
+      {
+        "topic": "Ekologiya: Biosfera",
+        "count": 1
+      },
+      {
+        "topic": "Biotexnologiya: Hujayra muhandisligi",
+        "count": 1
+      },
+      {
+        "topic": "Seleksiya: Özbekiston yutuqlari",
+        "count": 1
+      },
+      {
+        "topic": "Ekologiya: Qizil kitob",
+        "count": 1
+      },
+      {
+        "topic": "Evolutsiya: Gomologik va analogik organlar",
+        "count": 1
+      },
+      {
+        "topic": "Genetika: Digibrid çatiştiriş",
+        "count": 1
+      },
+      {
+        "topic": "Molekulyar genetika: Transkripsiya",
+        "count": 1
+      },
+      {
+        "topic": "Biogeotsenologiya: Biosfera taʼlimoti",
+        "count": 1
+      },
+      {
+        "topic": "Bakteriyalar, viruslar va zamburuğlar",
+        "count": 1
+      },
+      {
+        "topic": "Molekulyar biologiya (oqsil, DNK, RNK, fermentlar)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Boşlanğiç taʼlim",
+    "count": 164,
+    "topicsCount": 39,
+    "topics": [
+      {
+        "topic": "Boşlanğiç taʼlim (2026 spetsifikatsiya)",
+        "count": 93
+      },
+      {
+        "topic": "2. Boşlanğiç sinflarda matematika va öqitiş metodikasi",
+        "count": 10
+      },
+      {
+        "topic": "1. Boşlanğiç sinflarda ona tili, öqiş savodxonligi va metodika",
+        "count": 10
+      },
+      {
+        "topic": "KRS 7-mavzu: Topşiriqlar konstruktori va xatolar tahlili",
+        "count": 6
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 4
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 3
+      },
+      {
+        "topic": "2-mavzu: «Kelajak soatlari» samaradorligini oşirişda pedagogning roli",
+        "count": 3
+      },
+      {
+        "topic": "KRS 12-mavzu: Öqib tuşunişni örgatişning beşta didaktik tamoyili asosida öqiş savodxonligini rivojlantiriş",
+        "count": 3
+      },
+      {
+        "topic": "3. Tabiiy fanlar va tarbiya metodikasi",
+        "count": 2
+      },
+      {
+        "topic": "Matematika",
+        "count": 1
+      },
+      {
+        "topic": "Tabiiy fanlar: Suvning tabiatda aylanişi",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Böliniş",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Matnli masala",
+        "count": 1
+      },
+      {
+        "topic": "Öqiş savodxonligi. PIRLS xalqaro tadqiqoti",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Harakatga doir masala",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Söz birikmasi",
+        "count": 1
+      },
+      {
+        "topic": "Tabiiy fanlar: Odam organizmi",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Söz tarkibi (Asos va qöşimça)",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Qoldiqli böliş",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Sifat",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Vaqt ölçov birliklari",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Köpaytiriş xossalari",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Vaqt",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Tovuş va harf",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Undalma",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Undoşlar imlosi",
+        "count": 1
+      },
+      {
+        "topic": "Öqiş savodxonligi. Söz ustida işlaş",
+        "count": 1
+      },
+      {
+        "topic": "Öqiş savodxonligi. Matn tuzilişi",
+        "count": 1
+      },
+      {
+        "topic": "Tabiiy fanlar: Yerning harakati",
+        "count": 1
+      },
+      {
+        "topic": "Tabiiy fanlar: Hayvonlar",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Qöşma sözlar imlosi",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Uluşlar",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Kasrlarni taqqoslaş",
+        "count": 1
+      },
+      {
+        "topic": "Matematika: Burçaklar",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Böğinlarga ajratiş",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Kelişiklar",
+        "count": 1
+      },
+      {
+        "topic": "Öqiş savodxonligi: Matn mazmuni",
+        "count": 1
+      },
+      {
+        "topic": "Öqiş savodxonligi: Matnning asosiy fikri",
+        "count": 1
+      },
+      {
+        "topic": "Tabiiy fanlar: Yoruğlik manbalari",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Çaqiruvga qadar boşlanğiç tayyorgarlik",
+    "count": 80,
+    "topicsCount": 21,
+    "topics": [
+      {
+        "topic": "Otiş tayyorgarligi",
+        "count": 15
+      },
+      {
+        "topic": "Birinçi tibbiy yordam",
+        "count": 10
+      },
+      {
+        "topic": "Harbiy topografiya",
+        "count": 9
+      },
+      {
+        "topic": "Fuqaro muhofazasi",
+        "count": 9
+      },
+      {
+        "topic": "Saf tayyorgarligi",
+        "count": 8
+      },
+      {
+        "topic": "Taktik tayyorgarlik",
+        "count": 6
+      },
+      {
+        "topic": "Harbiy nizomlar",
+        "count": 4
+      },
+      {
+        "topic": "Harbiy qonunçilik",
+        "count": 3
+      },
+      {
+        "topic": "Harbiy unvonlar",
+        "count": 3
+      },
+      {
+        "topic": "Harbiy-vatanparvarlik",
+        "count": 2
+      },
+      {
+        "topic": "Özbekiston harbiy doktrinasi",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Meʼyoriy asoslar",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Etika va masʼuliyat",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Raqamli kompetentlik",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Differensial taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Inklyuziv taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Formativ baholaş",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Kasbiy rivojlaniş",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Motivatsiya",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Xavfsiz muhit",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "English",
+    "count": 174,
+    "topicsCount": 20,
+    "topics": [
+      {
+        "topic": "English (2026 spetsifikatsiya)",
+        "count": 109
+      },
+      {
+        "topic": "2. Til sohalarining qöllanilişi (Grammatika va leksika)",
+        "count": 28
+      },
+      {
+        "topic": "Tenses (verb tenses)",
+        "count": 12
+      },
+      {
+        "topic": "Inversion and subject–verb agreement",
+        "count": 5
+      },
+      {
+        "topic": "KRS 12-mavzu: Sunʼiy intellekt yordamida öquv materiallari va baholaş instrumentlarini yaratişning samarali usullari",
+        "count": 4
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 2
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 1
+      },
+      {
+        "topic": "11-class English. Third Conditional",
+        "count": 1
+      },
+      {
+        "topic": "11-class English. Vocabulary in context",
+        "count": 1
+      },
+      {
+        "topic": "11-class English. Inversion",
+        "count": 1
+      },
+      {
+        "topic": "10-11-grade Grammar. Third Conditional",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Reported Speech",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Inversion after negative adverbs",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Mixed Conditionals",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Vocabulary. Idiomatic expressions",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Subjunctive Mood",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Participle clauses",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Advanced modal verbs (must have done)",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Grammar. Cleft sentences",
+        "count": 1
+      },
+      {
+        "topic": "11-grade Vocabulary. Collocations and academic words",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Fizika",
+    "count": 196,
+    "topicsCount": 56,
+    "topics": [
+      {
+        "topic": "Fizika (2026 spetsifikatsiya)",
+        "count": 111
+      },
+      {
+        "topic": "1. Mexanika (kinematika, dinamika, saqlaniş qonunlari)",
+        "count": 20
+      },
+      {
+        "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
+        "count": 4
+      },
+      {
+        "topic": "KRS 7-mavzu: Tadqiqotçilik könikmalari",
+        "count": 4
+      },
+      {
+        "topic": "3. Elektromagnetizm va elektr toki",
+        "count": 3
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 2
+      },
+      {
+        "topic": "2. Molekulyar fizika va termodinamika",
+        "count": 2
+      },
+      {
+        "topic": "Statika, bosim va gidrostatika (Arximed, suyuqlik)",
+        "count": 2
+      },
+      {
+        "topic": "Kinematika",
+        "count": 1
+      },
+      {
+        "topic": "4. Optika, atom va yadro fizikasi",
+        "count": 1
+      },
+      {
+        "topic": "5. Astronomiya asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Kinematika asoslari: yöl va tezlik",
+        "count": 1
+      },
+      {
+        "topic": "Aylanma harakat, moment va muvozanat",
+        "count": 1
+      },
+      {
+        "topic": "Elektr zaryad va elektr maydon",
+        "count": 1
+      },
+      {
+        "topic": "Nyuton qonunlari va kuçlar",
+        "count": 1
+      },
+      {
+        "topic": "Prujinali va matematik mayatnik",
+        "count": 1
+      },
+      {
+        "topic": "Yupqa linzalar va optik kuç",
+        "count": 1
+      },
+      {
+        "topic": "Ideal gaz holat tenglamasi",
+        "count": 1
+      },
+      {
+        "topic": "Linza formulasi va kattalaştiriş",
+        "count": 1
+      },
+      {
+        "topic": "Mexanik tölqinlar va tezlik",
+        "count": 1
+      },
+      {
+        "topic": "Impuls va impulsning saqlanişi",
+        "count": 1
+      },
+      {
+        "topic": "Elektromagnit induksiya",
+        "count": 1
+      },
+      {
+        "topic": "Atom tuzilişi va kvant tuşunçalar",
+        "count": 1
+      },
+      {
+        "topic": "Tasvir turlari va optik vaziyatlar",
+        "count": 1
+      },
+      {
+        "topic": "Izojarayonlar va pV-diagramma",
+        "count": 1
+      },
+      {
+        "topic": "Yoruğlikning siniş qonuni",
+        "count": 1
+      },
+      {
+        "topic": "Öquv jarayonini rejalaştiriş",
+        "count": 1
+      },
+      {
+        "topic": "Xavfsiz rivojlantiruvçi taʼlim muhiti",
+        "count": 1
+      },
+      {
+        "topic": "Özlaştirişni baholaş va qayta aloqa",
+        "count": 1
+      },
+      {
+        "topic": "Taʼlimda baholaş",
+        "count": 1
+      },
+      {
+        "topic": "Fanni öqitiş metodikasi",
+        "count": 1
+      },
+      {
+        "topic": "Dars turlari va sinfni boşqariş",
+        "count": 1
+      },
+      {
+        "topic": "Raqamli savodxonlik va sunʼiy intellekt",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Kvant fizikasi. Fotoeffekt",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Foton energiyasi",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Atom tuzilişi. Rezerford tajribasi",
+        "count": 1
+      },
+      {
+        "topic": "Astronomiya: Quyoş sistemasi",
+        "count": 1
+      },
+      {
+        "topic": "Elektrodinamika: Elektromagnit induksiya (Faradey qonuni)",
+        "count": 1
+      },
+      {
+        "topic": "Kvant fizikasi: Fotoeffekt uçun Eynşteyn tenglamasi",
+        "count": 1
+      },
+      {
+        "topic": "Nisbiylik nazariyasi: Eynşteyn formulasi",
+        "count": 1
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Optika (yoruğlik, linza, nur, interferensiya)",
+        "count": 1
+      },
+      {
+        "topic": "Yadro fizikasi va radioaktivlik",
+        "count": 1
+      },
+      {
+        "topic": "Dinamika (Nyuton qonunlari, kuçlar)",
+        "count": 1
+      },
+      {
+        "topic": "Molekulyar fizika va termodinamika (gaz qonunlari, issiqlik)",
+        "count": 1
+      },
+      {
+        "topic": "Saqlaniş qonunlari (impuls, energiya, iş, quvvat)",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Butunjahon tortişiş qonuni",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Mexanik tebranişlar",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Termodinamika",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Izojarayonlar",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Elektrostatika. Kulon qonuni",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Kondensator siğimi",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Elektromagnit induksiya",
+        "count": 1
+      },
+      {
+        "topic": "Fizika: Yoruğlik tezligi",
+        "count": 1
+      },
+      {
+        "topic": "1-mavzu: Ijtimoiy-hissiy taʼlim (SEL) asosida pedagogning kasbiy barqarorligi",
+        "count": 1
+      },
+      {
+        "topic": "Mexanika: Kinetik energiya",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Fransuz tili",
+    "count": 154,
+    "topicsCount": 21,
+    "topics": [
+      {
+        "topic": "Fransuz tili (2026 spetsifikatsiya)",
+        "count": 93
+      },
+      {
+        "topic": "2. Til sohalarining qöllanilişi (Grammatika va leksika)",
+        "count": 24
+      },
+      {
+        "topic": "Pedagogik mahorat (2026 spetsifikatsiya)",
+        "count": 4
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 4
+      },
+      {
+        "topic": "KRS 12-mavzu: Öquvçilarda produktiv til könikmalarni rivojlantirişning pedagogik texnologiyalari",
+        "count": 4
+      },
+      {
+        "topic": "KRS 9-mavzu: Til kompetensiyalarini rivojlantiruvçi faoliyatlar",
+        "count": 4
+      },
+      {
+        "topic": "KRS 11-mavzu: Reseptiv til könikmalarini rivojlantirişning zamonaviy yondaşuvlari (DELF scolaire)",
+        "count": 4
+      },
+      {
+        "topic": "KRS 7-mavzu: Baholaş tamoyillari",
+        "count": 3
+      },
+      {
+        "topic": "KRS 10-mavzu: FLE darslarida grammatika va luğatni gamifikatsiya asosida öqitiş",
+        "count": 2
+      },
+      {
+        "topic": "1. Öqib tuşuniş (Reading)",
+        "count": 1
+      },
+      {
+        "topic": "Action Research va dalilga asoslangan taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili artikllari: Partitif artikli",
+        "count": 1
+      },
+      {
+        "topic": "FLE metodikasi: Kommunikativ yondaşuv",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili grammatikasi: Passé Composé",
+        "count": 1
+      },
+      {
+        "topic": "Dalillarga asoslangan taʼlim (Evidence-based teaching)",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Inkor şakli (La négation)",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Yaqin kelasi zamon (Futur Proche)",
+        "count": 1
+      },
+      {
+        "topic": "Sinf amaliyoti tadqiqoti: Maʼlumot yiğiş",
+        "count": 1
+      },
+      {
+        "topic": "FLE: Fonetika va boğlaniş (La liaison)",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: 1-guruh feʼllari",
+        "count": 1
+      },
+      {
+        "topic": "Fransuz tili: Egalik sifatlari (Adjectifs possessifs)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Geografiya",
+    "count": 172,
+    "topicsCount": 23,
+    "topics": [
+      {
+        "topic": "Geografiya (2026 spetsifikatsiya)",
+        "count": 104
+      },
+      {
+        "topic": "1. Geografiyaning boşlanğiç va umumiy asoslari",
+        "count": 23
+      },
+      {
+        "topic": "Litosfera va relyef (toğ jinslari, geomorfologiya)",
+        "count": 8
+      },
+      {
+        "topic": "Vazirlik BMBA Attestatsiya 2026. Geografiya böyiça namunaviy test",
+        "count": 6
+      },
+      {
+        "topic": "Atmosfera va iqlim",
+        "count": 4
+      },
+      {
+        "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
+        "count": 4
+      },
+      {
+        "topic": "2. Materiklar va okeanlar tabiiy geografiyasi",
+        "count": 3
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 2
+      },
+      {
+        "topic": "4. Jahon iqtisodiy-ijtimoiy geografiyasi",
+        "count": 2
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 2
+      },
+      {
+        "topic": "Geografik qobiq va Yer haqida umumiy maʼlumot",
+        "count": 2
+      },
+      {
+        "topic": "Astronomiya va Koinot",
+        "count": 1
+      },
+      {
+        "topic": "3. Örta Osiyo va Özbekiston geografiyasi",
+        "count": 1
+      },
+      {
+        "topic": "Geografiya: Globallaşuv va ekologiya",
+        "count": 1
+      },
+      {
+        "topic": "Geografiya: Xalqaro taşkilotlar",
+        "count": 1
+      },
+      {
+        "topic": "Jahon xöjaligi: Neft eksport qiluvçi mamlakatlar",
+        "count": 1
+      },
+      {
+        "topic": "Demografiya: Demografik ötiş nazariyasi",
+        "count": 1
+      },
+      {
+        "topic": "Global ekologik muammolar: Orol fojiasi",
+        "count": 1
+      },
+      {
+        "topic": "Geoinformatika: GIS texnologiyalari",
+        "count": 1
+      },
+      {
+        "topic": "Jahon iqtisodiyoti: Xalqaro integratsiya",
+        "count": 1
+      },
+      {
+        "topic": "Kartografiya va geografik koordinatalar",
+        "count": 1
+      },
+      {
+        "topic": "Tabiiy resurslar va ekologik muammolar",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tabiiy geografiyasi",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Huquq",
+    "count": 169,
+    "topicsCount": 26,
+    "topics": [
+      {
+        "topic": "Huquq (2026 spetsifikatsiya)",
+        "count": 114
+      },
+      {
+        "topic": "1. Davlat va huquq nazariyasi hamda tarmoq huquqlari",
+        "count": 20
+      },
+      {
+        "topic": "2. Konstitutsiyaviy huquq asoslari",
+        "count": 6
+      },
+      {
+        "topic": "KRS 12-mavzu: Öquvçilarda muammoga asoslangan taʼlim yondaşuvi asosida hayotiy könikmalarni şakllantirişning samarali usullari",
+        "count": 5
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 2
+      },
+      {
+        "topic": "3. Xalqaro huquq asoslari",
+        "count": 2
+      },
+      {
+        "topic": "Davlat va siyosat nazariyasi",
+        "count": 1
+      },
+      {
+        "topic": "Huquq asoslari: Miranda qoidasi",
+        "count": 1
+      },
+      {
+        "topic": "Huquq asoslari: Xabeas korpus instituti",
+        "count": 1
+      },
+      {
+        "topic": "Huquq asoslari: Jinoyat huquqi",
+        "count": 1
+      },
+      {
+        "topic": "Huquq asoslari: Konstitutsiyaning töğridan-töğri amal qilişi",
+        "count": 1
+      },
+      {
+        "topic": "Huquq asoslari: Fuqarolik holati dalolatnomalari",
+        "count": 1
+      },
+      {
+        "topic": "Huquq asoslari: Xalqaro şartnomalar ustuvorligi",
+        "count": 1
+      },
+      {
+        "topic": "Huquq asoslari: Konstitutsiyaviy odil sudlovga murojaat",
+        "count": 1
+      },
+      {
+        "topic": "Huquq asoslari: Jinoyat qonuni orqaga qaytişi",
+        "count": 1
+      },
+      {
+        "topic": "Murojaatlar töğrisidagi qonun",
+        "count": 1
+      },
+      {
+        "topic": "Davlat va huquq asoslari: Yangi tahrirdagi Konstitutsiya 1-moddasi",
+        "count": 1
+      },
+      {
+        "topic": "Davlat va huquq asoslari: Inson qadr-qimmati",
+        "count": 1
+      },
+      {
+        "topic": "Davlat va huquq asoslari: Sud tizimi",
+        "count": 1
+      },
+      {
+        "topic": "Konstitutsiyaviy huquq: Oliy Majlis palatalari",
+        "count": 1
+      },
+      {
+        "topic": "Konstitutsiyaviy huquq: BMT Deklaratsiyasi",
+        "count": 1
+      },
+      {
+        "topic": "1-mavzu: Ijtimoiy-hissiy taʼlim (SEL) asosida pedagogning kasbiy barqarorligi",
+        "count": 1
+      },
+      {
+        "topic": "Davlat va huquq asoslari: Öqituvçilar şaʼni kafolati",
+        "count": 1
+      },
+      {
+        "topic": "Davlat va huquq asoslari: Majburiy mehnat taqiqi",
+        "count": 1
+      },
+      {
+        "topic": "Davlat va huquq asoslari: Fuqarolik kodeksi şartnomalari",
+        "count": 1
+      },
+      {
+        "topic": "Davlat va huquq asoslari: Mehnat taʼtili",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Informatika",
+    "count": 196,
+    "topicsCount": 42,
+    "topics": [
+      {
+        "topic": "Informatika (2026 spetsifikatsiya)",
+        "count": 110
+      },
+      {
+        "topic": "3. Mantiqiy fikrlaş, algoritmlaş va dasturlaş",
+        "count": 15
+      },
+      {
+        "topic": "Dasturlaş asoslari",
+        "count": 11
+      },
+      {
+        "topic": "1. Axborot va raqamli savodxonlik asoslari",
+        "count": 10
+      },
+      {
+        "topic": "OOP",
+        "count": 4
+      },
+      {
+        "topic": "KRS 12-mavzu: Informatika fanini öqitişda universal dizayn (UDL) tamoyillari asosida inklyuziv taʼlimni taşkil etiş",
+        "count": 4
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 2
+      },
+      {
+        "topic": "Informatika, axborot va maʼlumot tuşunçalari",
+        "count": 2
+      },
+      {
+        "topic": "Sonlarni sanoq sistemalari orasida ötkaziş",
+        "count": 2
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 2
+      },
+      {
+        "topic": "Axborot va kompyuter asoslari",
+        "count": 2
+      },
+      {
+        "topic": "Algoritmlar",
+        "count": 2
+      },
+      {
+        "topic": "2. Kompyuter tizimlari va dasturiy muhit",
+        "count": 1
+      },
+      {
+        "topic": "4. Kompyuter tarmoqlari, web va kiberxavfsizlik",
+        "count": 1
+      },
+      {
+        "topic": "MS Word bilan hujjatlar yaratiş",
+        "count": 1
+      },
+      {
+        "topic": "Rostlik jadvali va mantiqiy xulosalar",
+        "count": 1
+      },
+      {
+        "topic": "MS Excel formulalari va funksiyalari",
+        "count": 1
+      },
+      {
+        "topic": "Kompyuter tarmoqlari va IP manzillaş",
+        "count": 1
+      },
+      {
+        "topic": "Axborot hajmi va uzatiş tezligi",
+        "count": 1
+      },
+      {
+        "topic": "Kompyuter grafikasi rastrli va vektorli tasvirlar",
+        "count": 1
+      },
+      {
+        "topic": "Raqamli muhitda axloq va mualliflik huquqi",
+        "count": 1
+      },
+      {
+        "topic": "MS PowerPoint taqdimotlari va animatsiya",
+        "count": 1
+      },
+      {
+        "topic": "Python dasturlaş asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Python funksiya va massivlar",
+        "count": 1
+      },
+      {
+        "topic": "Video, animatsiya va audio tahrirlaş",
+        "count": 1
+      },
+      {
+        "topic": "Raqamli platformalar va freelance faoliyat",
+        "count": 1
+      },
+      {
+        "topic": "Öz-özini rivojlantiriş va kasbiy ösiş",
+        "count": 1
+      },
+      {
+        "topic": "Taʼlim samaradorligini taʼminlaş",
+        "count": 1
+      },
+      {
+        "topic": "Öquv jarayonini rejalaştiriş",
+        "count": 1
+      },
+      {
+        "topic": "Taʼlimda baholaş",
+        "count": 1
+      },
+      {
+        "topic": "Sinf rahbari va ota-onalar bilan hamkorlik",
+        "count": 1
+      },
+      {
+        "topic": "Dars turlari va sinfni boşqariş",
+        "count": 1
+      },
+      {
+        "topic": "Informatika: Sunʼiy intellekt",
+        "count": 1
+      },
+      {
+        "topic": "Informatika: Bulutli texnologiyalar",
+        "count": 1
+      },
+      {
+        "topic": "Informatika: Algoritmlar murakkabligi",
+        "count": 1
+      },
+      {
+        "topic": "Informatika: Raqamli gigiyena",
+        "count": 1
+      },
+      {
+        "topic": "Informatika: Python takrorlaniş (tsikl)",
+        "count": 1
+      },
+      {
+        "topic": "Informatika: Maʼlumotlar bazasi (SQL)",
+        "count": 1
+      },
+      {
+        "topic": "Informatika: Tarmoq protokollari",
+        "count": 1
+      },
+      {
+        "topic": "Informatika: Sunʼiy intellekt va neyron törlar",
+        "count": 1
+      },
+      {
+        "topic": "Dasturlaş: Python rekursiv funksiyasi",
+        "count": 1
+      },
+      {
+        "topic": "Zamonaviy axborot texnologiyalari",
         "count": 1
       }
     ]
   },
   {
     "subject": "Iqtisodiy bilim asoslari",
-    "slug": "iqtisodiy_bilim_asoslari",
-    "count": 40,
-    "topicsCount": 19,
-    "sessions": {
-      "5": 8,
-      "12": 6,
-      "8": 1,
-      "6": 10,
-      "4": 5,
-      "7": 2,
-      "9": 4,
-      "10": 1,
-      "11": 3
-    },
+    "count": 160,
+    "topicsCount": 42,
     "topics": [
       {
         "topic": "Iqtisodiy bilim asoslari (2026 spetsifikatsiya)",
-        "count": 16
+        "count": 80
       },
       {
         "topic": "Iqtisodiy bilim asoslari",
-        "count": 6
+        "count": 26
       },
       {
-        "topic": "Makroiqtisodiyot va YAIM",
+        "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
+        "count": 4
+      },
+      {
+        "topic": "Talab va taklif",
+        "count": 3
+      },
+      {
+        "topic": "Bozor tuzilmalari",
+        "count": 3
+      },
+      {
+        "topic": "Inflyatsiya va pul-kredit",
         "count": 2
       },
       {
-        "topic": "Iqtisodiy taʼlimotlar",
-        "count": 1
-      },
-      {
-        "topic": "Davlat byudjeti",
-        "count": 1
-      },
-      {
-        "topic": "Talab qonuniga köra, narx oşsa talab hajmi pasayadi, narx tuşsa talab ortadi.",
-        "count": 1
+        "topic": "Bank tizimi",
+        "count": 2
       },
       {
         "topic": "Xarajatlar va foyda",
+        "count": 2
+      },
+      {
+        "topic": "Xalqaro savdo",
+        "count": 2
+      },
+      {
+        "topic": "Daromad va turmuş darajasi",
+        "count": 2
+      },
+      {
+        "topic": "Moliya bozori",
+        "count": 2
+      },
+      {
+        "topic": "KRS 7-mavzu: Tadqiqotçilik könikmalari",
+        "count": 2
+      },
+      {
+        "topic": "Bozor muvozanati",
+        "count": 1
+      },
+      {
+        "topic": "Iqtisodiy tanlov",
+        "count": 1
+      },
+      {
+        "topic": "Iqtisodiyot asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Soliq tizimi",
         "count": 1
       },
       {
@@ -565,15 +1284,11 @@
         "count": 1
       },
       {
-        "topic": "Daromad — iş haqi, pensiya, stipendiya, foyda va boşqa barça moliyaviy tuşumlar yiğindisi.",
+        "topic": "Mehnat bozori",
         "count": 1
       },
       {
-        "topic": "Moliya asoslari",
-        "count": 1
-      },
-      {
-        "topic": "Elastiklik",
+        "topic": "Davlat iqtisodiy siyosati",
         "count": 1
       },
       {
@@ -585,777 +1300,130 @@
         "count": 1
       },
       {
-        "topic": "Inflyatsiya — pul birligi xarid qobiliyatining pasayişi va narx-navoning kötarilişidir.",
+        "topic": "Davlat byudjeti",
         "count": 1
       },
       {
-        "topic": "Inflyatsiya va pul-kredit",
+        "topic": "Iqtisodiyotning boş muammosi çeklangan resurslar şaroitida insonlarning çeksiz ehtiyojlarini qondirişdir.",
         "count": 1
       },
       {
-        "topic": "Soliqlar — jismoniy va yuridik şaxslardan byudjetga undiriladigan majburiy tölovlar.",
+        "topic": "Ehtiyoj — insonning moddiy va maʼnaviy neʼmatlarga bölgan zaruriyatidir.",
         "count": 1
       },
       {
-        "topic": "Mehnat bozori",
+        "topic": "Klassik iqtisodiyotda işlab çiqariş omillari: yer, mehnat, kapital va tadbirkorlikdir.",
         "count": 1
       },
       {
-        "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
+        "topic": "Muqobil qiymat — bir qarorni qabul qiliş evaziga eng yaxşi muqobil imkoniyatdan voz keçiş qiymatidir.",
         "count": 1
       },
       {
-        "topic": "Tannarx — mahsulotni yaratiş va sotişga sarflangan xomaşyo, iş haqi va boşqa xarajatlar.",
+        "topic": "Iqtisodiy tizimlar: anʼanaviy, rejali (buyruqbozlik), bozor va aralaş tizimlarga bölinadi.",
         "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Kimyo",
-    "slug": "kimyo",
-    "count": 40,
-    "topicsCount": 18,
-    "sessions": {
-      "5": 8,
-      "9": 2,
-      "8": 1,
-      "7": 2,
-      "4": 5,
-      "10": 3,
-      "1": 10,
-      "6": 4,
-      "12": 1,
-      "11": 4
-    },
-    "topics": [
-      {
-        "topic": "Kimyo (2026 spetsifikatsiya)",
-        "count": 16
-      },
-      {
-        "topic": "2. Anorganik kimyo",
-        "count": 8
-      },
-      {
-        "topic": "Kimyo: Kimyoviy muvozanat (Le Şatelye prinsipi)",
-        "count": 1
-      },
-      {
-        "topic": "Kimyo: Polimerlar",
-        "count": 1
-      },
-      {
-        "topic": "Kimyoviy kinetika, muvozanat va termodinamika",
-        "count": 1
-      },
-      {
-        "topic": "Kimyo: Muhit körsatkiçi (pH)",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 1
-      },
-      {
-        "topic": "3. Organik kimyo",
-        "count": 1
-      },
-      {
-        "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
-        "count": 1
-      },
-      {
-        "topic": "Uglevodorodlar: alkanlar, alkenlar, arenlar",
-        "count": 1
-      },
-      {
-        "topic": "Organik kimyo: Aromatik uglevodorodlar",
-        "count": 1
-      },
-      {
-        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
-        "count": 1
-      },
-      {
-        "topic": "1-mavzu: Ijtimoiy-hissiy taʼlim (SEL) asosida pedagogning kasbiy barqarorligi",
-        "count": 1
-      },
-      {
-        "topic": "Temir, xrom va marganes metallari",
-        "count": 1
-      },
-      {
-        "topic": "Mis, kumuş, oltin va simob",
-        "count": 1
-      },
-      {
-        "topic": "Polimerlar, kauçuk va tolalar",
-        "count": 1
-      },
-      {
-        "topic": "Eritmalar, dissotsiatsiya va pH hisoblari",
-        "count": 1
-      },
-      {
-        "topic": "Organik kimyo: Murakkab efirlar va gidroliz",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Matematika",
-    "slug": "matematika",
-    "count": 40,
-    "topicsCount": 9,
-    "sessions": {
-      "12": 7,
-      "11": 9,
-      "7": 3,
-      "6": 2,
-      "8": 5,
-      "1": 5,
-      "4": 2,
-      "10": 3,
-      "9": 2,
-      "5": 2
-    },
-    "topics": [
-      {
-        "topic": "Matematika (2026 spetsifikatsiya)",
-        "count": 32
-      },
-      {
-        "topic": "KRS 12-mavzu: Vizual fikrlaş va dinamik modellaştiriş orqali öquvçilarning matematik tuşunçalarni anglaş kompetensiyasini rivojlantiriş",
-        "count": 1
-      },
-      {
-        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
-        "count": 1
-      },
-      {
-        "topic": "Geometriya: Silindr hajmi",
-        "count": 1
-      },
-      {
-        "topic": "Stereometriya (fazoviy geometriya)",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 1
-      },
-      {
-        "topic": "3. Funksiyalar, trigonometriya va analiz asoslari",
-        "count": 1
-      },
-      {
-        "topic": "4. Sonlar, ehtimollar va statistika",
-        "count": 1
-      },
-      {
-        "topic": "Matematik analiz: Hosila",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Musiqa",
-    "slug": "musiqa",
-    "count": 40,
-    "topicsCount": 13,
-    "sessions": {
-      "5": 9,
-      "6": 9,
-      "9": 1,
-      "4": 5,
-      "8": 3,
-      "11": 6,
-      "12": 5,
-      "10": 1,
-      "7": 1
-    },
-    "topics": [
-      {
-        "topic": "Musiqa (2026 spetsifikatsiya)",
-        "count": 16
-      },
-      {
-        "topic": "Vazirlik BMBA Attestatsiya 2026. Musiqa böyiça namunaviy test",
-        "count": 8
-      },
-      {
-        "topic": "1. Musiqa elementar nazariyasi va öqitiş metodikasi",
-        "count": 6
-      },
-      {
-        "topic": "Musiqa: Musiqa jamoalari",
-        "count": 1
-      },
-      {
-        "topic": "Özbek kompozitorlari",
-        "count": 1
-      },
-      {
-        "topic": "Musiqa: Nota yöli",
-        "count": 1
-      },
-      {
-        "topic": "Musiqa: Davlat ramzlari",
-        "count": 1
-      },
-      {
-        "topic": "Nota savodi",
-        "count": 1
-      },
-      {
-        "topic": "Musiqa: Musiqa alifbosi",
-        "count": 1
-      },
-      {
-        "topic": "Vokal va xor sanʼati",
-        "count": 1
-      },
-      {
-        "topic": "KRS 12-mavzu: Öquvçilarda muammoga asoslangan taʼlim yondaşuvi asosida hayotiy könikmalarni şakllantirişning samarali usullari",
-        "count": 1
-      },
-      {
-        "topic": "Musiqa nazariyasi",
-        "count": 1
-      },
-      {
-        "topic": "Musiqa: Musiqa ifoda vositalari",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Nemis tili",
-    "slug": "nemis_tili",
-    "count": 40,
-    "topicsCount": 15,
-    "sessions": {
-      "4": 6,
-      "10": 2,
-      "8": 6,
-      "7": 7,
-      "9": 5,
-      "12": 3,
-      "6": 4,
-      "5": 4,
-      "11": 3
-    },
-    "topics": [
-      {
-        "topic": "Nemis tili (2026 spetsifikatsiya)",
-        "count": 21
-      },
-      {
-        "topic": "2. Til sohalarining qöllanilişi (Grammatika va leksika)",
-        "count": 6
-      },
-      {
-        "topic": "Nemis tili grammatikasi: Sifat darajalari",
-        "count": 1
-      },
-      {
-        "topic": "KRS 8-mavzu: A1–A2 retseptiv va produktiv könikmalar",
-        "count": 1
-      },
-      {
-        "topic": "KRS 10-mavzu: B1 darajadagi tinglab tuşuniş könikmalari",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik refleksiya va DaF metodikasi",
-        "count": 1
-      },
-      {
-        "topic": "KRS 9-mavzu: B1 darajadagi öqib tuşuniş",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat (2026 spetsifikatsiya)",
-        "count": 1
-      },
-      {
-        "topic": "KRS 12-mavzu: B1 darajadagi yozma nutqni rivojlantirişning usul va vositalari",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik refleksiya: Hamkasblar bilan tahlil",
-        "count": 1
-      },
-      {
-        "topic": "Nemis tili grammatikasi: Ergaş gaplar (Nebensätze)",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik refleksiya: Gibbs modeli",
-        "count": 1
-      },
-      {
-        "topic": "KRS 11-mavzu: B1 darajadagi gapiriş könikmasini rivojlantirişning interfaol usullari",
-        "count": 1
-      },
-      {
-        "topic": "Nemis tili grammatikasi: Artikllar",
-        "count": 1
-      },
-      {
-        "topic": "3. Til öqitiş metodikasi",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Ona tili",
-    "slug": "ona_tili",
-    "count": 40,
-    "topicsCount": 9,
-    "sessions": {
-      "9": 5,
-      "1": 6,
-      "10": 6,
-      "8": 4,
-      "5": 8,
-      "11": 5,
-      "7": 2,
-      "6": 4
-    },
-    "topics": [
-      {
-        "topic": "Ona tili (2026 spetsifikatsiya)",
-        "count": 28
-      },
-      {
-        "topic": "1. Ona tili (fonetika, leksika, morfologiya, sintaksis)",
-        "count": 4
-      },
-      {
-        "topic": "2. Adabiyot (mumtoz va zamonaviy adabiyot)",
-        "count": 2
-      },
-      {
-        "topic": "Adabiyot: Şeʼriy sanʼatlar",
-        "count": 1
-      },
-      {
-        "topic": "Leksikologiya. Maʼnodoş sözlar",
-        "count": 1
-      },
-      {
-        "topic": "2-mavzu: «Kelajak soatlari» samaradorligini oşirişda pedagogning roli",
-        "count": 1
-      },
-      {
-        "topic": "Adabiyot. Xalq oğzaki ijodi",
-        "count": 1
-      },
-      {
-        "topic": "Adabiyot: Aruz vazni asoslari",
-        "count": 1
-      },
-      {
-        "topic": "Vazirlik BMBA Attestatsiya 2026. Ona tili böyiça namunaviy test",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Rus tili",
-    "slug": "rus_tili",
-    "count": 40,
-    "topicsCount": 5,
-    "sessions": {
-      "10": 10,
-      "6": 4,
-      "11": 7,
-      "1": 2,
-      "4": 2,
-      "12": 2,
-      "9": 3,
-      "5": 5,
-      "8": 4,
-      "7": 1
-    },
-    "topics": [
-      {
-        "topic": "Rus tili (2026 spetsifikatsiya)",
-        "count": 28
-      },
-      {
-        "topic": "2. Til sohalarining qöllanilişi (Grammatika va leksika)",
-        "count": 8
-      },
-      {
-        "topic": "Vazirlik BMBA Attestatsiya 2026. Rus tili va adabiyoti böyiça namunaviy test",
-        "count": 2
-      },
-      {
-        "topic": "KRS 12-mavzu: Эффективные стратегии объяснения сложных тем",
-        "count": 1
-      },
-      {
-        "topic": "2-mavzu: 'Kelajak soatlari' samaradorligini oşirişda pedagogning roli",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Tadbirkorlik asoslari",
-    "slug": "tadbirkorlik_asoslari",
-    "count": 40,
-    "topicsCount": 15,
-    "sessions": {
-      "12": 3,
-      "10": 5,
-      "6": 11,
-      "5": 6,
-      "11": 3,
-      "7": 2,
-      "4": 6,
-      "8": 3,
-      "9": 1
-    },
-    "topics": [
-      {
-        "topic": "Tadbirkorlik asoslari (2026 spetsifikatsiya)",
-        "count": 17
-      },
-      {
-        "topic": "Tadbirkorlik asoslari",
-        "count": 8
-      },
-      {
-        "topic": "Taşkiliy-huquqiy şakllar",
-        "count": 2
-      },
-      {
-        "topic": "Moliyaviy boşqaruv",
-        "count": 2
-      },
-      {
-        "topic": "Huquqiy asoslar",
-        "count": 1
-      },
-      {
-        "topic": "Biznes modellari",
-        "count": 1
-      },
-      {
-        "topic": "Litsenziyalanadigan faoliyat turlari uçun maxsus litsenziya talab etiladi.",
-        "count": 1
-      },
-      {
-        "topic": "Lizing — moliyaviy ijaraning qulay şaklidir.",
-        "count": 1
-      },
-      {
-        "topic": "Strategik tahlil",
-        "count": 1
-      },
-      {
-        "topic": "Moliyalaştiriş manbalari",
-        "count": 1
-      },
-      {
-        "topic": "Fuqaro yuridik şaxs taşkil etmasdan YaTT sifatida röyxatdan ötib faoliyat yuritişi mumkin.",
-        "count": 1
-      },
-      {
-        "topic": "Biznes-reja — biznes loyihasining barça bosqiçlarini rejalaştiruvçi boş hujjatdir.",
-        "count": 1
-      },
-      {
-        "topic": "Marketing asoslari",
-        "count": 1
-      },
-      {
-        "topic": "Menejment — maqsadga erişiş uçun resurslar va jamoani samarali boşqariş tizimidir.",
-        "count": 1
       },
       {
-        "topic": "Boşlanğiç kapital — faoliyatni yölga qöyiş uçun kiritiladigan dastlabki mablağdir.",
+        "topic": "Erkin raqobat va talab-taklif asosidagi erkin narx bozorning asosidir.",
         "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Tarbiya",
-    "slug": "tarbiya",
-    "count": 40,
-    "topicsCount": 11,
-    "sessions": {
-      "11": 3,
-      "6": 8,
-      "5": 2,
-      "9": 6,
-      "8": 6,
-      "7": 6,
-      "1": 3,
-      "10": 6
-    },
-    "topics": [
-      {
-        "topic": "Tarbiya (2026 spetsifikatsiya)",
-        "count": 25
-      },
-      {
-        "topic": "1. Milliy-umuminsoniy qadriyatlar va fuqarolik tarbiyasi",
-        "count": 6
-      },
-      {
-        "topic": "Maʼnaviyat asoslari: Milliy ğurur va millatçilik",
-        "count": 1
-      },
-      {
-        "topic": "Muloqot madaniyati",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik takt",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik psixologiya",
-        "count": 1
-      },
-      {
-        "topic": "6-mavzu: Xalqaro baholaş dasturlari (PISA, TIMSS, PIRLS) topşiriqlari",
-        "count": 1
-      },
-      {
-        "topic": "KRS 10-mavzu: Interaktiv va raqamli taʼlim platformalaridan foydalaniş",
-        "count": 1
-      },
-      {
-        "topic": "Tarbiya turlari",
-        "count": 1
-      },
-      {
-        "topic": "5-mavzu: UDL (Universal Design for Learning) tamoyillari asosida inklyuziv taʼlim",
-        "count": 1
-      },
-      {
-        "topic": "KRS 7-mavzu: Baholaş tamoyillari",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Tarix",
-    "slug": "tarix",
-    "count": 40,
-    "topicsCount": 11,
-    "sessions": {
-      "10": 3,
-      "8": 3,
-      "4": 5,
-      "5": 2,
-      "7": 5,
-      "12": 8,
-      "11": 5,
-      "6": 5,
-      "1": 2,
-      "9": 2
-    },
-    "topics": [
-      {
-        "topic": "Tarix (2026 spetsifikatsiya)",
-        "count": 26
-      },
-      {
-        "topic": "1. Özbekiston tarixi (davlatçilik, madaniyat, taraqqiyot)",
-        "count": 4
-      },
-      {
-        "topic": "1-mavzu: Ijtimoiy-hissiy taʼlim (SEL) asosida pedagogning kasbiy barqarorligi",
-        "count": 2
-      },
-      {
-        "topic": "Ibtidoiy jamiyat va qadimgi Örta Osiyo",
-        "count": 1
-      },
-      {
-        "topic": "Özbekiston tarixi: Davlat ramzlari",
-        "count": 1
-      },
-      {
-        "topic": "2-mavzu: 'Kelajak soatlari' samaradorligini oşirişda pedagogning roli",
-        "count": 1
-      },
-      {
-        "topic": "Özbekiston tarixi: Somoniylar davlati",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 1
-      },
-      {
-        "topic": "Özbekiston tarixi: Rossiya istilosi",
-        "count": 1
-      },
-      {
-        "topic": "Vazirlik BMBA Attestatsiya 2026. Tarix böyiça namunaviy test",
-        "count": 1
       },
       {
-        "topic": "KRS 12-mavzu: Öquvçilarda muammoga asoslangan taʼlim yondaşuvi asosida hayotiy könikmalarni şakllantirişning samarali usullari",
+        "topic": "Talab — xaridorlarning muayyan narxda tovarlarni sotib oliş istagi va qobiliyatidir.",
         "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Tasviriy san'at",
-    "slug": "tasviriy_san_at",
-    "count": 40,
-    "topicsCount": 15,
-    "sessions": {
-      "9": 1,
-      "11": 6,
-      "12": 3,
-      "4": 5,
-      "8": 10,
-      "6": 7,
-      "5": 2,
-      "7": 2,
-      "10": 4
-    },
-    "topics": [
-      {
-        "topic": "Tasviriy san'at (2026 spetsifikatsiya)",
-        "count": 23
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 3
-      },
-      {
-        "topic": "2. Çizmaçilik asoslari",
-        "count": 2
-      },
-      {
-        "topic": "KRS 9-mavzu: Perspektiv tafakkur va fazoviy tasavvur",
-        "count": 1
-      },
-      {
-        "topic": "Tasviriy sanʼat: Rangşunoslik",
-        "count": 1
-      },
-      {
-        "topic": "Çizmaçilik: Rezbali birikmalar tasviri",
-        "count": 1
       },
       {
-        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "topic": "Taklif — sotuvçilar tomonidan sotuvga taklif qilingan tovar va xizmatlar hajmidir.",
         "count": 1
       },
       {
-        "topic": "Çizmaçilik: Qirqimlar",
+        "topic": "Bozor muvozanati talab va taklif kesişgan nuqtadagi narxda şakllanadi.",
         "count": 1
       },
       {
-        "topic": "KRS 11-mavzu: Ergonomik va bionik yondaşuvlar asosida zamonaviy dizayn taʼlimi",
+        "topic": "Davlat byudjeti — davlatning bir yillik daromad va xarajatlar balansidir.",
         "count": 1
       },
       {
-        "topic": "Çizmaçilik: Topologik proyeksiyalar",
+        "topic": "Xarajat daromaddan oşsa defitsit, daromad xarajatdan oşsa profitsit deyiladi.",
         "count": 1
       },
       {
-        "topic": "Pedagogik mahorat (2026 spetsifikatsiya)",
+        "topic": "Pul tovarlar oldi-sotdisida muomala va ayirboşlaş vositasi bölib xizmat qiladi.",
         "count": 1
       },
       {
-        "topic": "1. Tasviriy sanʼat nazariyasi, tarixi va kompozitsiya",
+        "topic": "Monopoliya — biror sohada yagona işlab çiqaruvçi yoki sotuvçining ustunligi.",
         "count": 1
       },
       {
-        "topic": "Tasviriy sanʼat: Özbekiston rassomlari",
+        "topic": "Oligopoliya — bir neça yirik korxonalarning bozor ustidan nazorati.",
         "count": 1
       },
       {
-        "topic": "Tasviriy sanʼat: Perspektiva qonunlari",
+        "topic": "Foyda = Umumiy daromad - Umumiy xarajatlar.",
         "count": 1
       },
       {
-        "topic": "KRS 12-mavzu: Pedagogning kasbiy va şaxsiy rivojlanişida axborot savodxonligi hamda işonçli bilim manbalaridan foydalaniş strategiyalari",
+        "topic": "Tijorat banklari aholi va korxonalardan omonat olib, kreditlar beradi.",
         "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Texnologiya",
-    "slug": "texnologiya",
-    "count": 40,
-    "topicsCount": 7,
-    "sessions": {
-      "7": 10,
-      "6": 5,
-      "12": 4,
-      "9": 3,
-      "8": 5,
-      "5": 3,
-      "4": 4,
-      "11": 5,
-      "10": 1
-    },
-    "topics": [
-      {
-        "topic": "Texnologiya (2026 spetsifikatsiya)",
-        "count": 26
-      },
-      {
-        "topic": "1. Materiallarga işlov beriş, dizayn va xalq hunarmandçiligi",
-        "count": 5
-      },
-      {
-        "topic": "Kasb standarti (2026 spetsifikatsiya)",
-        "count": 5
       },
       {
-        "topic": "KRS 7-mavzu: Baholaş tamoyillari",
+        "topic": "Markaziy bank milliy valyutani çiqariş böyiça mutlaq davlat monopoliyasiga ega.",
         "count": 1
       },
       {
-        "topic": "Texnologiya: Elektr simlarini ulaş",
+        "topic": "YaIM (VVP) — mamlakat içidagi barça yakuniy mahsulotlar qiymatining boş körsatkiçidir.",
         "count": 1
       },
       {
-        "topic": "KRS 12-mavzu: Arduino asosida robototexnikaga oid amaliy maşğulotlarni taşkil etiş",
+        "topic": "Import — taşqi davlatlardan tovarlar keltiriş, eksport esa çetga sotişdir.",
         "count": 1
       },
       {
-        "topic": "Texnologiya: Gazlamaşunoslik",
+        "topic": "Işsizlik — mehnatga layoqatli bölib, munosib iş örniga ega bölmagan iqtisodiy holat.",
         "count": 1
       }
     ]
   },
   {
     "subject": "Jismoniy tarbiya (Maktabgaça)",
-    "slug": "jismoniy_tarbiya_maktabgacha",
-    "count": 40,
-    "topicsCount": 24,
-    "sessions": {
-      "6": 40
-    },
+    "count": 80,
+    "topicsCount": 26,
     "topics": [
       {
         "topic": "Gimnastika turlari",
-        "count": 6
-      },
-      {
-        "topic": "Valeologiya asoslari",
-        "count": 4
-      },
-      {
-        "topic": "Asosiy harakat turlari",
-        "count": 4
+        "count": 11
       },
       {
         "topic": "Harakatli öyinlar",
+        "count": 9
+      },
+      {
+        "topic": "Asosiy harakat turlari",
+        "count": 9
+      },
+      {
+        "topic": "Valeologiya asoslari",
+        "count": 8
+      },
+      {
+        "topic": "Xavfsizlik texnikasi",
+        "count": 5
+      },
+      {
+        "topic": "Qomat va soğlomlaştiriş",
+        "count": 5
+      },
+      {
+        "topic": "Jismoniy sifatlar",
+        "count": 5
+      },
+      {
+        "topic": "Tibbiy-pedagogik nazorat",
+        "count": 4
+      },
+      {
+        "topic": "Maşğulotni taşkil etiş",
         "count": 4
       },
       {
@@ -1363,67 +1431,15 @@
         "count": 2
       },
       {
-        "topic": "Xavfsizlik texnikasi",
+        "topic": "Sport bayramlari",
         "count": 2
       },
       {
-        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Inklyuziv taʼlim",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Etika va masʼuliyat",
-        "count": 1
-      },
-      {
-        "topic": "Nafas gimnastikasi",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Formativ baholaş",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Kasbiy rivojlaniş",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Meʼyoriy asoslar",
-        "count": 1
-      },
-      {
-        "topic": "Qomat va soğlomlaştiriş",
-        "count": 1
+        "topic": "Milliy öyinlar",
+        "count": 2
       },
       {
         "topic": "Suziş va suv öyinlari",
-        "count": 1
-      },
-      {
-        "topic": "Mayda motorika",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Differensial taʼlim",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Motivatsiya",
-        "count": 1
-      },
-      {
-        "topic": "Jismoniy sifatlar",
-        "count": 1
-      },
-      {
-        "topic": "Sport bayramlari",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Raqamli kompetentlik",
         "count": 1
       },
       {
@@ -1431,95 +1447,11 @@
         "count": 1
       },
       {
-        "topic": "Kasb standarti. Xavfsiz muhit",
+        "topic": "Nafas gimnastikasi",
         "count": 1
       },
       {
-        "topic": "Tibbiy-pedagogik nazorat",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Jismoniy tarbiya (Umumtaʼlim)",
-    "slug": "jismoniy_tarbiya_umumtalim",
-    "count": 40,
-    "topicsCount": 23,
-    "sessions": {
-      "6": 30,
-      "1": 10
-    },
-    "topics": [
-      {
-        "topic": "Jismoniy tarbiya (Umumtaʼlim) (2026 spetsifikatsiya)",
-        "count": 10
-      },
-      {
-        "topic": "Yengil atletika",
-        "count": 3
-      },
-      {
-        "topic": "Gimnastika turlari",
-        "count": 3
-      },
-      {
-        "topic": "Sport öyinlari. Basketbol",
-        "count": 2
-      },
-      {
-        "topic": "Sport öyinlari. Voleybol",
-        "count": 2
-      },
-      {
-        "topic": "Şaxmat",
-        "count": 2
-      },
-      {
-        "topic": "Sport öyinlari. Futbol",
-        "count": 2
-      },
-      {
-        "topic": "Kasb standarti. Xavfsiz muhit",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Raqamli kompetentlik",
-        "count": 1
-      },
-      {
-        "topic": "Xavfsizlik qoidalari",
-        "count": 1
-      },
-      {
-        "topic": "Dars tuzilişi",
-        "count": 1
-      },
-      {
-        "topic": "Harakatli öyinlar",
-        "count": 1
-      },
-      {
-        "topic": "Stol tennisi",
-        "count": 1
-      },
-      {
-        "topic": "Alpomiş va Barçinoy",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Etika va masʼuliyat",
-        "count": 1
-      },
-      {
-        "topic": "Suziş asoslari",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Motivatsiya",
+        "topic": "Mayda motorika",
         "count": 1
       },
       {
@@ -1527,7 +1459,27 @@
         "count": 1
       },
       {
-        "topic": "Sport fiziologiyasi",
+        "topic": "Kasb standarti. Etika va masʼuliyat",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Raqamli kompetentlik",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Differensial taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Inklyuziv taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Formativ baholaş",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
         "count": 1
       },
       {
@@ -1535,31 +1487,372 @@
         "count": 1
       },
       {
+        "topic": "Pedagogik mahorat. Motivatsiya",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Xavfsiz muhit",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Jismoniy tarbiya (Umumtaʼlim)",
+    "count": 82,
+    "topicsCount": 31,
+    "topics": [
+      {
+        "topic": "Jismoniy tarbiya (Umumtaʼlim) (2026 spetsifikatsiya)",
+        "count": 14
+      },
+      {
+        "topic": "Yengil atletika",
+        "count": 10
+      },
+      {
+        "topic": "Sport öyinlari. Voleybol",
+        "count": 7
+      },
+      {
+        "topic": "Sport öyinlari. Basketbol",
+        "count": 6
+      },
+      {
+        "topic": "Jismoniy sifatlar",
+        "count": 5
+      },
+      {
+        "topic": "Sport fiziologiyasi",
+        "count": 4
+      },
+      {
+        "topic": "Sport öyinlari. Futbol",
+        "count": 4
+      },
+      {
+        "topic": "Şaxmat",
+        "count": 4
+      },
+      {
+        "topic": "Gimnastika turlari",
+        "count": 3
+      },
+      {
+        "topic": "Dars tuzilişi",
+        "count": 3
+      },
+      {
+        "topic": "Sport öyinlari. Gandbol",
+        "count": 2
+      },
+      {
+        "topic": "Harakatli öyinlar",
+        "count": 1
+      },
+      {
+        "topic": "Alpomiş va Barçinoy",
+        "count": 1
+      },
+      {
         "topic": "Dars ziçligi",
         "count": 1
       },
       {
-        "topic": "Sport öyinlari. Gandbol",
+        "topic": "Xavfsizlik qoidalari",
+        "count": 1
+      },
+      {
+        "topic": "Birinçi tibbiy yordam",
+        "count": 1
+      },
+      {
+        "topic": "Suziş asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Stol tennisi",
+        "count": 1
+      },
+      {
+        "topic": "Soğlomlaştiruvçi guruhlar",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Meʼyoriy asoslar",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Etika va masʼuliyat",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Raqamli kompetentlik",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Differensial taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Inklyuziv taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Formativ baholaş",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Kasbiy rivojlaniş",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Motivatsiya",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Xavfsiz muhit",
+        "count": 1
+      },
+      {
+        "topic": "Gimnastika",
+        "count": 1
+      },
+      {
+        "topic": "Olimpiya harakati",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Kimyo",
+    "count": 208,
+    "topicsCount": 46,
+    "topics": [
+      {
+        "topic": "Kimyo (2026 spetsifikatsiya)",
+        "count": 130
+      },
+      {
+        "topic": "2. Anorganik kimyo",
+        "count": 24
+      },
+      {
+        "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
+        "count": 4
+      },
+      {
+        "topic": "Metallar va ularning birikmalari",
+        "count": 3
+      },
+      {
+        "topic": "Organik kimyo: uglevodorodlar",
+        "count": 3
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 2
+      },
+      {
+        "topic": "Kimyo laboratoriya jihozlari va xavfsizlik",
+        "count": 2
+      },
+      {
+        "topic": "Moddalar miqdori va kimyoviy hisoblaşlar (mol, stexiometriya)",
+        "count": 2
+      },
+      {
+        "topic": "4. Laboratoriya va amaliy kimyo",
+        "count": 1
+      },
+      {
+        "topic": "3. Organik kimyo",
+        "count": 1
+      },
+      {
+        "topic": "Atom-molekulyar taʼlimot, qonunlar va gazlar",
+        "count": 1
+      },
+      {
+        "topic": "Organik birikmalar tasnifi va izomeriya",
+        "count": 1
+      },
+      {
+        "topic": "Asosiy guruh metallari va suv qattiqligi",
+        "count": 1
+      },
+      {
+        "topic": "Spirtlar, fenollar va karbonil birikmalar",
+        "count": 1
+      },
+      {
+        "topic": "Anorganik sifat reaksiyalari",
+        "count": 1
+      },
+      {
+        "topic": "Karbon kislotalar, efirlar, yoğlar va uglevodlar",
+        "count": 1
+      },
+      {
+        "topic": "Organik moddalar xossalari tajribalari",
+        "count": 1
+      },
+      {
+        "topic": "Elektroliz va oksidlaniş-qaytariliş",
+        "count": 1
+      },
+      {
+        "topic": "Nitrobirikmalar, aminlar va oqsillar",
+        "count": 1
+      },
+      {
+        "topic": "Özlaştirişni baholaş va qayta aloqa",
+        "count": 1
+      },
+      {
+        "topic": "Taʼlim samaradorligini taʼminlaş",
+        "count": 1
+      },
+      {
+        "topic": "Öz-özini rivojlantiriş va kasbiy ösiş",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogika tamoyillari",
+        "count": 1
+      },
+      {
+        "topic": "Dars turlari va sinfni boşqariş",
+        "count": 1
+      },
+      {
+        "topic": "Raqamli savodxonlik va sunʼiy intellekt",
+        "count": 1
+      },
+      {
+        "topic": "Taʼlimda baholaş",
+        "count": 1
+      },
+      {
+        "topic": "Fanni öqitiş metodikasi",
+        "count": 1
+      },
+      {
+        "topic": "Kimyo: Murakkab efirlar va yoğlar",
+        "count": 1
+      },
+      {
+        "topic": "Kimyo: Uglevodlar",
+        "count": 1
+      },
+      {
+        "topic": "Kimyo: Aminokislotalar va oqsillar",
+        "count": 1
+      },
+      {
+        "topic": "Kimyo: Kimyoviy muvozanat",
+        "count": 1
+      },
+      {
+        "topic": "Kimyo: Tuzlar gidrolizi va muhit",
+        "count": 1
+      },
+      {
+        "topic": "Polimerlar: Yuqori molekulyar birikmalar",
+        "count": 1
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Organik kimyo: kislorodli va azotli birikmalar",
+        "count": 1
+      },
+      {
+        "topic": "Kimyoviy reaksiyalar turlari",
+        "count": 1
+      },
+      {
+        "topic": "Anorganik birikmalar sinflari (oksid, kislota, asos, tuz)",
+        "count": 1
+      },
+      {
+        "topic": "Elektrolitik dissotsiatsiya va ionlar",
+        "count": 1
+      },
+      {
+        "topic": "Kimyo: Oksidlaniş-qaytariliş",
+        "count": 1
+      },
+      {
+        "topic": "Organik kimyo: Alkanlar",
+        "count": 1
+      },
+      {
+        "topic": "Organik kimyo: Tuziliş nazariyasi",
+        "count": 1
+      },
+      {
+        "topic": "Organik kimyo: Alkenlar",
+        "count": 1
+      },
+      {
+        "topic": "Organik kimyo: Spirtlar",
+        "count": 1
+      },
+      {
+        "topic": "Kimyo: Karbon kislotalar",
+        "count": 1
+      },
+      {
+        "topic": "1-mavzu: Ijtimoiy-hissiy taʼlim (SEL) asosida pedagogning kasbiy barqarorligi",
+        "count": 1
+      },
+      {
+        "topic": "Kimyo: Kimyoviy boğlaniş turlari",
         "count": 1
       }
     ]
   },
   {
     "subject": "Maktabgaça taʼlim muassasalari tarbiyaçisi",
-    "slug": "maktabgacha_talim_muassasalari_tarbiyachisi",
-    "count": 40,
-    "topicsCount": 24,
-    "sessions": {
-      "6": 29,
-      "1": 11
-    },
+    "count": 81,
+    "topicsCount": 33,
     "topics": [
       {
         "topic": "Maktabgaça taʼlim muassasalari tarbiyaçisi (2026 spetsifikatsiya)",
-        "count": 11
+        "count": 15
+      },
+      {
+        "topic": "Bolalar psixologiyasi",
+        "count": 7
+      },
+      {
+        "topic": "Nutq va savodga tayyorgarlik",
+        "count": 6
+      },
+      {
+        "topic": "Elementar matematika",
+        "count": 5
+      },
+      {
+        "topic": "Rivojlantiruvçi markazlar",
+        "count": 4
       },
       {
         "topic": "Kun tartibi va sanitariya",
+        "count": 4
+      },
+      {
+        "topic": "Oilalar bilan hamkorlik",
+        "count": 3
+      },
+      {
+        "topic": "Taʼlimiy öyinlar",
         "count": 3
       },
       {
@@ -1567,7 +1860,19 @@
         "count": 2
       },
       {
-        "topic": "Bolalar psixologiyasi",
+        "topic": "Tabiat va ekologiya",
+        "count": 2
+      },
+      {
+        "topic": "Tasviriy faoliyat",
+        "count": 2
+      },
+      {
+        "topic": "Maktabga tayyorlov",
+        "count": 2
+      },
+      {
+        "topic": "Axloqiy-estetik tarbiya",
         "count": 2
       },
       {
@@ -1575,15 +1880,27 @@
         "count": 2
       },
       {
-        "topic": "Rivojlantiruvçi markazlar",
+        "topic": "Kuzatiş va baholaş",
         "count": 2
       },
       {
-        "topic": "Milliy qadriyatlar",
+        "topic": "Inklyuziv taʼlim",
+        "count": 2
+      },
+      {
+        "topic": "Normativ-huquqiy asoslar",
+        "count": 2
+      },
+      {
+        "topic": "Rivojlaniş xaritasi",
         "count": 1
       },
       {
-        "topic": "Kasb standarti. Etika va masʼuliyat",
+        "topic": "Mehnat tarbiyasi",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa va harakat",
         "count": 1
       },
       {
@@ -1595,138 +1912,7 @@
         "count": 1
       },
       {
-        "topic": "Maktabga tayyorlov",
-        "count": 1
-      },
-      {
-        "topic": "Nutq va savodga tayyorgarlik",
-        "count": 1
-      },
-      {
-        "topic": "Axloqiy-estetik tarbiya",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Differensial taʼlim",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Motivatsiya",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Xavfsiz muhit",
-        "count": 1
-      },
-      {
-        "topic": "Musiqa va harakat",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Formativ baholaş",
-        "count": 1
-      },
-      {
-        "topic": "Tabiat va ekologiya",
-        "count": 1
-      },
-      {
-        "topic": "Mehnat tarbiyasi",
-        "count": 1
-      },
-      {
-        "topic": "Oilalar bilan hamkorlik",
-        "count": 1
-      },
-      {
-        "topic": "Tasviriy faoliyat",
-        "count": 1
-      },
-      {
-        "topic": "Rivojlaniş xaritasi",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Raqamli kompetentlik",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Tarbiyaçi-metodist (MTT direktor örinbosari)",
-    "slug": "tarbiyachi_metodist_mtt_direktor_orinbosari",
-    "count": 40,
-    "topicsCount": 37,
-    "sessions": {
-      "6": 40
-    },
-    "topics": [
-      {
-        "topic": "Pedagogik kengaş",
-        "count": 2
-      },
-      {
-        "topic": "Normativ-huquqiy asoslar",
-        "count": 2
-      },
-      {
-        "topic": "Taʼlim-tarbiya metodikasi",
-        "count": 2
-      },
-      {
-        "topic": "Til rivojlanişi",
-        "count": 1
-      },
-      {
-        "topic": "Sertifikatlaştiriş",
-        "count": 1
-      },
-      {
-        "topic": "Seminarga tayyorgarlik",
-        "count": 1
-      },
-      {
-        "topic": "SanPin nazorati",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Raqamli kompetentlik",
-        "count": 1
-      },
-      {
-        "topic": "Taʼlim sifati",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Etika va masʼuliyat",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Formativ baholaş",
-        "count": 1
-      },
-      {
-        "topic": "Jamoa muhiti",
-        "count": 1
-      },
-      {
-        "topic": "Axborot texnologiyalari",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Motivatsiya",
-        "count": 1
-      },
-      {
-        "topic": "Ota-onalar bilan iş",
-        "count": 1
-      },
-      {
-        "topic": "Baholaş madaniyati",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Xavfsiz muhit",
+        "topic": "Milliy qadriyatlar",
         "count": 1
       },
       {
@@ -1734,7 +1920,955 @@
         "count": 1
       },
       {
+        "topic": "Kasb standarti. Etika va masʼuliyat",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Raqamli kompetentlik",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Differensial taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Inklyuziv taʼlim",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Formativ baholaş",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Kasbiy rivojlaniş",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik mahorat. Motivatsiya",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Xavfsiz muhit",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Matematika",
+    "count": 202,
+    "topicsCount": 19,
+    "topics": [
+      {
+        "topic": "Matematika (2026 spetsifikatsiya)",
+        "count": 153
+      },
+      {
+        "topic": "1. Algebraik ifodalar, tenglamalar va tengsizliklar",
+        "count": 29
+      },
+      {
+        "topic": "3. Funksiyalar, trigonometriya va analiz asoslari",
+        "count": 3
+      },
+      {
+        "topic": "2. Geometriya va fazoviy figuralar",
+        "count": 2
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 1
+      },
+      {
+        "topic": "Algebra: Boşlanğiç funksiya va integral",
+        "count": 1
+      },
+      {
+        "topic": "Geometriya: Konus hajmi",
+        "count": 1
+      },
+      {
+        "topic": "Algebra: Ehtimollar nazariyasi",
+        "count": 1
+      },
+      {
+        "topic": "Geometriya: Şar hajmi va yuzasi",
+        "count": 1
+      },
+      {
+        "topic": "Trigonometriya: Asosiy ayniyat",
+        "count": 1
+      },
+      {
+        "topic": "Algebra: Körsatkiçli tenglama",
+        "count": 1
+      },
+      {
+        "topic": "Stereometriya: Silindr hajmi",
+        "count": 1
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 1
+      },
+      {
+        "topic": "KRS 12-mavzu: Vizual fikrlaş va dinamik modellaştiriş orqali öquvçilarning matematik tuşunçalarni anglaş kompetensiyasini rivojlantiriş",
+        "count": 1
+      },
+      {
+        "topic": "Geometriya: Pifagor teoremasi",
+        "count": 1
+      },
+      {
+        "topic": "Algebra: Arifmetik progressiya",
+        "count": 1
+      },
+      {
+        "topic": "Algebra: Geometrik progressiya",
+        "count": 1
+      },
+      {
+        "topic": "Algebra: Trigonometrik ayniyatlar",
+        "count": 1
+      },
+      {
+        "topic": "Geometriya: Stereometriya aksiomalari",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Musiqa",
+    "count": 160,
+    "topicsCount": 35,
+    "topics": [
+      {
+        "topic": "Musiqa (2026 spetsifikatsiya)",
+        "count": 77
+      },
+      {
+        "topic": "Vazirlik BMBA Attestatsiya 2026. Musiqa böyiça namunaviy test",
+        "count": 25
+      },
+      {
+        "topic": "1. Musiqa elementar nazariyasi va öqitiş metodikasi",
+        "count": 7
+      },
+      {
+        "topic": "Nota savodi",
+        "count": 4
+      },
+      {
+        "topic": "Dinamika va surʼat",
+        "count": 4
+      },
+      {
+        "topic": "KRS 12-mavzu: Öquvçilarda muammoga asoslangan taʼlim yondaşuvi asosida hayotiy könikmalarni şakllantirişning samarali usullari",
+        "count": 4
+      },
+      {
+        "topic": "Özbek xalq çolğulari",
+        "count": 3
+      },
+      {
+        "topic": "Musiqa: Alteratsiya belgilari",
+        "count": 3
+      },
+      {
+        "topic": "Özbek mumtoz musiqasi",
+        "count": 2
+      },
+      {
+        "topic": "Özbek kompozitorlari",
+        "count": 2
+      },
+      {
+        "topic": "Vokal va xor sanʼati",
+        "count": 2
+      },
+      {
+        "topic": "2. Musiqa tarixi va milliy musiqa merosi",
+        "count": 2
+      },
+      {
+        "topic": "Musiqa: Dinamik belgilar",
+        "count": 2
+      },
+      {
+        "topic": "Musiqa: Nota çözimlari",
+        "count": 2
+      },
+      {
+        "topic": "Musiqa nazariyasi",
+        "count": 1
+      },
+      {
+        "topic": "Orkestr va çolğular",
+        "count": 1
+      },
+      {
+        "topic": "Ritm va ölçov",
+        "count": 1
+      },
+      {
+        "topic": "Garmoniya asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Özbek milliy çolğulari",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Şaşmaqom asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Musiqa savodi",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Damli çolğular",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Musiqa surʼati",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Zarbli çolğular",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Kamonli çolğular",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Dostonçilik sanʼati",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Ijro turlari",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Ijro şakllari",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Musiqali teatr",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Musiqa tuzilişi",
+        "count": 1
+      },
+      {
+        "topic": "Musiqa: Mavsumiy marosim qöşiqlari",
+        "count": 1
+      },
+      {
+        "topic": "Ariya — operada qahramonning içki keçinmalarini ifodalovçi yakkaxon qöşiq.",
+        "count": 1
+      },
+      {
+        "topic": "Allegro — italyança 'tez, çaqqon, quvnoq' degan maʼnoni anglatadi.",
+        "count": 1
+      },
+      {
+        "topic": "Andante — sokin, vazmin qadam tezligidagi surʼat.",
+        "count": 1
+      },
+      {
+        "topic": "Turğun Alimatov — dutor, tanbur va sato ijroçiligining buyuk namoyandasi.",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Nemis tili",
+    "count": 160,
+    "topicsCount": 19,
+    "topics": [
+      {
+        "topic": "Nemis tili (2026 spetsifikatsiya)",
+        "count": 97
+      },
+      {
+        "topic": "2. Til sohalarining qöllanilişi (Grammatika va leksika)",
+        "count": 19
+      },
+      {
+        "topic": "Pedagogik mahorat (2026 spetsifikatsiya)",
+        "count": 11
+      },
+      {
+        "topic": "KRS 8-mavzu: A1–A2 retseptiv va produktiv könikmalar",
+        "count": 6
+      },
+      {
+        "topic": "KRS 12-mavzu: B1 darajadagi yozma nutqni rivojlantirişning usul va vositalari",
+        "count": 4
+      },
+      {
+        "topic": "KRS 9-mavzu: B1 darajadagi öqib tuşuniş",
+        "count": 4
+      },
+      {
+        "topic": "KRS 10-mavzu: B1 darajadagi tinglab tuşuniş könikmalari",
+        "count": 4
+      },
+      {
+        "topic": "KRS 11-mavzu: B1 darajadagi gapiriş könikmasini rivojlantirişning interfaol usullari",
+        "count": 4
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 1
+      },
+      {
+        "topic": "3. Til öqitiş metodikasi",
+        "count": 1
+      },
+      {
+        "topic": "DaF öqitiş metodikasi: Kommunikativ yondaşuv",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili grammatikasi: Modal feʼllar",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili grammatikasi: Perfekt zamoni",
+        "count": 1
+      },
+      {
+        "topic": "DaF metodikasi: Tinglab tuşuniş",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili grammatikasi: Kelişiklar boşqaruvi",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Predloglar (Wechselpräpositionen)",
+        "count": 1
+      },
+      {
+        "topic": "DaF: Leksikani örgatiş",
+        "count": 1
+      },
+      {
+        "topic": "Reflektiv dars tahlili",
+        "count": 1
+      },
+      {
+        "topic": "Nemis tili: Inkor şakllari",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Ona tili",
+    "count": 185,
+    "topicsCount": 23,
+    "topics": [
+      {
+        "topic": "Ona tili (2026 spetsifikatsiya)",
+        "count": 130
+      },
+      {
+        "topic": "1. Ona tili (fonetika, leksika, morfologiya, sintaksis)",
+        "count": 30
+      },
+      {
+        "topic": "Vazirlik BMBA Attestatsiya 2026. Ona tili böyiça namunaviy test",
+        "count": 3
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 2
+      },
+      {
+        "topic": "Sintaksis",
+        "count": 2
+      },
+      {
+        "topic": "Ona tili: Imlo qoidalari",
+        "count": 1
+      },
+      {
+        "topic": "Adabiyot: Jahon adabiyoti",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Paronimlar",
+        "count": 1
+      },
+      {
+        "topic": "Adabiyot: Çingiz Aytmatov",
+        "count": 1
+      },
+      {
+        "topic": "Ona tili: Yangi alifbo islohoti",
+        "count": 1
+      },
+      {
+        "topic": "Adabiyot: Mustaqillik davri şeʼriyati",
+        "count": 1
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Söz yasaliş",
+        "count": 1
+      },
+      {
+        "topic": "Morfologiya. Feʼl",
+        "count": 1
+      },
+      {
+        "topic": "Sintaksis. Gap bölaklari",
+        "count": 1
+      },
+      {
+        "topic": "Adabiyot. Badiiy matn tahlili",
+        "count": 1
+      },
+      {
+        "topic": "Morfologiya. Ravişlar",
+        "count": 1
+      },
+      {
+        "topic": "Fonetika. Undoşlar",
+        "count": 1
+      },
+      {
+        "topic": "Adabiyot. Abdulla Qodiriy ijodi",
+        "count": 1
+      },
+      {
+        "topic": "Leksikologiya. Söz maʼnolari",
+        "count": 1
+      },
+      {
+        "topic": "Morfologiya. Feʼl mayllari",
+        "count": 1
+      },
+      {
+        "topic": "Gap bölaklari va punktuatsiya (tiniş belgilari)",
+        "count": 1
+      },
+      {
+        "topic": "Sintaksis: söz birikmasi",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Rus tili",
+    "count": 172,
+    "topicsCount": 21,
+    "topics": [
+      {
+        "topic": "Rus tili (2026 spetsifikatsiya)",
+        "count": 109
+      },
+      {
+        "topic": "2. Til sohalarining qöllanilişi (Grammatika va leksika)",
+        "count": 30
+      },
+      {
+        "topic": "Vazirlik BMBA Attestatsiya 2026. Rus tili va adabiyoti böyiça namunaviy test",
+        "count": 11
+      },
+      {
+        "topic": "KRS 12-mavzu: Эффективные стратегии объяснения сложных тем",
+        "count": 4
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 2
+      },
+      {
+        "topic": "10-класс. Литература. Лев Толстой",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Правописание Н и НН",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Стилистика",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Литература. Серебряный век",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Прямая и косвенная речь",
+        "count": 1
+      },
+      {
+        "topic": "10-класс. Синтаксис. Бессоюзное сложное предложение (БСП)",
+        "count": 1
+      },
+      {
+        "topic": "10-класс. Орфография. Правописание Н и НН",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Литература Серебряного века",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Стилистика и культура речи. Паронимы",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Литература XX века. М.А. Булгаков",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Синтаксис. Сложные предложения с разными видами связи",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Пунктуация в сложносочиненном предложении",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Литература. М.А. Шолохов",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Изобразительно-выразительные средства языка",
+        "count": 1
+      },
+      {
+        "topic": "11-класс. Литература. А.И. Солженицын",
+        "count": 1
+      },
+      {
+        "topic": "3-mavzu: Pedagogik faoliyatda sunʼiy intellektdan foydalanişning etik va huquqiy asoslari",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Tadbirkorlik asoslari",
+    "count": 160,
+    "topicsCount": 39,
+    "topics": [
+      {
+        "topic": "Tadbirkorlik asoslari (2026 spetsifikatsiya)",
+        "count": 76
+      },
+      {
+        "topic": "Tadbirkorlik asoslari",
+        "count": 26
+      },
+      {
+        "topic": "KRS 12-mavzu: Maktablarda «Ilmiy loyihalar körgazmalari»ni taşkil etiş va baholaş",
+        "count": 5
+      },
+      {
+        "topic": "Marketing asoslari",
+        "count": 4
+      },
+      {
+        "topic": "KRS 7-mavzu: Tadqiqotçilik könikmalari",
+        "count": 4
+      },
+      {
+        "topic": "Strategik tahlil",
+        "count": 3
+      },
+      {
+        "topic": "Moliyaviy hisob-kitob",
+        "count": 3
+      },
+      {
+        "topic": "Innovatsiya va startap",
+        "count": 2
+      },
+      {
+        "topic": "Biznes modellari",
+        "count": 2
+      },
+      {
+        "topic": "Moliyaviy boşqaruv",
+        "count": 2
+      },
+      {
+        "topic": "Moliyalaştiriş manbalari",
+        "count": 2
+      },
+      {
+        "topic": "Huquqiy asoslar",
+        "count": 2
+      },
+      {
+        "topic": "Biznes etikasi",
+        "count": 2
+      },
+      {
+        "topic": "Menejment asoslari",
+        "count": 2
+      },
+      {
+        "topic": "Taşkiliy-huquqiy şakllar",
+        "count": 1
+      },
+      {
+        "topic": "Biznes-rejalaştiriş",
+        "count": 1
+      },
+      {
+        "topic": "Risklarni boşqariş",
+        "count": 1
+      },
+      {
+        "topic": "Soliq va davlat",
+        "count": 1
+      },
+      {
+        "topic": "Raqamli tadbirkorlik",
+        "count": 1
+      },
+      {
+        "topic": "Operatsion boşqaruv",
+        "count": 1
+      },
+      {
+        "topic": "Tadbirkorlik — tavakkalçilikka asoslangan va foyda olişga qaratilgan mustaqil iqtisodiy faoliyatdir.",
+        "count": 1
+      },
+      {
+        "topic": "Oilaviy tadbirkorlik oila aʼzolari mehnati va mulkiga asoslanadi.",
+        "count": 1
+      },
+      {
+        "topic": "MÇJ — Masʼuliyati çeklangan jamiyat.",
+        "count": 1
+      },
+      {
+        "topic": "Startap — qisqa muddatda tez kengayiş potentsialiga ega innovatsion biznes loyihadir.",
+        "count": 1
+      },
+      {
+        "topic": "Marketing miksining 4 ta ustuni: Mahsulot, Narx, Sotiş joyi va Rağbatlantirişdir.",
+        "count": 1
+      },
+      {
+        "topic": "Marketing tadqiqotlari bozor talabi va xaridor xatti-harakatini örganadi.",
+        "count": 1
+      },
+      {
+        "topic": "Françayzing — tayyor brend va biznes modelidan şartnoma asosida foydalaniş huquqi.",
+        "count": 1
+      },
+      {
+        "topic": "Zararsizlik nuqtasida tuşum jami xarajatlarga teng böladi.",
+        "count": 1
+      },
+      {
+        "topic": "Tovar belgisi korxona imidji va intellektual mulki hisoblanadi.",
+        "count": 1
+      },
+      {
+        "topic": "Tavakkalçilik — noaniqlik şaroitida qaror qabul qiliş va natija uçun javobgarlikdir.",
+        "count": 1
+      },
+      {
+        "topic": "Xodimlar bilan munosabatlar Özbekiston Respublikasi Mehnat kodeksi bilan tartibga solinadi.",
+        "count": 1
+      },
+      {
+        "topic": "CRM tizimlari mijozlar bazasini boşqarişda qöllaniladi.",
+        "count": 1
+      },
+      {
+        "topic": "Elektron tijorat onlayn platformalar orqali oldi-sotdini taʼminlaydi.",
+        "count": 1
+      },
+      {
+        "topic": "Kiçik biznesga soliq imtiyozlari va soddalaştirilgan hisob-kitoblar qöllaniladi.",
+        "count": 1
+      },
+      {
+        "topic": "Sertifikat tovarning xavfsizlik va sifat standartlariga muvofiqligini tasdiqlaydi.",
+        "count": 1
+      },
+      {
+        "topic": "SWOT: Strengths, Weaknesses, Opportunities, Threats tahlilidir.",
+        "count": 1
+      },
+      {
+        "topic": "Logistika — tovarlar oqimini rejalaştiriş va yetkazib beriş zanjiridir.",
+        "count": 1
+      },
+      {
+        "topic": "Soliq tölaş har bir tadbirkorning qonuniy majburiyatidir.",
+        "count": 1
+      },
+      {
+        "topic": "Ijtimoiy tadbirkorlik jamiyat farovonligi va ijtimoiy muammolarni hal qilişga xizmat qiladi.",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Tarbiya",
+    "count": 177,
+    "topicsCount": 38,
+    "topics": [
+      {
+        "topic": "Tarbiya (2026 spetsifikatsiya)",
+        "count": 94
+      },
+      {
+        "topic": "1. Milliy-umuminsoniy qadriyatlar va fuqarolik tarbiyasi",
+        "count": 18
+      },
+      {
+        "topic": "KRS 9-mavzu: Darsni rejalaştirişda maqsad, mazmun va faoliyat uyğunligi",
+        "count": 6
+      },
+      {
+        "topic": "KRS 10-mavzu: Interaktiv va raqamli taʼlim platformalaridan foydalaniş",
+        "count": 6
+      },
+      {
+        "topic": "KRS 12-mavzu: Öquvçilarda muammoga asoslangan taʼlim yondaşuvi asosida hayotiy könikmalarni şakllantirişning samarali usullari",
+        "count": 5
+      },
+      {
+        "topic": "KRS 7-mavzu: Baholaş tamoyillari",
+        "count": 3
+      },
+      {
+        "topic": "KRS 11-mavzu: Ijtimoiy fanlarda manbalar bilan işlaş könikmasini rivojlantiriş texnologiyalari",
+        "count": 3
+      },
+      {
+        "topic": "Axloqiy tarbiya",
+        "count": 2
+      },
+      {
+        "topic": "Axborot madaniyati",
+        "count": 2
+      },
+      {
+        "topic": "Şaxsiy kamolot",
+        "count": 2
+      },
+      {
+        "topic": "Didaktik tamoyillar",
+        "count": 2
+      },
+      {
+        "topic": "Pedagogik mahorat",
+        "count": 2
+      },
+      {
+        "topic": "Tarbiyaviy iş metodikasi",
+        "count": 2
+      },
+      {
+        "topic": "Pedagogik qobiliyatlar",
+        "count": 2
+      },
+      {
+        "topic": "Kasbiy standart",
+        "count": 2
+      },
+      {
+        "topic": "Pedagogik refleksiya",
+        "count": 2
+      },
+      {
+        "topic": "Interaktiv metodlar",
+        "count": 2
+      },
+      {
+        "topic": "Öqitiş metodlari",
+        "count": 2
+      },
+      {
+        "topic": "Tarbiya fani asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Fuqarolik va vatanparvarlik",
+        "count": 1
+      },
+      {
+        "topic": "Oila va qadriyatlar",
+        "count": 1
+      },
+      {
+        "topic": "Ekologik madaniyat",
+        "count": 1
+      },
+      {
+        "topic": "Mehnat tarbiyasi",
+        "count": 1
+      },
+      {
+        "topic": "Umuminsoniy qadriyatlar",
+        "count": 1
+      },
+      {
+        "topic": "Milliy meros",
+        "count": 1
+      },
+      {
+        "topic": "Huquqiy tarbiya",
+        "count": 1
+      },
+      {
+        "topic": "Maʼnaviy-axloqiy tarbiya",
+        "count": 1
+      },
+      {
+        "topic": "Darsga qöyiladigan talablar",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik texnologiyalar",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik kompetensiya",
+        "count": 1
+      },
+      {
+        "topic": "Pedagogik tafakkur",
+        "count": 1
+      },
+      {
+        "topic": "4-mavzu: Sinf amaliyotini tadqiq etiş (Action Research)",
+        "count": 1
+      },
+      {
+        "topic": "6-mavzu: Xalqaro baholaş dasturlari (PISA, TIMSS, PIRLS) topşiriqlari",
+        "count": 1
+      },
+      {
+        "topic": "Maʼnaviyat asoslari: Globallaşuv va axborot xavfsizligi",
+        "count": 1
+      },
+      {
+        "topic": "Tarbiya. Abdulla Avloniy merosi",
+        "count": 1
+      },
+      {
+        "topic": "Tarbiya. Inson huquqlari va burçlari",
+        "count": 1
+      },
+      {
+        "topic": "Tarbiya. Ekologik madaniyat",
+        "count": 1
+      },
+      {
+        "topic": "Tarbiya. Raqamli gigiyena va kiberbulling",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Tarbiyaçi-metodist (MTT direktor örinbosari)",
+    "count": 80,
+    "topicsCount": 38,
+    "topics": [
+      {
+        "topic": "Monitoring va sifat",
+        "count": 6
+      },
+      {
+        "topic": "Tahlil turlari",
+        "count": 6
+      },
+      {
+        "topic": "Taʼlim-tarbiya metodikasi",
+        "count": 5
+      },
+      {
+        "topic": "Pedagogik kengaş",
+        "count": 5
+      },
+      {
+        "topic": "Ustoz-şogird va malaka",
+        "count": 5
+      },
+      {
+        "topic": "Normativ-huquqiy asoslar",
+        "count": 4
+      },
+      {
+        "topic": "Jamoa muhiti",
+        "count": 4
+      },
+      {
+        "topic": "Ota-onalar bilan iş",
+        "count": 3
+      },
+      {
+        "topic": "Inklyuziv taʼlim",
+        "count": 3
+      },
+      {
+        "topic": "Metodik kabinet",
+        "count": 3
+      },
+      {
         "topic": "Ilğor tajriba",
+        "count": 3
+      },
+      {
+        "topic": "Öyin muhiti",
+        "count": 3
+      },
+      {
+        "topic": "Axborot texnologiyalari",
+        "count": 3
+      },
+      {
+        "topic": "Rejalaştiriş",
+        "count": 3
+      },
+      {
+        "topic": "Maktabgaça pedagogika asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Rivojlaniş xaritasi nazorati",
+        "count": 1
+      },
+      {
+        "topic": "Maktab bilan uzviylik",
+        "count": 1
+      },
+      {
+        "topic": "Seminarga tayyorgarlik",
+        "count": 1
+      },
+      {
+        "topic": "KRS (Kasbiy rivojlaniş)",
+        "count": 1
+      },
+      {
+        "topic": "SanPin nazorati",
+        "count": 1
+      },
+      {
+        "topic": "Sertifikatlaştiriş",
         "count": 1
       },
       {
@@ -1746,23 +2880,7 @@
         "count": 1
       },
       {
-        "topic": "Ustoz-şogird va malaka",
-        "count": 1
-      },
-      {
-        "topic": "KRS (Kasbiy rivojlaniş)",
-        "count": 1
-      },
-      {
-        "topic": "Inklyuziv taʼlim",
-        "count": 1
-      },
-      {
-        "topic": "Maktabgaça pedagogika asoslari",
-        "count": 1
-      },
-      {
-        "topic": "Tahlil turlari",
+        "topic": "Yozgi soğlomlaştiriş",
         "count": 1
       },
       {
@@ -1770,102 +2888,19 @@
         "count": 1
       },
       {
-        "topic": "Öyin muhiti",
+        "topic": "Til rivojlanişi",
         "count": 1
       },
       {
-        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
+        "topic": "Baholaş madaniyati",
         "count": 1
       },
       {
-        "topic": "Kasb standarti. Kasbiy rivojlaniş",
+        "topic": "Taʼlim sifati",
         "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Differensial taʼlim",
-        "count": 1
-      },
-      {
-        "topic": "Metodik kabinet",
-        "count": 1
-      },
-      {
-        "topic": "Yozgi soğlomlaştiriş",
-        "count": 1
-      },
-      {
-        "topic": "Maktab bilan uzviylik",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Inklyuziv taʼlim",
-        "count": 1
-      },
-      {
-        "topic": "Rivojlaniş xaritasi nazorati",
-        "count": 1
-      },
-      {
-        "topic": "Monitoring va sifat",
-        "count": 1
-      }
-    ]
-  },
-  {
-    "subject": "Çaqiruvga qadar boşlanğiç tayyorgarlik",
-    "slug": "chaqiruvga_qadar_boshlangich_tayyorgarlik",
-    "count": 40,
-    "topicsCount": 21,
-    "sessions": {
-      "6": 40
-    },
-    "topics": [
-      {
-        "topic": "Otiş tayyorgarligi",
-        "count": 5
-      },
-      {
-        "topic": "Birinçi tibbiy yordam",
-        "count": 4
-      },
-      {
-        "topic": "Fuqaro muhofazasi",
-        "count": 4
-      },
-      {
-        "topic": "Saf tayyorgarligi",
-        "count": 3
-      },
-      {
-        "topic": "Harbiy topografiya",
-        "count": 3
-      },
-      {
-        "topic": "Taktik tayyorgarlik",
-        "count": 3
-      },
-      {
-        "topic": "Harbiy nizomlar",
-        "count": 2
-      },
-      {
-        "topic": "Harbiy unvonlar",
-        "count": 2
-      },
-      {
-        "topic": "Harbiy qonunçilik",
-        "count": 2
       },
       {
         "topic": "Kasb standarti. Meʼyoriy asoslar",
-        "count": 1
-      },
-      {
-        "topic": "Kasb standarti. Kasbiy rivojlaniş",
-        "count": 1
-      },
-      {
-        "topic": "Özbekiston harbiy doktrinasi",
         "count": 1
       },
       {
@@ -1873,15 +2908,7 @@
         "count": 1
       },
       {
-        "topic": "Harbiy-vatanparvarlik",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
-        "count": 1
-      },
-      {
-        "topic": "Pedagogik mahorat. Inklyuziv taʼlim",
+        "topic": "Kasb standarti. Raqamli kompetentlik",
         "count": 1
       },
       {
@@ -1889,7 +2916,7 @@
         "count": 1
       },
       {
-        "topic": "Kasb standarti. Xavfsiz muhit",
+        "topic": "Pedagogik mahorat. Inklyuziv taʼlim",
         "count": 1
       },
       {
@@ -1897,11 +2924,316 @@
         "count": 1
       },
       {
-        "topic": "Kasb standarti. Raqamli kompetentlik",
+        "topic": "Pedagogik mahorat. 4C kompetensiyalari",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Kasbiy rivojlaniş",
         "count": 1
       },
       {
         "topic": "Pedagogik mahorat. Motivatsiya",
+        "count": 1
+      },
+      {
+        "topic": "Kasb standarti. Xavfsiz muhit",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Tarix",
+    "count": 181,
+    "topicsCount": 27,
+    "topics": [
+      {
+        "topic": "Tarix (2026 spetsifikatsiya)",
+        "count": 120
+      },
+      {
+        "topic": "1. Özbekiston tarixi (davlatçilik, madaniyat, taraqqiyot)",
+        "count": 29
+      },
+      {
+        "topic": "KRS 12-mavzu: Öquvçilarda muammoga asoslangan taʼlim yondaşuvi asosida hayotiy könikmalarni şakllantirişning samarali usullari",
+        "count": 4
+      },
+      {
+        "topic": "2. Jahon tarixi (qadimgi davrdan hozirgaça)",
+        "count": 3
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 2
+      },
+      {
+        "topic": "Qadimgi Yunoniston va Rim",
+        "count": 2
+      },
+      {
+        "topic": "Qadimgi dunyo tarixi: Kuşon podşoligi",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Amir Temurning harbiy sanʼati",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Turkiston Muxtoriyati",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Qoraxoniylar davlati",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Temuriylar diplomatiyasi",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Qatağon qurbonlari",
+        "count": 1
+      },
+      {
+        "topic": "Vazirlik BMBA Attestatsiya 2026. Tarix böyiça namunaviy test",
+        "count": 1
+      },
+      {
+        "topic": "Möğullar istilosi va Temuriylar davri",
+        "count": 1
+      },
+      {
+        "topic": "Yangi davr va buyuk geografik kaşfiyotlar",
+        "count": 1
+      },
+      {
+        "topic": "Madaniyat, meʼmorçilik va allomalar",
+        "count": 1
+      },
+      {
+        "topic": "Mustaqillik davri (1991-hozir)",
+        "count": 1
+      },
+      {
+        "topic": "Turkiston mustamlaka davri va Jadidçilik",
+        "count": 1
+      },
+      {
+        "topic": "Sanoat töntarişi va imperiyalar",
+        "count": 1
+      },
+      {
+        "topic": "Eng yangi tarix",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Temuriylar davlati",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Samarqand rasadxonasi",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Alişer Navoiy",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Boburiylar davlati",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Xonliklar davri",
+        "count": 1
+      },
+      {
+        "topic": "Özbekiston tarixi: Jadidçilik harakati",
+        "count": 1
+      },
+      {
+        "topic": "1-mavzu: Ijtimoiy-hissiy taʼlim (SEL) asosida pedagogning kasbiy barqarorligi",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Tasviriy sanʼat",
+    "count": 151,
+    "topicsCount": 19,
+    "topics": [
+      {
+        "topic": "Tasviriy sanʼat (2026 spetsifikatsiya)",
+        "count": 92
+      },
+      {
+        "topic": "1. Tasviriy sanʼat nazariyasi, tarixi va kompozitsiya",
+        "count": 13
+      },
+      {
+        "topic": "2. Çizmaçilik asoslari",
+        "count": 11
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 5
+      },
+      {
+        "topic": "KRS 10-mavzu: Amaliy sanʼatni zamonaviy taʼlim konsepsiyasi asosida öqitiş",
+        "count": 5
+      },
+      {
+        "topic": "KRS 12-mavzu: Pedagogning kasbiy va şaxsiy rivojlanişida axborot savodxonligi hamda işonçli bilim manbalaridan foydalaniş strategiyalari",
+        "count": 4
+      },
+      {
+        "topic": "KRS 11-mavzu: Ergonomik va bionik yondaşuvlar asosida zamonaviy dizayn taʼlimi",
+        "count": 4
+      },
+      {
+        "topic": "2-mavzu: 'Kelajak soatlari' samaradorligini oşirişda pedagogning roli",
+        "count": 3
+      },
+      {
+        "topic": "KRS 7-mavzu: Baholaş tamoyillari",
+        "count": 3
+      },
+      {
+        "topic": "KRS 9-mavzu: Perspektiv tafakkur va fazoviy tasavvur",
+        "count": 2
+      },
+      {
+        "topic": "Tasviriy sanʼat: Grafika turlari",
+        "count": 1
+      },
+      {
+        "topic": "Tasviriy sanʼat: Haykaltaroşlik",
+        "count": 1
+      },
+      {
+        "topic": "Çizmaçilik: Öq va markaz çiziği",
+        "count": 1
+      },
+      {
+        "topic": "Çizmaçilik: Proyeksiyalar tekisligi",
+        "count": 1
+      },
+      {
+        "topic": "Çizmaçilik: Asosiy yozuv (Ştamp)",
+        "count": 1
+      },
+      {
+        "topic": "Çizmaçilik: Ölçam qöyiş",
+        "count": 1
+      },
+      {
+        "topic": "Çizmaçilik: Izometrik proyeksiya",
+        "count": 1
+      },
+      {
+        "topic": "Tasviriy sanʼat: Ranglar kontrasti",
+        "count": 1
+      },
+      {
+        "topic": "Tasviriy sanʼat: Yoruğ-soya",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "subject": "Texnologiya",
+    "count": 148,
+    "topicsCount": 23,
+    "topics": [
+      {
+        "topic": "Texnologiya (2026 spetsifikatsiya)",
+        "count": 98
+      },
+      {
+        "topic": "1. Materiallarga işlov beriş, dizayn va xalq hunarmandçiligi",
+        "count": 18
+      },
+      {
+        "topic": "2. Servis xizmati va tikuvçilik texnologiyasi",
+        "count": 4
+      },
+      {
+        "topic": "KRS 12-mavzu: Arduino asosida robototexnikaga oid amaliy maşğulotlarni taşkil etiş",
+        "count": 4
+      },
+      {
+        "topic": "Kasb standarti (2026 spetsifikatsiya)",
+        "count": 3
+      },
+      {
+        "topic": "KRS 7-mavzu: Baholaş tamoyillari",
+        "count": 3
+      },
+      {
+        "topic": "2-mavzu: 'Kelajak soatlari' samaradorligini oşirişda pedagogning roli",
+        "count": 2
+      },
+      {
+        "topic": "Texnologiya: Metall qotişmalari",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Sonli dasturli boşqariladigan (CNC) dastgohlar",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Biznes-reja asoslari",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Ölçov aniqligi",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Metallarga termik işlov",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Tikuv maşinasi",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Elektrotexnika",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Yoğoçga naqş öyiş",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Qandolat mahsulotlari",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Randalaş turlari",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Frezerlik işlari",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: 3D bosib çiqariş",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Metallarga işlov beriş",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Dasturxonga xizmat körsatiş",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Sunʼiy yoğoç materiallar",
+        "count": 1
+      },
+      {
+        "topic": "Texnologiya: Kasbga yönaltiriş",
         "count": 1
       }
     ]
