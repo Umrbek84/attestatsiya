@@ -11,11 +11,16 @@
     device: 'attest_device_v1'
   };
 
+  function savedTotals() {
+    try { const t = JSON.parse(localStorage.getItem('att_totals')); if (t) return t; } catch (_) {}
+    return { teachers: null, submitted: null };
+  }
+
   const state = {
     subjectsMeta: [],
     teachers: [], // Master PIN bilan serverdan keladi
     gateList: [], // şaxsiy kod tekşirilgaç keladigan qatorlar (faqat tanlangan maktab)
-    totals: { teachers: 0, submitted: 0 },
+    totals: savedTotals(),
     adminPin: '',
     results: [],
     remote: {
@@ -125,6 +130,7 @@
       state.remote.status = j.status;
       state.remote.notice = j.notice;
       state.totals = { teachers: j.teachers, submitted: j.submitted };
+      try { localStorage.setItem('att_totals', JSON.stringify(state.totals)); } catch (_) {}
     } catch (e) { console.warn('Holat', e); }
   }
 
@@ -476,9 +482,9 @@
 
     $('kpiSubjects').textContent = String(subjects.length);
     $('kpiQuestions').textContent = formatNum(state.subjectsMeta.reduce((a, x) => a + x.count, 0));
-    $('kpiTeachers').textContent = formatNum(state.totals.teachers);
-    $('kpiSubmitted').textContent = formatNum(state.totals.submitted);
-    if ($('visitSessionTests')) $('visitSessionTests').textContent = formatNum(state.totals.submitted);
+    $('kpiTeachers').textContent = state.totals.teachers == null ? '…' : formatNum(state.totals.teachers);
+    $('kpiSubmitted').textContent = state.totals.submitted == null ? '…' : formatNum(state.totals.submitted);
+    if ($('visitSessionTests')) $('visitSessionTests').textContent = formatNum(state.totals.submitted || 0);
 
     populateGateDropdowns(subjects);
     renderSubjectsGrid();
